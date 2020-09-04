@@ -2,10 +2,10 @@
 
 - [Introduction](Home)
 - [Using OceanWATERS](Using-OceanWATERS)
-- [Introduction](System-Description)
+- [System Description](System-Description)
   - [Lander Simulation](Lander-Simulation)
   - [Environment Simulation](Environment-Simulation)
-  - [Lander-Environment Interaction](Lander-Environment-Interaction)
+  - [Lander-Environment Interaction](Lander---Environment-Interaction)
   - [Fault Injection and Modeling](Fault-Injection-and-Modeling)
   - [Autonomy](Autonomy)
 - [Appendices](Appendices)
