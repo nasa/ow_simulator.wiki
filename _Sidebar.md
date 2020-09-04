@@ -1,7 +1,7 @@
 **User Guide**
 
-- [Introduction](https://github.com/nasa/ow_simulator/wiki)
-- [Using OceanWATERS](https://github.com/nasa/ow_simulator/wiki/Using-OceanWATERS.md)
+- [Introduction](Home)
+- [Using OceanWATERS](Using-OceanWATERS)
 - [Introduction](https://github.com/nasa/ow_simulator/wiki/System-Description.md)
   - [Lander Simulation](https://github.com/nasa/ow_simulator/wiki/Lander-Simulation.md)
   - [Environment Simulation](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation.md)
