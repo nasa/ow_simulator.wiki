@@ -4,7 +4,7 @@ Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATE
 Authors:
 
 Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence Edwards, Chetan
-Kulkarni, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh
+Kulkarni, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh, Jason Fugate
 
 Custodian:
 
