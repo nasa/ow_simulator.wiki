@@ -76,14 +76,16 @@ All implemented arm planning motion ROS services can be seen by running:
 while the OceanWATERS simulation is running. The motion planning services
 currently available are:
 
-| ROS service                   | Description                                |
-|-------------------------------|--------------------------------------------|
-| /planning/arm/dig\_circular   | Dig with the scoop using a circular motion |
-| /planning/arm/dig\_linear     | Dig with the scoop using a linear motion   |
-| /planning/arm/guarded\_move   | Move the scoop or grinder to the surface   |
-| /planning/arm/stow            | Move the arm to the stowed configuration   |
-| /planning/arm/deliver\_sample | Deliver collected sample to the dock       |
-| /planning/arm/grind           | Use the grinder to excavate a trench       |
+| ROS service                      | Description                                |
+|----------------------------------|--------------------------------------------|
+| /planning/arm/dig\_circular      | Dig with the scoop using a circular motion |
+| /planning/arm/dig\_linear        | Dig with the scoop using a linear motion   |
+| /planning/arm/guarded\_move      | Move the scoop or grinder to the surface   |
+| /planning/arm/stow               | Move the arm to the stowed configuration   |
+| /planning/arm/deliver\_sample    | Deliver collected sample to the dock       |
+| /planning/arm/grind              | Use the grinder to excavate a trench       |
+| /planning/arm/publish\_trajectory | Use the grinder to excavate a trench       |
+
 
 It is possible to specify the position and length of the trench in the
 dig\_linear service. The OceanWATERS *autonomy* *node* described in section
