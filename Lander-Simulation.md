@@ -9,16 +9,18 @@ files are located in ow\_lander/urdf.
 The underlying path-planning tool used in the simulator is
 [MoveIt](https://moveit.ros.org), a ROS package. MoveIt has
 several in-built motion planning algorithms. We have chosen the
-Rapidly-exploring Random Tree (RRT) algorithm for OceanWATERS. RRT\*, an
+Rapidly-exploring Random Tree (RRT) algorithm for OceanWATERS. 
+RRT particularly suits our specific application because the motion 
+of the OceanWATERS lander arm is expected to be slow, and the
+expected component velocities are low. This means that dynamics effects would
+have a relatively low impact on the overall motion and forces. RRT\*, an
 extension of RRT achieves *asymptotic optimality*, which means that an *optimal*
 solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
-of states with an optimal trajectory.
-
-The motion of the OceanWATERS lander arm is expected to be slow, and the
-expected component velocities are low. This means that dynamics effects would
-have a relatively low impact on the overall motion and forces. Hence RRT\* is
-suitable for motion planning of the lander arm.
+of states with an optimal trajectory. RRT\* is more computationally intensive and, 
+for this reason, it is used only for planning the sample delivery, in order to have
+consistent solutions among different service calls. For the other planning services, 
+RRTConnect has been selected. 
 
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
 model. When planning an arm trajectory, MoveIt considers a simplified collision
@@ -31,7 +33,7 @@ trajectories.
 
 The OceanWATERS lander arm is designed to acquire icy subsurface samples near
 the vicinity of the lander. The design of the lander arm consists of a
-6-degree-of-freedom manipulator with multiple end-effector tools related to
+6-degree-of-freedom (DOF) manipulator with multiple end effector tools related to
 subsurface sample acquisition. Currently, a notional sample excavation tool and
 sample collection end effector have been implemented in simulation. The trench
 excavation tool is modeled as a conventional grinder, which is capable of
@@ -76,14 +78,14 @@ All implemented arm planning motion ROS services can be seen by running:
 while the OceanWATERS simulation is running. The motion planning services
 currently available are:
 
-| ROS service                      | Description                                |
-|----------------------------------|--------------------------------------------|
-| /planning/arm/dig\_circular      | Dig with the scoop using a circular motion |
-| /planning/arm/dig\_linear        | Dig with the scoop using a linear motion   |
-| /planning/arm/guarded\_move      | Move the scoop or grinder to the surface   |
-| /planning/arm/stow               | Move the arm to the stowed configuration   |
-| /planning/arm/deliver\_sample    | Deliver collected sample to the dock       |
-| /planning/arm/grind              | Use the grinder to excavate a trench       |
+| ROS service                       | Description                                |
+|-----------------------------------|--------------------------------------------|
+| /planning/arm/dig\_circular       | Dig with the scoop using a circular motion |
+| /planning/arm/dig\_linear         | Dig with the scoop using a linear motion   |
+| /planning/arm/guarded\_move       | Move the scoop or grinder to the surface   |
+| /planning/arm/stow                | Move the arm to the stowed configuration   |
+| /planning/arm/deliver\_sample     | Deliver collected sample to the dock       |
+| /planning/arm/grind               | Use the grinder to excavate a trench       |
 | /planning/arm/publish\_trajectory | Use the grinder to excavate a trench       |
 
 
