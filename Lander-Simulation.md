@@ -23,11 +23,24 @@ consistent solutions among different service calls. For the other planning servi
 RRTConnect has been selected. 
 
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
-model. When planning an arm trajectory, MoveIt considers a simplified collision
+model. Arm joints are controller by a proportional-derivative-integral (PID) position controller.
+Before each arm motion execution, a trajectory has to be planned in the joint-space. 
+The planning is done by MoveIt, which, given a target state in joint or Cartesian space,
+calculates the plan to be followed in order to achieve that target. A plan consists of 
+a sequence of position, velocity, acceleration points that each joint should implement
+to achieve that motion. After a plan is created, MoveIt uses a so called "fake controller" to 
+create a file containing the wanted trajectory in joint space, in a .csv format, that will 
+be published for execution in Gazebo.
+The type of fake controller determines the resulting trajectory. In OceanWATERS, the "interpolate" 
+fake controllers is chosen because it interpolates the position points given by the plan, using
+a user-defined frequency. The type of fake controller and the desired frequency are 
+set in the fake_controllers.yaml file. 
+
+
+When planning an arm trajectory, MoveIt considers a simplified collision
 model to avoid interference with the lander body parts, as well as the masses
-and inertias of the rigid links. When executing a trajectory, Gazebo simulates
-both the kinematics and dynamics of the arm during execution of the
-trajectories.
+and inertia of the rigid links. When executing a trajectory, Gazebo simulates
+both the kinematics and dynamics of the arm.
 
 ### Robotic Arm
 
@@ -49,29 +62,28 @@ transferring the samples to the Sample Transfer Dock (see Figure 3).
 *A: Shoulder link, B: Proximal link, C: Distal link, D: Wrist link, E: Hand link
 F: Scoop link, G: Grinder link, a: Sample Transfer Dock*
 
-The figure shows the Lander Arm in detail. The lander arm is a 6 DOF arm with 7
+The figure shows the lander arm in detail. The lander arm is a 6 DOF arm with 7
 links and 6 revolute joints. The 7 links are shoulder, proximal, distal, wrist,
 hand, scoop and grinder (A: to G: in Figure 3). The 6 joints are shoulder pitch,
 shoulder yaw, proximal pitch, distal pitch, hand yaw and scoop yaw. The grinder
 link is fixed to the hand in the simulation, although it could be considered to
 rotate about its longitudinal axis.
 
-As mentioned before, the motion planning tool used for the lander arm is MoveIt.
-The arm can be programmed to move in any particular orientation and direction to
+The arm can be programmed to move the end effectors along particular directions and orientations to
 excavate and acquire samples. The main arm operations that have been designed
-with the initial release of the software can be summarized as:
+with the initial release of the software are summarized as:
 
-1.  Stow – default position of the lander arm that does not consume any power.
-2.  Un-stow – default ready position of the lander arm.
-3.  Select tool to use as end effector.
-4.  Move Guarded - motion to detect ground near the lander.
-5.  Use excavation tool (grinder) motion to dig trenches.
-6.  Dig out excavated or loose material at a particular location with the scoop.
-7.  Scoop samples at specified location
-8.  Deliver samples to the Sample transfer Dock.
-9.  Discard redundant samples.
+1.  Stow: bring the arm to a stowed configuration that does not consume any power.
+2.  Un-stow: bring the arm to a default ready/safe configuration.
+4.  Guarded move: motion to detect ground near the lander.
+5.  Grind: use excavation tool (grinder) to grind hard ice and create a trench.
+6.  Dig circular: dig out excavated or loose material with the scoop performing a circular motion.
+6.  Dig linear: dig out excavated or loose material with the scoop performing a linear motion.
+8.  Deliver sample: deliver samples to the Sample Transfer Dock.
+9.  Discard sample: discard redundant samples.
 
-All implemented arm planning motion ROS services can be seen by running:
+The arm motion planning for each of the above operations is done by means of ROS services. Services
+can be visualized running
 
 > rosservice list /planning/arm
 
@@ -88,11 +100,10 @@ currently available are:
 | /planning/arm/grind               | Use the grinder to excavate a trench       |
 | /planning/arm/publish\_trajectory | Use the grinder to excavate a trench       |
 
+Among the services above, the first six create a .csv file containing trajectories that the joints have to follow in order to accomplish the corresponding action. The publish_trajectory service is called whenever that trajectory needs to be executed. For instance, if the user wants to simulate the arm collecting a sample at a specific location through a circular motion, the dig_circular service should be called for the planning, followed by publish_trajectory for the plan execution.
 
-It is possible to specify the position and length of the trench in the
-dig\_linear service. The OceanWATERS *autonomy* *node* described in section
-3.6.2 uses different subsets of the available motions to dig and collect
-samples.
+The OceanWATERS *autonomy* *node* described in section 3.6.2 uses different subsets of the available motions to dig and collect
+samples. 
 
 ### Mast Pan/Tilt Head
 
