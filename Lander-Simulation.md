@@ -111,7 +111,7 @@ The ROS services have specific parameters to be specified in their message field
 
 There are two ways to call the ROS services: 
 * from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
-* from terminal, typing the proper ROS command. For instance, for dig_circular, the command is:
+* from terminal, typing the proper ROS command. For instance, for dig_circular, a feasible command is:
 > rosservice call /planning/arm/dig_circular True 0 0 0 0 0 False
 
 
