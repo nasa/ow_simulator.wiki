@@ -23,7 +23,7 @@ consistent solutions among different service calls. For the other planning servi
 RRTConnect has been selected. 
 
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
-model. Arm joints are controller by a proportional-derivative-integral (PID) position controller.
+model. Arm joints are controlled by a proportional-derivative-integral (PID) position controller.
 Before each arm motion execution, a trajectory has to be planned in the joint-space. 
 The planning is done by MoveIt, which, given a target state in joint or Cartesian space,
 calculates the plan to be followed in order to achieve that target. A plan consists of 
