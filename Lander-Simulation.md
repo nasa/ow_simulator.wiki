@@ -75,12 +75,12 @@ with the initial release of the software are summarized as:
 
 1.  Stow: bring the arm to a stowed configuration that does not consume any power.
 2.  Un-stow: bring the arm to a default ready/safe configuration.
-4.  Guarded move: motion to detect ground near the lander.
-5.  Grind: use excavation tool (grinder) to grind hard ice and create a trench.
-6.  Dig circular: dig out excavated or loose material with the scoop performing a circular motion.
+3.  Guarded move: motion to detect ground near the lander.
+4.  Grind: use excavation tool (grinder) to grind hard ice and create a trench.
+5.  Dig circular: dig out excavated or loose material with the scoop performing a circular motion.
 6.  Dig linear: dig out excavated or loose material with the scoop performing a linear motion.
-8.  Deliver sample: deliver samples to the Sample Transfer Dock.
-9.  Discard sample: discard redundant samples.
+7.  Deliver sample: deliver samples to the Sample Transfer Dock.
+8.  Discard sample: discard redundant samples.
 
 The arm motion planning for each of the above operations is done by means of ROS services. Services
 can be visualized running
@@ -104,6 +104,16 @@ Among the services above, the first six create a .csv file containing trajectori
 
 The OceanWATERS *autonomy* *node* described in section 3.6.2 uses different subsets of the available motions to dig and collect
 samples. 
+
+While MoveIt provides solution to the planning problem, the definition of the problem is done using the ROS Python API. Python scripts are written and stored in the ow_lander>config folder. Every time a service is called, the corresponding script runs and provides MoveIt with the motion planning problem to be solved.
+
+The ROS services have specific parameters to be specified in their message fields. The meaning of these message fields is specified in each of the .srv files, as line comments, in the ow_lander>srv folder.
+
+There are two ways to call the ROS services: 
+* from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
+* from terminal, typing the proper ROS command. For instance, for dig_circular, the command is:
+> rosservice call /planning/arm/dig_circular True 0 0 0 0 0 False
+
 
 ### Mast Pan/Tilt Head
 
