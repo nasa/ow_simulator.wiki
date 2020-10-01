@@ -178,7 +178,7 @@ will list current active services. The rqt\_gui tool can display a graph of ROS
 nodes with topics, this facility is also available in the standalone rqt\_graph
 tool.
 
-### 2.3.2 Event Logging
+### Event Logging
 
 Event logging in OceanWATERS utilizes ROS's existing logging capabilities.
 During runtime the ROS topic rosout\_agg provides an aggregated feed of all
@@ -193,7 +193,7 @@ the aggregated feed in its entirety. The rosout.log for the most recently ran
 simulation can be found inside the \~/.ros/log/latest directory, or if you've
 set the ROS_HOME environment variable it can be found in $ROS\_HOME/log/latest.
 
-### 2.3.3 Data Recording
+#### Data Recording
 
 Recording of any other type of ROS message (images, joint angles, ect.) can be
 accomplished in OceanWATERS with the bag recorder node. In ROS, messages of any
