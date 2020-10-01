@@ -92,7 +92,7 @@ The software comes with a synthesized set of gazebo worlds that the simulator ca
 * terminator.world: A world file with terrain and surface aspects that matches lunar environment
 * terminator_workspace.world: Same environment as terminator.world but with a flat slightly tilted workspace
 * test_dem.world: Same environment as terminator.world but with a different landscape.
-These example worlds are located within the ![ow_europa](https://github.com/nasa/ow_europa) repository.
+These example worlds are located within the [ow_europa](https://github.com/nasa/ow_europa) repository.
 Conveniently, a set of matching launch files are provided that would launch the simulator along with the Europa Lander properly positioned. The launch files are listed below:
 * atacama_y1a.launch
 * europa_terminator.launch
