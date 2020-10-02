@@ -2,6 +2,7 @@
 
 - [Introduction](Home)
 - [Using OceanWATERS](Using-OceanWATERS)
+  - [Tutorials](Tutorials)
 - [System Description](System-Description)
   - [Lander Simulation](Lander-Simulation)
   - [Environment Simulation](Environment-Simulation)
