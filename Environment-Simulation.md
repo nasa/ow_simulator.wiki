@@ -83,3 +83,20 @@ terrain is ground into ice tailings, which is an area for future improvement.
 The grinder will, however, form a trench in the simulation's collision model
 allowing the scoop to follow where the grinder has been. The scoop will have a
 more obvious effect on the visuals and show where ice tailings have been removed.
+
+
+### Example Worlds
+
+The software comes with a synthesized set of gazebo worlds that the simulator can be run against. List of available gazebo worlds:
+* atacama_y1a.world: This world currently provides the best approximation to the landing site for for the europa mission
+* terminator.world: A world file with terrain and surface aspects that matches lunar environment
+* terminator_workspace.world: Same environment as terminator.world but with a flat slightly tilted workspace
+* test_dem.world: Same environment as terminator.world but with a different landscape.
+
+These example worlds are located within the [ow_europa](https://github.com/nasa/ow_europa) repository.  
+Conveniently, a set of matching launch files are provided that would launch the simulator along with the Europa Lander properly positioned. The launch files are listed below:
+* atacama_y1a.launch
+* europa_terminator.launch
+* europa_terminator_workspace.launch
+* europa_test_dem.launch
+The launch files are part of the ow_simualtor/ow package.
