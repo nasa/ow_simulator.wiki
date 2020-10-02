@@ -164,7 +164,7 @@ ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 
 ### Tutorials
 
-Please see our [Tutorials](Tutorials.md) page for some practical examples of
+Please see our [Tutorials](Tutorials) page for some practical examples of
 running OceanWATERS and an introduction to the simulator's capabilities.
 
 ### System Introspection
