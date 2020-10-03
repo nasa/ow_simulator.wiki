@@ -36,16 +36,11 @@ Installation
 
 In the following instructions, we assume the default command shell is Bash.
 
-### PLEXIL (optional)
+### PLEXIL
 
-The OceanWATERS distribution includes an optional example autonomy module that
-depends on PLEXIL, an open-source plan authoring language and autonomy executive
-implementation (see
+The OceanWATERS distribution includes an autonomy module (ow_autonomy) that at present
+depends on PLEXIL, an open-source plan authoring language and autonomy executive (see
 [*http://plexil.sourceforge.net/wiki/index.php/Main_Page*](http://plexil.sourceforge.net/wiki/index.php/Main_Page)).
-If you do not wish to use the provided autonomy module (e.g., with the intention
-of implementing your own autonomy solution), PLEXIL installation may be skipped.
-However, the autonomy module is a useful working example of how to interface to
-the testbed.
 
 For use within OceanWATERS, PLEXIL must be installed *prior* to building
 OceanWATERS. PLEXIL binary and source downloads are available at 
