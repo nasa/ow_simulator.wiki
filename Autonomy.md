@@ -78,14 +78,15 @@ restarting the node.<sup>2</sup>
 
 The plans directory contains various test and demonstration plans (those
 containing “Test” or “Demo” in their filename), and a Europa reference mission
-plan, EuropaMission.plp. This plan, a substantive autonomy example, is run as
+plan, ReferenceMission1.plp. This plan, a substantive autonomy example, is run as
 follows.
 
-> $ roslaunch ow\_autonomy autonomy\_node.launch plan:="EuropaMission.plx"
+> $ roslaunch ow\_autonomy autonomy\_node.launch plan:="ReferenceMission1.plx"
 
-The EuropaMission plan is the root of a large hierarchy of plans, all found in
-the same directory. It is based on a 20-day Europa lander reference mission
-developed at JPL and exercises all the lander’s capabilities.
+The ReferenceMission1 plan is the root of a hierarchy of plans, all found in
+the same directory. It is a simplification of the Sol 0 activities as described in
+[JPL's Europa Lander study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
+It exercises many of the lander's capabilities.
 
 ### Lander control
 
@@ -107,14 +108,6 @@ need not be concerned with the underlying representation. Multiple PLEXIL
 commands can be run in sequence or concurrently. So, for example, it is possible
 to perform an imaging operation while simultaneously operating the lander arm,
 using a uniform interface.
-
-### Reference mission plan
-
-A PLEXIL plan modeling the Europa reference mission \[SDT2016\] is provided as a
-complete autonomy example, and exercises all the features of the lander. It is
-found in ow\_autonomy/src/plans/EuropaMission.plp. At the time of this writing,
-this plan is being refined and fleshed out. Further documentation will be
-provided when available.
 
 ### Potential autonomy extensions
 
