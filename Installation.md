@@ -47,7 +47,73 @@ For use within OceanWATERS, PLEXIL must be installed *prior* to building
 OceanWATERS. PLEXIL binary and source downloads are available at 
 [https://sourceforge.net/projects/plexil](https://sourceforge.net/projects/plexil).
 
-See [Appendix C](Appendices.md) for detailed PLEXIL installation instructions.
+PLEXIL is hosted on sourceforge.net, which provides both source code and binary
+distributions. Because a variety of machines are used in this project, it is
+best built from the source code, which must be checked out of its git
+repository. This has the added advantage of allowing customization of the
+installation.
+
+* Check out the source code:
+```
+git clone https://git.code.sf.net/p/plexil/git plexil
+```
+
+The default git branch is releases/plexil-4, which is the latest stable version
+of PLEXIL.  On rare occasions the latest version of this branch won't be
+compatible with OceanWATERS and you will need to check out a particular commit.
+We plan to simplify the workflow needed to keep these two software systems compatible.
+
+* UNTIL FURTHER NOTICE (i.e. the absence of this step), check out an older
+  commit of PLEXIL that supports OceanWATERS.  The newest version of the
+  releases/plexil-4 branch will not work.
+
+```
+git checkout 51813f1
+```
+
+* Install any of the following build prerequisites needed. If you're not sure,
+try the build, see where it breaks, and install new packages as you go. All of
+the following may be installed with: `sudo apt install <package-name>`
+```
+sudo apt install make \
+                 autotools-dev \
+                 autoconf \
+                 libtool \
+                 g++ \
+                 ant \
+                 gperf \
+                 openjdk-8-jdk
+```
+
+* Add the following lines to your ~/.bashrc file, using your actual location of
+plexil in the first line:
+```
+export PLEXIL_HOME=/home/<username>/plexil
+source $PLEXIL_HOME/scripts/plexil-setup.sh
+```
+
+* Source your shell init file.
+```
+source ~/.bashrc
+```
+
+* Configure for the build as needed for OceanWATERS.
+```
+cd $PLEXIL_HOME
+make src/configure
+cd src
+./configure CFLAGS="-g -O2" CXXFLAGS="-g -O2" --prefix=$PLEXIL_HOME --disable-static --disable-viewer --enable-ipc
+```
+
+* Build it.
+```
+cd $PLEXIL_HOME
+make
+```
+
+* If you have problems, see additional build information
+[here](http://plexil.sourceforge.net/wiki/index.php/Installation).
+
 
 ### ROS
 
