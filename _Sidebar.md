@@ -3,7 +3,7 @@
 (Under construction!)
 
 - [Introduction](Home)
-- [Installation](Installation)
+- [Installation and Setup](Installation)
 - [Using OceanWATERS](Using-OceanWATERS)
   - [Tutorials](Tutorials)
 - [System Description](System-Description)
