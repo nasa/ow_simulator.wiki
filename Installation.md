@@ -190,7 +190,9 @@ repositories.
 To create a ROS workspace for OceanWATERS first use the setup.bash script
 provided in the ROS installation to set required ROS environment variables:
 
-> source /opt/ros/melodic/setup.bash
+```
+source /opt/ros/melodic/setup.bash
+```
 
 For convenience users may want to add the above command to their ~/.bashrc
 file.
@@ -198,13 +200,16 @@ file.
 Next create a workspace directory for OceanWATERS with a src subdirectory, and
 go to the src subdirectory:
 
-> mkdir -p oceanwaters_ws/src
->
-> cd oceanwaters_ws/src
+```
+mkdir -p oceanwaters_ws/src
+cd oceanwaters_ws/src
+```
 
 Then checkout the top level OceanWATERS git repository:
 
-> git clone https://github.com/nasa/OceanWATERS
+```
+git clone https://github.com/nasa/OceanWATERS
+```
 
 ROS’ wstool will be used to checkout additional repositories containing the
 source code files making up OceanWATERS. The wstool utility will look for a
@@ -212,7 +217,9 @@ file, `oceanwaters_ws/src/.rosinstall`, that contains a list of repositories to
 check out or update. The OceanWATERS repository contains a number of `.rosinstall`
 files for different uses. Create a link to the default repository list:
 
-> ln -s oceanwaters/workspaces/oceanwaters_v1.rosinstall .rosinstall
+```
+ln -s oceanwaters/workspaces/oceanwaters_v1.rosinstall .rosinstall
+```
 
 Note: if use of the provided autonomy module is not desired, and PLEXIL is not
 installed, comment out or remove the line referencing the `ow_autonomy` package
@@ -220,19 +227,24 @@ in `oceanwaters_v1.rosinstall` to avoid build errors.
 
 Now use wstool to checkout/update the source code:
 
-> wstool up
+```
+wstool up
+```
 
 The workspace will be built using catkin. Go to the top-level workspace
 directory and execute the catkin build command:
 
-> cd ..
->
-> catkin build
+```
+cd ..
+catkin build
+```
 
 Finally set OceanWATERS specific environment variables using the provided
 script:
 
-> source devel/setup.bash
+```
+source devel/setup.bash
+```
 
 At this point you should see Gazebo related variables such as
 `GAZEBO_MODEL_PATH` set in your environment.
