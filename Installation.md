@@ -176,7 +176,7 @@ sudo apt install git \
 By default, ROS is installed in `/opt/ros/release`. In the remainder of this document, 
 we assume that ROS is installed in `/opt/ros/melodic`.
 
-#### ROS Workspace Setup
+### ROS Workspace Setup
 
 Installation of OceanWATERS requires creation of a ROS *workspace* – a directory
 where you can build multiple, interdependent ROS packages
