@@ -5,7 +5,7 @@
 - [Introduction](Home)
 - [Installation and Setup](Installation)
 - [Using OceanWATERS](Using-OceanWATERS)
-  - [Tutorials](Tutorials)
+- [Tutorials](Tutorials)
 - [System Description](System-Description)
   - [Lander Simulation](Lander-Simulation)
   - [Environment Simulation](Environment-Simulation)
