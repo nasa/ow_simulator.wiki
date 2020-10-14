@@ -4,6 +4,8 @@ command line.
 System Requirements
 -------------------
 
+### Hardware
+
 The minimum recommended hardware configuration is as follows:
 
 -   2.0 GHz quad core x86-64 CPU
@@ -11,25 +13,24 @@ The minimum recommended hardware configuration is as follows:
 -   Nvidia graphics card. GeForce GTX 750-Ti, GeForce GTX 960M, Quadro M1200, or
     better.
 
+### Software
+
 The following minimum software set is required to build and run OceanWATERS
 (version numbers and identifiers are listed where specific versions are
 required):
 
 -   The Ubuntu 18.04 (Bionic) Linux operating system, with:
-   -   The Bash command shell
-   -   The git version control system
-   -   *Virtual machines* (e.g., VMware, Parallels, VirtualBox) work to some
-    degree, but tend to have limited graphics support. They are not recommended
-    for OceanWATERS testbed development.
+    -   The Bash command shell
+    -   The git version control system
 -   The Robot Operating System (ROS), Melodic Morenia distribution, with:
-   -   Gazebo 9.13
-   -   The Catkin build system
+    -   Gazebo 9.13
+    -   The Catkin build system
+- PLEXIL plan language and executive (http://plexil.sourceforge.net).
 
-In addition to the above software, it is highly recommended that the following
-optional software be installed for initial familiarization and development with
-the OceanWATERS testbed:
+Note on virtual machines (e.g. VMWare, Parallels, VirtualBox, Windows Subsystem
+for Linux): These have all worked to some degree, but tend to not support the
+Gazebo simulator very well or at all. They are not recommended for OceanWATERS.
 
--   The Plan Execution Interchange Language (PLEXIL), a plan language and executive
 
 Installation
 ------------
