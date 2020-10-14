@@ -1,6 +1,6 @@
 Executing Services
 ------------------
-Run a few ROS services which command the planning and execution of robotic arm
+Manually run a few ROS services which command the planning and execution of robotic arm
 movements.
 
 1. Launch OceanWATERS.
@@ -47,14 +47,14 @@ Set the `use_latest` boolean to `True`. Press Call.
 
 Autonomy Demo
 -------------
-Run a ROS launch script which demonstrates the PLEXIL-based autonomy backend
+Run a ROS launch script which demonstrates the PLEXIL-based autonomy node
 exercising common simulator functions.
 
 1. Launch OceanWATERS.
   ```
   cd oceanwaters_ws
   source devel/setup.bash
-  roslaunch ow atacama_y1a.launch
+  roslaunch ow europa_terminator_workspace.launch
   ```
 
 1. Set up `rqt` to show images. In the `Image View` widget in `rqt` select
@@ -64,7 +64,7 @@ exercising common simulator functions.
   ```
   cd oceanwaters_ws
   source devel/setup.bash
-  roslaunch ow_autonomy autonomy_node.launch plan:=Demo.plx
+  roslaunch ow_autonomy autonomy_node.launch
   ```
 
 1. Watch `rqt`, `rviz`, and `gazebo` as the lander plans and executes this
