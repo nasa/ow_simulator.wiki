@@ -41,17 +41,12 @@ In the following instructions, we assume the default command shell is Bash.
 
 The OceanWATERS distribution includes an autonomy module (ow_autonomy) that at present
 depends on PLEXIL, an open-source plan authoring language and autonomy executive (see
-[*http://plexil.sourceforge.net/wiki/index.php/Main_Page*](http://plexil.sourceforge.net/wiki/index.php/Main_Page)).
-
-For use within OceanWATERS, PLEXIL must be installed *prior* to building
-OceanWATERS. PLEXIL binary and source downloads are available at 
-[https://sourceforge.net/projects/plexil](https://sourceforge.net/projects/plexil).
+[*http://plexil.sourceforge.net](http://plexil.sourceforge.net)).  PLEXIL must be installed 
+*prior* to building OceanWATERS. 
 
 PLEXIL is hosted on sourceforge.net, which provides both source code and binary
-distributions. Because a variety of machines are used in this project, it is
-best built from the source code, which must be checked out of its git
-repository. This has the added advantage of allowing customization of the
-installation.
+distributions. Because OceanWATERS requires a specific version of PLEXIL, PLEXIL
+should be built from source code.
 
 * Check out the source code:
 ```
