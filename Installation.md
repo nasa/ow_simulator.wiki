@@ -110,7 +110,7 @@ make
 [here](http://plexil.sourceforge.net/wiki/index.php/Installation).
 
 
-### ROS
+### ROS and Gazebo
 
 Installation of OceanWATERS requires prior installation of ROS Melodic. ROS
 binary downloads for Ubuntu Linux are available at
@@ -118,8 +118,63 @@ binary downloads for Ubuntu Linux are available at
 and instructions for installing ROS are available at 
 [http://wiki.ros.org/melodic/Installation/Ubuntu](http://wiki.ros.org/melodic/Installation/Ubuntu).
 
-By default, ROS is installed in `/opt/ros/release`. In the following
-installation instructions, we assume that ROS is installed in `/opt/ros/melodic`.
+* Install ROS (Melodic version) by following 
+[these instructions](http://wiki.ros.org/melodic/Installation/Ubuntu). Select the
+ros-melodic-desktop-full package when you get to that step.
+
+* Install Gazebo 9.13+. ROS melodic ships with Gazebo 9.0 which does not satisfy
+OceanWATERS requirements. To get the latest stable version of Gazebo available
+to ROS melodic follow these steps:
+
+  * First run `gazebo --version` and check the version that is currently installed,
+if you have 9.13 or higher installed then you may skip this Gazebo upgrade.
+
+  * Add OSRF gazebo repositories to your linux enviroment:
+```
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+```
+
+  * Update and upgrade the packages (confirm the upgrade when you get prompted):
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
+  * Run `gazebo --version` and verify that you have a version of 9.13 or higher
+
+* In addition to the above OceanWATERS requires the following list of packages:
+```
+sudo apt install git \
+                 python-wstool \
+                 python-catkin-tools \
+                 ros-melodic-tf2-ros \
+                 ros-melodic-robot-state-publisher \
+                 ros-melodic-joint-state-publisher \
+                 ros-melodic-joint-state-controller \
+                 ros-melodic-effort-controllers \
+                 ros-melodic-dynamic-reconfigure \
+                 ros-melodic-nodelet \
+                 ros-melodic-nodelet-topic-tools \
+                 ros-melodic-camera-info-manager \
+                 ros-melodic-tf2-geometry-msgs \
+                 ros-melodic-gazebo-ros-control \
+                 ros-melodic-xacro ros-melodic-rviz-visual-tools \
+                 ros-melodic-rqt-plot ros-melodic-rqt-rviz \
+                 ros-melodic-rqt-image-view \
+                 ros-melodic-rqt-common-plugins \
+                 ros-melodic-gazebo-plugins \
+                 ros-melodic-moveit \
+                 ros-melodic-moveit-ros-visualization \
+                 ros-melodic-geometry-msgs \
+                 ros-melodic-cmake-modules \
+                 ros-melodic-stereo-msgs \
+                 ros-melodic-stereo-image-proc \
+                 libgtk2.0-dev \
+                 libglew-dev
+```
+
+By default, ROS is installed in `/opt/ros/release`. In the remainder of this document, 
+we assume that ROS is installed in `/opt/ros/melodic`.
 
 #### ROS Workspace Setup
 
