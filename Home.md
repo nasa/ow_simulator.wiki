@@ -8,7 +8,7 @@ Kulkarni, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh, Jason Fug
 
 Custodian:
 
-Laurence Edwards, Project Lead
+Michael Dalal, Project Lead
 
 NASA Ames Research Center
 
@@ -63,9 +63,9 @@ failures.
 
 This virtual testbed simulator provides both environment (e.g., lighting and
 surface material properties) and lander (hardware and software) simulation
-capabilities. In addition, the virtual testbed provides a fault injection
-capability to exercise autonomous re-planning, and state logging capabilities to
-provide system introspection. The proposed Europa Lander mission is implemented
+capabilities. In addition, the virtual testbed provides a basic fault injection
+framework, and state logging capabilities to
+provide system introspection. A portion of the proposed Europa Lander mission is implemented
 as a concrete example of a possible ocean worlds mission, but the testbed is
 architected to be readily adaptable to other ocean worlds and lander
 configurations. While surface conditions on ocean worlds are not known in great
