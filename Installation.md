@@ -1,5 +1,5 @@
-The following instructions assume familiarity with Unix/Linux and the Bash shell
-command line.
+This page covers system requirements, installation of prerequisite software (PLEXIL, ROS), and the setup and build of the OceanWATERS software itself.  It assumes familiarity with Unix/Linux and the Bash shell command line.
+
 
 System Requirements
 -------------------
@@ -32,9 +32,10 @@ for Linux): These have all worked to some degree, but tend to not support the
 Gazebo simulator very well or at all. They are not recommended for OceanWATERS.
 
 
-Installation
-------------
+Prerequisites
+-------------
 
+OceanWATERS requires PLEXIL and ROS with Gazebo.
 In the following instructions, we assume the default command shell is Bash.
 
 ### PLEXIL
@@ -176,7 +177,9 @@ sudo apt install git \
 By default, ROS is installed in `/opt/ros/release`. In the remainder of this document, 
 we assume that ROS is installed in `/opt/ros/melodic`.
 
-### ROS Workspace Setup
+
+ROS workspace setup and OceanWATERS Build
+-----------------------------------------
 
 Installation of OceanWATERS requires creation of a ROS *workspace* – a directory
 where you can build multiple, interdependent ROS packages
