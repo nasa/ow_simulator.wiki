@@ -187,6 +187,15 @@ the CMake build system ([*https://cmake.org*](https://cmake.org)) and wstool is
 a meta–version control system tool that allows you to manage multiple source
 repositories.
 
+Reading [Catkin documentation](https://wiki.ros.org/catkin) and going through some of
+the [tutorials](https://wiki.ros.org/catkin/Tutorials) is recommended if you've
+never used catkin.
+
+wstool is quite straightforward and can be picked up easily. Basically, wstool
+will look at a .rosinstall file that contains the repos to check out or update.
+You can perform operations like update, diff, and status on multiple
+repositories at once.
+
 To create a ROS workspace for OceanWATERS first use the setup.bash script
 provided in the ROS installation to set required ROS environment variables:
 
@@ -208,7 +217,7 @@ cd oceanwaters_ws/src
 Then checkout the top level OceanWATERS git repository:
 
 ```
-git clone https://github.com/nasa/OceanWATERS
+git clone https://github.com/nasa/ow_simulator.git
 ```
 
 ROS’ wstool will be used to checkout additional repositories containing the
@@ -218,33 +227,41 @@ check out or update. The OceanWATERS repository contains a number of `.rosinstal
 files for different uses. Create a link to the default repository list:
 
 ```
-ln -s oceanwaters/workspaces/oceanwaters_v1.rosinstall .rosinstall
+ln -s ow_simulator/oceanwaters/workspaces/oceanwaters.rosinstall .rosinstall
 ```
-
-Note: if use of the provided autonomy module is not desired, and PLEXIL is not
-installed, comment out or remove the line referencing the `ow_autonomy` package
-in `oceanwaters_v1.rosinstall` to avoid build errors.
 
 Now use wstool to checkout/update the source code:
 
 ```
-wstool up
+wstool update
 ```
 
-The workspace will be built using catkin. Go to the top-level workspace
-directory and execute the catkin build command:
+To build the workspace, cd back up to the workspace directory and run catkin build. 
 
 ```
 cd ..
 catkin build
 ```
 
+NOTE: if catkin is not found, it was somehow left out of your ROS install.  Try:
+```
+sudo apt-get install python-catkin-tools
+```
+
+The first build of OceanWATERS will take an extra long time as the build process downloads
+around 2 GB of 3rd party code and data. The code and data will be cached in the src/ tree, 
+so subsequent builds should be much faster.
+
 Finally set OceanWATERS specific environment variables using the provided
 script:
 
 ```
-source devel/setup.bash
+source oceanwaters_ws/devel/setup.bash
 ```
 
 At this point you should see Gazebo related variables such as
-`GAZEBO_MODEL_PATH` set in your environment.
+`GAZEBO_MODEL_PATH` set in your environment.  You may wish to add the line above to your
+.bashrc file.
+
+Congratulations, your OceanWATERS installation and setup is complete!
+
