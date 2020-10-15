@@ -27,7 +27,9 @@ package. The ow\_autonomy package is built by default when building OceanWATERS,
 if PLEXIL has been installed. It can also be individually built with the
 command:
 
-> catkin build ow\_autonomy
+```
+catkin build ow\_autonomy
+```
 
 The central autonomy component is a ROS node named autonomy\_node and is simply
 referred to as the “autonomy node” in the following. The PLEXIL executive is
@@ -64,7 +66,9 @@ the autonomy node always runs a PLEXIL plan. The autonomy node must be started
 after the testbed is started. The following command will start the autonomy node
 with a simple demonstration plan:
 
-> $ roslaunch ow\_autonomy autonomy\_node.launch plan:="MoveGuardedDemo.plx"
+```
+roslaunch ow\_autonomy autonomy\_node.launch plan:="MoveGuardedDemo.plx"
+```
 
 The plan argument must correspond to a file with a .plp extension in the plans
 directory that has been compiled by building the ow\_autonomy package (i.e., the
@@ -81,7 +85,9 @@ containing “Test” or “Demo” in their filename), and a Europa reference m
 plan, ReferenceMission1.plp. This plan, a substantive autonomy example, is run as
 follows.
 
-> $ roslaunch ow\_autonomy autonomy\_node.launch plan:="ReferenceMission1.plx"
+```
+roslaunch ow\_autonomy autonomy\_node.launch plan:="ReferenceMission1.plx"
+```
 
 The ReferenceMission1 plan is the root of a hierarchy of plans, all found in
 the same directory. It is a simplification of the Sol 0 activities as described in
