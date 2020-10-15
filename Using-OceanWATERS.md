@@ -3,7 +3,9 @@ Launching and Running the Simulation
 
 To run OceanWATERS, execute the following command:
 
-> roslaunch ow atacama_y1a.launch
+```
+roslaunch ow atacama_y1a.launch
+```
 
 this will result in the production of a fair amount of console output as well as
 display of `rqt`, `RViz`, and `Gazebo` windows that are useful for debugging
@@ -52,23 +54,31 @@ ROS provides a number of tools in addition to `rqt_gui` for monitoring message
 traffic as well as understanding system configuration and node connectivity. The
 following command:
 
-> rosnode list
+```
+rosnode list
+```
 
 will list all running nodes. The rostopic command-line tool provides a means of
 interacting with the ROS topics of a running network of ROS nodes. For example:
 
-> rostopic list
+```
+rostopic list
+```
 
 will list the current active topics, and:
 
-> rostopic echo /topic_name
+```
+rostopic echo /topic_name
+```
 
 will display messages published to the `/topic_name` topic. The rostopic tool
 also provides the capability to manually publish a message on a topic. Similar
 to rostopic, the rosservice command line tool provides information on active
 services. For example:
 
-> rosservice list
+```
+rosservice list
+```
 
 will list current active services. The `rqt_gui` tool can display a graph of ROS
 nodes with topics, this facility is also available in the standalone `rqt_graph`
@@ -109,7 +119,9 @@ file.
 Once configuration files are set, launch the simulation using the method
 described in 2.3 only set the `record_bag` flag to true.
 
-> roslaunch ow europa_terminator_workspace.launch record_bag:=true
+```
+roslaunch ow europa_terminator_workspace.launch record_bag:=true
+```
 
 A file with the extension ".bag.active" should now appear in your `~/.ros`
 directory, or `$ROS_HOME`. When the simulation ends, this file's extension will
