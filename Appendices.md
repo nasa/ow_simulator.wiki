@@ -116,7 +116,7 @@ characterization and scoop configuration.
 Appendix C
 ----------
 
-Deleted.  See [TBD] detailed PLEXIL installation instructions.
+Deleted.  Detailed PLEXIL installation instructions may be found in [oceanwaters/doc/setup_dev_env.md](oceanwaters/doc/setup_dev_env.md).
 
 Appendix D
 ----------
