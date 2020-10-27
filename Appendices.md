@@ -116,7 +116,7 @@ characterization and scoop configuration.
 Appendix C
 ----------
 
-Deleted.  See [Installation](Installation) wiki for detailed PLEXIL installation instructions.
+Deleted.  See [TBD] detailed PLEXIL installation instructions.
 
 Appendix D
 ----------
