@@ -2,12 +2,14 @@ Launching and Running the Simulation
 ------------------------------------
 
 To run OceanWATERS, execute the following command:
-
 ```
+cd oceanwaters_ws
+source devel/setup.bash
 roslaunch ow atacama_y1a.launch
 ```
+(Subsequent launches in the same console will only require the last line.)
 
-this will result in the production of a fair amount of console output as well as
+This will result in the production of a fair amount of console output as well as
 display of `rqt`, `RViz`, and `Gazebo` windows that are useful for debugging
 and system understanding. The `rqt_gui` tool provides a customizable GUI for
 inspecting inter-process messaging and viewing simulated camera images. [RViz](http://wiki.ros.org/rviz)
