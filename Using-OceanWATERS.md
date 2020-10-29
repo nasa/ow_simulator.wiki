@@ -1,7 +1,11 @@
 Launching and Running the Simulation
 ------------------------------------
+If you have not already done so, you will need to set up your development
+environment, download OceanWATERS, and build it. To do this, see the [Getting
+Started](https://github.com/nasa/ow_simulator#getting-started) section in our
+main code repository.
 
-To run OceanWATERS, execute the following command:
+To run OceanWATERS, execute the following commands:
 ```
 cd oceanwaters_ws
 source devel/setup.bash
@@ -10,9 +14,9 @@ roslaunch ow atacama_y1a.launch
 (Subsequent launches in the same console will only require the last line.)
 
 This will result in the production of a fair amount of console output as well as
-display of `rqt`, `RViz`, and `Gazebo` windows that are useful for debugging
-and system understanding. The `rqt_gui` tool provides a customizable GUI for
-inspecting inter-process messaging and viewing simulated camera images. [RViz](http://wiki.ros.org/rviz)
+display of `rqt`, `rviz`, and `Gazebo` windows that are useful for debugging
+and system understanding. `rqt` provides a customizable GUI for inspecting
+inter-process messaging and viewing simulated camera images. [rviz](http://wiki.ros.org/rviz)
 provides interactive 3D visualization showing planned lander arm trajectories
 and executed arm trajectories, and the Gazebo GUI provides interactive 3D
 visualization of the lander operating within the planetary surface environment.
@@ -46,13 +50,19 @@ running OceanWATERS and an introduction to the simulator's capabilities.
 
 ### System Introspection
 
+When launching OceanWATERS in its default configuration, some windows will
+appear on your screen. Among these are `gzclient` (Gazebo's user interface),
+`rviz`, and `rqt`. These are the most feature-rich tools for introspection,
+debugging, and human interaction in a ROS/Gazebo simulation, and they should be
+your first stop for understanding what is happening in OceanWATERS.
+
 ROS inter-process communication is in the form of messages published and
 subscribed to on named channels, or [topics](http://wiki.ros.org/Topics), in ROS terminology. In
 addition to topics, ROS implements concepts of [services and actions](https://wiki.ros.org/ROS/Patterns/Communication#Communication_via_Topics_vs_Services_vs_X).
-Processes communicating via ROS topics, services, or actions are referred to as
-*nodes*.
+A processes communicating via ROS topics, services, or actions is referred to as
+a `node`.
 
-ROS provides a number of tools in addition to `rqt_gui` for monitoring message
+ROS provides a number of tools for monitoring message
 traffic as well as understanding system configuration and node connectivity. The
 following command:
 
@@ -82,7 +92,9 @@ services. For example:
 rosservice list
 ```
 
-will list current active services. The `rqt_gui` tool can display a graph of ROS
+will list current active services.
+
+The `rqt` tool can display a graph of ROS
 nodes with topics, this facility is also available in the standalone `rqt_graph`
 tool.
 
