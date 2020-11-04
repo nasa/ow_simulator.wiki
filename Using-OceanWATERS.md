@@ -65,33 +65,33 @@ a `node`.
 ROS provides a number of tools for monitoring message
 traffic as well as understanding system configuration and node connectivity. The
 following command:
-
 ```
 rosnode list
 ```
 
-will list all running nodes. The rostopic command-line tool provides a means of
-interacting with the ROS topics of a running network of ROS nodes. For example:
+will list all running nodes. To learn a particular node's details, such as
+information about its subscriptions and services, use:
+```
+rosnode info <node name>
+```
 
+The rostopic command-line tool provides a means of
+interacting with the ROS topics of a running network of ROS nodes. For example:
 ```
 rostopic list
 ```
-
 will list the current active topics, and:
-
 ```
 rostopic echo /topic_name
 ```
-
 will display messages published to the `/topic_name` topic. The rostopic tool
-also provides the capability to manually publish a message on a topic. Similar
-to rostopic, the rosservice command line tool provides information on active
-services. For example:
+also provides the capability to manually publish a message on a topic.
 
+Similar to rostopic, the rosservice command line tool provides information on
+active services. For example:
 ```
 rosservice list
 ```
-
 will list current active services.
 
 The `rqt` tool can display a graph of ROS
