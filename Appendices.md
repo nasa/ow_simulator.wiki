@@ -124,40 +124,37 @@ Appendix D
 ### Lander Command and Telemetry Dictionary
 
 The following table lists the available lander operations and their associated
-PLEXIL commands and ROS topics on which messages are published by the autonomy
+PLEXIL command or ROS topics on which messages are published by the autonomy
 module.
 
-| **Component** | **Operation**   | **PLEXIL Command** | **ROS Action/Service**      | **ROS Topics**                           |
+| **Component** | **Operation**   | **PLEXIL Command** | **ROS Action/Service**      | **ROS Topic**                           |
 |---------------|-----------------|--------------------|-----------------------------|------------------------------------------|
-| Antenna       | Pan             | pan\_antenna       | N/A                         | /ant\_pan\_position\_controller/command  |
-| Antenna       | Tilt            | tilt\_antenna      | N/A                         | /ant\_tilt\_position\_controller/command |
-| Arm           | Guarded Move    | guarded\_move      | ow\_lander::GuardedMove     | N/A                                      |
-| Arm           | Linear Trench   | dig\_linear        | ow\_lander::DigLinear       | N/A                                      |
-| Arm           | Circular Trench | dig\_circular      | ow\_lander::DigCircular     | N/A                                      |
-| Arm           | Stow            | stow               | ow\_lander::stow            | N/A                                      |
-| Arm           | Unstow          | unstow             | ow\_lander::unstow          | N/A                                      |
-| Arm           | Grind           | grind              | ow\_lander::grind           | N/A                                      |
-| Arm           | Deliver Sample  | deliver\_sample    | ow\_lander::deliver\_sample | N/A                                      |
-| Camera        | Take Picture    | take\_picture      | N/A                         | /StereoCamera/left/image\_trigger        |
+| Antenna       | Pan             | `pan_antenna`       | N/A                         | `/ant_pan_position_controller/command` |
+| Antenna       | Tilt            | `tilt_antenna`      | N/A                         | `/ant_tilt_position_controller/command`|
+| Arm           | Guarded Move    | `guarded_move`      | `ow_lander::GuardedMove`     | N/A                                      |
+| Arm           | Linear Trench   | `dig_linear`        | `ow_lander::DigLinear`       | N/A                                      |
+| Arm           | Circular Trench | `dig_circular`      | `ow_lander::DigCircular`     | N/A                                      |
+| Arm           | Stow            | `stow`               | `ow_lander::stow`            | N/A                                      |
+| Arm           | Unstow          | `unstow`             | `ow_lander::unstow`          | N/A                                      |
+| Arm           | Grind           | `grind`              | `ow_lander::grind`           | N/A                                      |
+| Arm           | Deliver Sample  | `deliver_sample`    | `ow_lander::deliver_sample` | N/A                                      |
+| Camera        | Take Picture    | `take_picture`      | N/A                         | `/StereoCamera/left/image_trigger`        |
 
-The following table lists the available lander telemetry and its associated
-PLEXIL lookups and ROS topics on which messages are published by the simulator.
+The following table lists the available lander telemetries and their associated
+PLEXIL lookups and/or ROS topics on which messages are published by the simulator.
 
 | **Component** | **Telemetry**                 | **PLEXIL Lookup**             | **ROS Topics**                         |
 |---------------|-------------------------------|-------------------------------|----------------------------------------|
-| Antenna       | Pan Angle <br> Pan Velocity   | PanDegrees <br> PanVelocity   | /ant_pan_position_controller/state joint_states                    |
-| Antenna       | Tilt Angle <br> Tilt Velocity | TiltDegrees <br> TiltVelocity | /ant_tilt_position_controller/state/joint_states                          |
-| Arm           | *joint \* property*<sup>1</sup> (cartesian product) | *Joint ++ Property*<sup>2</sup> (concatenation)   | /joint_states    |
-| Camera        | Raw Image                | ImageReceived            | /StereoCamera/left/image\_raw          |
+| Antenna       | Pan Angle <br> Pan Velocity   | `PanDegrees` <br> `PanVelocity`   | `/ant_pan_position_controller/state joint_states`                  |
+| Antenna       | Tilt Angle <br> Tilt Velocity | TiltDegrees <br> TiltVelocity | `/ant_tilt_position_controller/state/joint_states`                          |
+| Arm           | *joint \* property*<sup>1</sup> (cartesian product) | N/A   | `/joint_states`    |
+| Camera        | Raw Image                | `ImageReceived` (boolean indicating receipt) | `/StereoCamera/left/image\_raw`          |
 
 --------------------------------------------------------------------------------
 
 1. joint = { *shoulder yaw, shoulder pitch, proximal pitch, distal pitch,
     hand yaw, scoop yaw, antenna pan, antenna tilt* }. property = { *position*,
     *velocity*, *effort* }.
-
-2. Joints are ShoulderYaw, ShoulderPitch, ProximalPitch, Distal Pitch, Hand
-    Yaw, Scoop Yaw, Antenna Pan, Antenna Tilt. Properties are Position,
 
 --------------------------------------------------------------------------------
 
