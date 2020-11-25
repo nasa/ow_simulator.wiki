@@ -102,8 +102,7 @@ currently available are:
 
 Among the services above, the first six create a .csv file containing trajectories that the joints have to follow in order to accomplish the corresponding action. The publish_trajectory service is called whenever that trajectory needs to be executed. For instance, if the user wants to simulate the arm collecting a sample at a specific location through a circular motion, the dig_circular service should be called for the planning, followed by publish_trajectory for the plan execution.
 
-The OceanWATERS *autonomy* *node* described in section 3.6.2 uses different subsets of the available motions to dig and collect
-samples. 
+The OceanWATERS *autonomy* *node* described in a subsequent page (see sidebar) uses different subsets of the available motions to dig and collect samples. 
 
 While MoveIt provides solution to the planning problem, the definition of the problem is done using the ROS Python API. Python scripts are written and stored in the ow_lander>config folder. Every time a service is called, the corresponding script runs and provides MoveIt with the motion planning problem to be solved.
 
