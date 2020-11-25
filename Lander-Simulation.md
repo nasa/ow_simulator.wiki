@@ -223,13 +223,15 @@ topics:
 
 | ROS topic                                    | Description                                                           |
 |----------------------------------------------|-----------------------------------------------------------------------|
-| /power\_system\_node/state\_of\_charge       | Estimation of the current battery voltage level.                      |
-| /power\_system\_node/remaining\_useful\_life | The current best prediction for time left until the end of discharge. |
+| `/power_system_node/state_of_charge`       | Estimation of the current battery voltage level.                      |
+| `/power_system_node/remaining_useful_life` | The current best prediction for time left until the end of discharge. |
 
 Both topics are published at a default rate of 1Hz. The average computing power,
 average power consumption from other lander functions such as cameras and
 thermal systems, and the battery temperature are estimates which may need to be
 adjusted by the user for more specific cases.
+
+**NOTE: In the current release of OceanWATERS, the power system node is not integrated with a battery model -- this is work in progress.  The ROS topics listed in the table above broadcast SOC and RUL values that are read from static power profiles found in `.csv` files in the `ow_simulator/ow_power_system/data` directory.  See the `README.md` file in the parent directory for instructions on power profile selection.**
 
 --------------------------------------------------------------------------------
 
