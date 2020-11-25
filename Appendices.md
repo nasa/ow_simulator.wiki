@@ -124,10 +124,10 @@ Appendix D
 ### Lander Command and Telemetry Dictionary
 
 The following table lists the available lander operations and their associated
-PLEXIL command or ROS topics on which messages are published by the autonomy
+PLEXIL command and ROS Service _or_ ROS topic on which messages are published by the autonomy
 module.
 
-| **Component** | **Operation**   | **PLEXIL Command** | **ROS Action/Service**      | **ROS Topic**                           |
+| **Component** | **Operation**   | **PLEXIL Command** | **ROS Service**      | **ROS Topic**                           |
 |---------------|-----------------|--------------------|-----------------------------|------------------------------------------|
 | Antenna       | Pan             | `pan_antenna`       | N/A                         | `/ant_pan_position_controller/command` |
 | Antenna       | Tilt            | `tilt_antenna`      | N/A                         | `/ant_tilt_position_controller/command`|
