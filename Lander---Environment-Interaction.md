@@ -80,7 +80,7 @@ run will take and schedule accordingly.
 
 The Yade integration would use a custom Cosimulation Gazebo plugin for ROS. The plugin allows the user to initially either select from preset terrain profiles, such as: snow, sand, and ice, which have been used and tested in development, or to provide characterization parameters for a custom terrain. As previously mentioned, the user-specified parameters may include material properties, end effector properties, and/or YADE simulation parameters. Additionally, the user may specify where raw force and torque feedback output files are generated. This provides the user with high levels of flexibility in catering the simulation to a specific use case.
 
-The parameters are utilized to create a wrapper for the use case that interacts with the Yade API to generate a simulation. The terrain interaction scenario would be completed by Yade and the output files found in the directory specified by the user. The output files are also parsable by the Cosimulation plugin to scan for potential system failure based on preset tolerances. The plugin can inform the user of when and where failure might be expected based on the simulation results. 
+The parameters would be utilized to create a wrapper for the use case that interacts with the Yade API to generate a simulation. The terrain interaction scenario would be completed by Yade and the output files found in the directory specified by the user. The output files are also parsable by the Cosimulation plugin to scan for potential system failure based on preset tolerances. The plugin can inform the user of when and where failure might be expected based on the simulation results. 
 
 
 --------------------------------------------------------------------------------
