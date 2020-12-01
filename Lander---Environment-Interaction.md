@@ -56,7 +56,7 @@ details.
 
 Computation of force and torque resulting from a custom terrain interaction
 scenario may be supported in OceanWATERS at a later software release. This
-planned feature will allow users to specify:
+planned feature would allow users to specify:
 
 -   Material properties of the scooped terrain, such as: density, internal
     friction, cohesion, and elastic properties.
