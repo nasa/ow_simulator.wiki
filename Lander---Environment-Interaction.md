@@ -30,7 +30,7 @@ simulations performed using the commercial DEM software EDEM.
 Future releases of OceanWATERS may allow the user to implement customized
 terrain interaction feedback for any end-effector configuration, particle shape,
 bulk material properties, sample collection procedure.  For example, this may be achieved by
-incorporating the open source DEM software Yade in the OceanWATERS simulation.
+incorporating the open source DEM software Yade in the OceanWATERS simulation.  See below for further details.
 
 ### Precomputed Robotic Arm Force/Torque Tables
 
