@@ -69,13 +69,13 @@ exercising common simulator functions.
 
 4. Watch `rqt`, `rviz`, and `gazebo` as the lander plans and executes this
 sequence of operations (it will take about 8 minutes):
-  1. Brief landing site imaging: antenna tilts, pans in several iterations,
-     taking pictures. The images should be visible in `rqt`.
-  2. The arm is made ready using the `unstow` service.
-  3. A `guarded_move` is performed in order to determine the height of the ground.
-  4. A trench parallel to the arm is dug using the `grind` service. There will
-     likely be no visual modification to the terrain; we need to work on that.
-  5. Tailings are removed using `dig_circular`. There will be visible modification
-     of the terrain.
-  6. The arm is stowed using the `stow` service.
+   1. Brief landing site imaging: antenna tilts, pans in several iterations,
+      taking pictures. The images should be visible in `rqt`.
+   2. The arm is made ready using the `unstow` service.
+   3. A `guarded_move` is performed in order to determine the height of the ground.
+   4. A trench parallel to the arm is dug using the `grind` service. There will
+      likely be no visual modification to the terrain; we need to work on that.
+   5. Tailings are removed using `dig_circular`. There will be visible modification
+      of the terrain.
+   6. The arm is stowed using the `stow` service.
 
