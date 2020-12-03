@@ -80,7 +80,7 @@ with the initial release of the software are summarized as:
 5.  Dig circular: dig out excavated or loose material with the scoop performing a circular motion.
 6.  Dig linear: dig out excavated or loose material with the scoop performing a linear motion.
 7.  Deliver sample: deliver samples to the Sample Transfer Dock.
-8.  Discard sample: discard redundant samples.
+8.  Discard sample: discard tailing.
 
 The arm motion planning for each of the above operations is done by means of ROS services. Services
 can be visualized running
@@ -90,15 +90,15 @@ can be visualized running
 while the OceanWATERS simulation is running. The motion planning services
 currently available are:
 
-| ROS service                       | Description                                |
-|-----------------------------------|--------------------------------------------|
-| /planning/arm/dig\_circular       | Dig with the scoop using a circular motion |
-| /planning/arm/dig\_linear         | Dig with the scoop using a linear motion   |
-| /planning/arm/guarded\_move       | Move the scoop or grinder to the surface   |
-| /planning/arm/stow                | Move the arm to the stowed configuration   |
-| /planning/arm/deliver\_sample     | Deliver collected sample to the dock       |
-| /planning/arm/grind               | Use the grinder to excavate a trench       |
-| /planning/arm/publish\_trajectory | Use the grinder to excavate a trench       |
+| ROS service                       | Description                                   |
+|-----------------------------------|-----------------------------------------------|
+| /planning/arm/dig\_circular       | Dig with the scoop using a circular motion    |
+| /planning/arm/dig\_linear         | Dig with the scoop using a linear motion      |
+| /planning/arm/guarded\_move       | Move the scoop or grinder to the surface      |
+| /planning/arm/stow                | Move the arm to the stowed configuration      |
+| /planning/arm/deliver\_sample     | Discard or deliver to dock collected material |
+| /planning/arm/grind               | Use the grinder to excavate a trench          |
+| /planning/arm/publish\_trajectory | Use the grinder to excavate a trench          |
 
 Among the services above, the first six create a .csv file containing trajectories that the joints have to follow in order to accomplish the corresponding action. The publish_trajectory service is called whenever that trajectory needs to be executed. For instance, if the user wants to simulate the arm collecting a sample at a specific location through a circular motion, the dig_circular service should be called for the planning, followed by publish_trajectory for the plan execution.
 
