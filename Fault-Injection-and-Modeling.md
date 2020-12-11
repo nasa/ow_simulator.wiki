@@ -16,14 +16,14 @@ To see all possible faults, do this:
 
 To set a particular fault:
 
-`rosrun dynamic\_reconfigure dynparam set /faults ant\_pan\_encoder\_failure True`
+`rosrun dynamic_reconfigure dynparam set /faults ant_pan_encoder_failure True`
 
 Here is more information about
 [dynparam](http://wiki.ros.org/dynamic_reconfigure#dynamic_reconfigure.2BAC8-groovy.dynparam_command-line_tool).
 
 Note: you cannot use rosparam to set faults:
 
-`rosparam set /faults/ant\_pan\_encoder\_failure True`
+`rosparam set /faults/ant_pan_encoder_failure True`
 
 That will set the param on the faults node, but it will not propagate to the
 rest of the simulation.
@@ -41,15 +41,15 @@ useful.
 
 Include the `dynamic_reconfigure` client API:
 
-`import dynamic\_reconfigure.client`
+`import dynamic_reconfigure.client`
 
 Next, set faults on the faults node from anywhere in your script:
 
 ```
-client = dynamic\_reconfigure.client.Client('/faults')
-params = { 'ant\_pan\_encoder\_failure' : 'True',
-'ant\_tilt\_torque\_sensor\_failure' : 'True' }
-config = client.update\_configuration(params)
+client = dynamic_reconfigure.client.Client('/faults')
+params = { 'ant\_pan_encoder_failure' : 'True',
+'ant_tilt_torque_sensor_failure' : 'True' }
+config = client.update_configuration(params)
 ```
 
 ### Faults
@@ -62,22 +62,22 @@ while the OceanWATERS simulation is running. The fault topics currently
 available are:
 
 ```
-/faults/ant\_pan\_encoder\_failure
-/faults/ant\_pan\_torque\_sensor\_failure
-/faults/ant\_tilt\_encoder\_failure
-/faults/ant\_tilt\_torque\_sensor\_failure
-/faults/dist\_pitch\_encoder\_failure
-/faults/dist\_pitch\_torque\_sensor\_failure
-/faults/hand\_yaw\_encoder\_failure
-/faults/hand\_yaw\_torque\_sensor\_failure
-/faults/prox\_pitch\_encoder\_failure
-/faults/prox\_pitch\_torque\_sensor\_failure
-/faults/scoop\_yaw\_encoder\_failure
-/faults/scoop\_yaw\_torque\_sensor\_failure
-/faults/shou\_pitch\_encoder\_failure
-/faults/shou\_pitch\_torque\_sensor\_failure
-/faults/shou\_yaw\_encoder\_failure
-/faults/shou\_yaw\_torque\_sensor\_failure
+/faults/ant_pan_encoder_failure
+/faults/ant_pan_torque_sensor_failure
+/faults/ant_tilt_encoder_failure
+/faults/ant_tilt_torque_sensor_failure
+/faults/dist_pitch_encoder_failure
+/faults/dist_pitch_torque_sensor_failure
+/faults/hand_yaw_encoder_failure
+/faults/hand_yaw_torque_sensor_failure
+/faults/prox_pitch_encoder_failure
+/faults/prox_pitch_torque_sensor_failure
+/faults/scoop_yaw_encoder_failure
+/faults/scoop_yaw_torque_sensor_failure
+/faults/shou_pitch_encoder_failure
+/faults/shou_pitch_torque_sensor_failure
+/faults/shou_yaw_encoder_failure
+/faults/shou_yaw_torque_sensor_failure
 ```
 
 ### Further reading
