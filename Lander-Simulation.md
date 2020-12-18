@@ -165,8 +165,8 @@ gamma default to having no effect.
 
 | ROS topic                                          | Default Value |
 |----------------------------------------------------|---------------|
-| /gazebo/plugins/camera\_sim/exposure <br> /gazebo/plugins/camera\_sim/gui/exposure                      | 0.02 sec      |
-| /gazebo/plugins/camera\_sim/energy\_conversion <br> /gazebo/plugins/camera\_sim/gui/energy\_conversion  | 0.01625       |
+| /gazebo/plugins/camera\_sim/exposure <br> /gazebo/plugins/camera\_sim/gui/exposure                      | 0.05 sec      |
+| /gazebo/plugins/camera\_sim/energy\_conversion <br> /gazebo/plugins/camera\_sim/gui/energy\_conversion  | 0.005         |
 | /gazebo/plugins/camera\_sim/read\_noise <br> /gazebo/plugins/camera\_sim/gui/read\_noise                | 0.64          |
 | /gazebo/plugins/camera\_sim/shot\_noise <br> /gazebo/plugins/camera\_sim/gui/shot\_noise                | 0.091         |
 | /gazebo/plugins/camera\_sim/gain <br> /gazebo/plugins/camera\_sim/gui/gain                              | 1.0           |
