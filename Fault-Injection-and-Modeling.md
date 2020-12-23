@@ -86,9 +86,10 @@ shou_yaw_torque_sensor_failure
 ```
 ### Messages
 
-Upon the triggering of faults, we have two additional topics that report on the status of the arm. Currently, we report only arm-hardware errors, and system faults-arm execution errors. 
+Upon the triggering of faults, we have two additional topics that report on the status of the arm. Currently, we report only arm-hardware errors and system faults-arm execution errors. These are published on two topics, called /system_faults_status and /arm_faults_status. 
 
 1) SystemFaults Message
+```
 #System fault status mask
 Header header
 uint64 value
@@ -102,8 +103,10 @@ uint64 CAM_EXECUTION_ERROR = 32
 uint64 PT_GOAL_ERROR = 64
 uint64 PT_EXECUTION_ERROR = 128
 uint64 LANDER_EXECUTION_ERROR = 256
+```
 
 2) ArmFaults Message
+```
 #Arm fault status
 Header header
 int32 value
@@ -116,6 +119,7 @@ int32 PositionLimit = 5
 int32 TorqueLimit = 6
 int32 VelocityLimit = 7
 int32 NoForceData = 8
+```
 
 ### Further reading
 
