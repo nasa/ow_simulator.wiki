@@ -56,28 +56,66 @@ config = client.update_configuration(params)
 
 All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults.
 
+The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states, and this information is routed to the faults node, which adds any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
 
-while the OceanWATERS simulation is running. The fault topics currently
-available are:
+Before:
+gazebo -> /joint_states (original) -> joint_state_publisher
+
+Now:
+gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
+       
+while the OceanWATERS simulation is running. The arm components that we can inject failure to are:
 
 ```
-/faults/ant_pan_encoder_failure
-/faults/ant_pan_torque_sensor_failure
-/faults/ant_tilt_encoder_failure
-/faults/ant_tilt_torque_sensor_failure
-/faults/dist_pitch_encoder_failure
-/faults/dist_pitch_torque_sensor_failure
-/faults/hand_yaw_encoder_failure
-/faults/hand_yaw_torque_sensor_failure
-/faults/prox_pitch_encoder_failure
-/faults/prox_pitch_torque_sensor_failure
-/faults/scoop_yaw_encoder_failure
-/faults/scoop_yaw_torque_sensor_failure
-/faults/shou_pitch_encoder_failure
-/faults/shou_pitch_torque_sensor_failure
-/faults/shou_yaw_encoder_failure
-/faults/shou_yaw_torque_sensor_failure
+ant_pan_encoder_failure
+ant_pan_torque_sensor_failure
+ant_tilt_encoder_failure
+ant_tilt_torque_sensor_failure
+dist_pitch_encoder_failure
+dist_pitch_torque_sensor_failure
+hand_yaw_encoder_failure
+hand_yaw_torque_sensor_failure
+prox_pitch_encoder_failure
+prox_pitch_torque_sensor_failure
+scoop_yaw_encoder_failure
+scoop_yaw_torque_sensor_failure
+shou_pitch_encoder_failure
+shou_pitch_torque_sensor_failure
+shou_yaw_encoder_failure
+shou_yaw_torque_sensor_failure
 ```
+### Messages
+
+Upon the triggering of faults, we have two additional topics that report on the status of the arm. Currently, we report only arm-hardware errors, and system faults-arm execution errors. 
+
+1) SystemFaults Message
+#System fault status mask
+Header header
+uint64 value
+uint64 NONE = 0
+uint64 SYSTEM = 1
+uint64 ARM_GOAL_ERROR = 2
+uint64 ARM_EXECUTION_ERROR = 4
+uint64 TASK_GOAL_ERROR = 8
+uint64 CAM_GOAL_ERROR = 16
+uint64 CAM_EXECUTION_ERROR = 32
+uint64 PT_GOAL_ERROR = 64
+uint64 PT_EXECUTION_ERROR = 128
+uint64 LANDER_EXECUTION_ERROR = 256
+
+2) ArmFaults Message
+#Arm fault status
+Header header
+int32 value
+int32 None = 0
+int32 Hardware = 1
+int32 TrajectoryGeneration = 2
+int32 Collision = 3
+int32 EStop = 4
+int32 PositionLimit = 5
+int32 TorqueLimit = 6
+int32 VelocityLimit = 7
+int32 NoForceData = 8
 
 ### Further reading
 
