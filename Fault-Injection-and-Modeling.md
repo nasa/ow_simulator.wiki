@@ -54,9 +54,8 @@ config = client.update_configuration(params)
 
 ### Faults
 
-All possible fault topics can be seen by running:
+All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults.
 
-`rosparam list /faults`
 
 while the OceanWATERS simulation is running. The fault topics currently
 available are:
