@@ -22,13 +22,12 @@ for this reason, it is used only for planning the sample delivery, in order to h
 consistent solutions among different service calls. For the other planning services, 
 RRTConnect is used. 
 
-The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
-model. Arm joints are controlled by a proportional-derivative-integral (PID) effort-based controller.
-Before each arm motion execution, a trajectory has to be planned in the joint-space.
-The planning is done by MoveIt, which, given a target state in joint or Cartesian space,
-calculates the plan to be followed in order to achieve that target.
-
-The generated trajectory is then sent to the JointTrajectoryController for execution.
+The arm and the mast pan-tilt unit are actuated by controllers using a kinematic model. Arm joints are controlled by a 
+proportional-derivative-integral (PID) effort-based controller. For each arm activity, planning is performed using MoveIt
+with targets given in _joint space_, _Cartesian space_ or a combination of both. The select MoveIt planner generates a
+list of waypoints representing the trajectory that needs to be followed to get from the current state of the arm to the
+desired state. Each waypoint has a list of positions, velocities and accelerations for all joints involved in the current
+arm activity. The generated trajectory is then sent to the `effort_controller/JointTrajectoryController` for execution.
 
 When planning an arm trajectory, MoveIt considers a simplified collision
 model to avoid interference with the lander body parts, as well as the masses
