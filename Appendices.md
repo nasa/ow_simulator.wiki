@@ -127,18 +127,18 @@ The following table lists the available lander operations and their associated
 PLEXIL command and ROS Service _or_ ROS topic on which messages are published by the autonomy
 module.
 
-| **Component** | **Operation**   | **PLEXIL Command** | **ROS Service**      | **ROS Topic**                           |
-|---------------|-----------------|--------------------|-----------------------------|------------------------------------------|
-| Antenna       | Pan             | `pan_antenna`       | N/A                         | `/ant_pan_position_controller/command` |
-| Antenna       | Tilt            | `tilt_antenna`      | N/A                         | `/ant_tilt_position_controller/command`|
-| Arm           | Guarded Move    | `guarded_move`      | `ow_lander::GuardedMove`     | N/A                                      |
-| Arm           | Linear Trench   | `dig_linear`        | `ow_lander::DigLinear`       | N/A                                      |
-| Arm           | Circular Trench | `dig_circular`      | `ow_lander::DigCircular`     | N/A                                      |
-| Arm           | Stow            | `stow`               | `ow_lander::stow`            | N/A                                      |
-| Arm           | Unstow          | `unstow`             | `ow_lander::unstow`          | N/A                                      |
-| Arm           | Grind           | `grind`              | `ow_lander::grind`           | N/A                                      |
-| Arm           | Deliver Sample  | `deliver_sample`    | `ow_lander::deliver_sample` | N/A                                      |
-| Camera        | Take Picture    | `take_picture`      | N/A                         | `/StereoCamera/left/image_trigger`        |
+| **Component** | **Operation**   | **PLEXIL Command** | **ROS Service**              | **ROS Topic**                           |
+|---------------|-----------------|--------------------|------------------------------|-----------------------------------------|
+| Antenna       | Pan             | `pan_antenna`       | N/A                         | `/ant_pan_position_controller/command`  |
+| Antenna       | Tilt            | `tilt_antenna`      | N/A                         | `/ant_tilt_position_controller/command` |
+| Arm           | Guarded Move    | `guarded_move`      | `ow_lander::GuardedMove`    | N/A                                     |
+| Arm           | Linear Trench   | `dig_linear`        | `ow_lander::DigLinear`      | N/A                                     |
+| Arm           | Circular Trench | `dig_circular`      | `ow_lander::DigCircular`    | N/A                                     |
+| Arm           | Stow            | `stow`              | `ow_lander::stow`           | N/A                                     |
+| Arm           | Unstow          | `unstow`            | `ow_lander::unstow`         | N/A                                     |
+| Arm           | Grind           | `grind`             | `ow_lander::grind`          | N/A                                     |
+| Arm           | Deliver Sample  | `deliver_sample`    | `ow_lander::deliver_sample` | N/A                                     |
+| Camera        | Take Picture    | `take_picture`      | N/A                         | `/StereoCamera/left/image_trigger`      |
 
 The following table lists the available lander telemetries and their associated
 PLEXIL lookups and/or ROS topics on which messages are published by the simulator.

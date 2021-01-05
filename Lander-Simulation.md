@@ -13,29 +13,22 @@ Rapidly-exploring Random Tree (RRT) algorithm for OceanWATERS.
 RRT particularly suits our specific application because the motion 
 of the OceanWATERS lander arm is expected to be slow, and the
 expected component velocities are low. This means that dynamics effects would
-have a relatively low impact on the overall motion and forces. RRT\*, an
-extension of RRT achieves *asymptotic optimality*, which means that an *optimal*
+have a relatively low impact on the overall motion and forces. RRT\*, a 
+variant of RRT achieves *asymptotic optimality*, which means that an *optimal*
 solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
 of states with an optimal trajectory. RRT\* is more computationally intensive and, 
 for this reason, it is used only for planning the sample delivery, in order to have
 consistent solutions among different service calls. For the other planning services, 
-RRTConnect has been selected. 
+RRTConnect is used. 
 
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
-model. Arm joints are controlled by a proportional-derivative-integral (PID) position controller.
-Before each arm motion execution, a trajectory has to be planned in the joint-space. 
+model. Arm joints are controlled by a proportional-derivative-integral (PID) effort-based controller.
+Before each arm motion execution, a trajectory has to be planned in the joint-space.
 The planning is done by MoveIt, which, given a target state in joint or Cartesian space,
-calculates the plan to be followed in order to achieve that target. A plan consists of 
-a sequence of position, velocity, acceleration points that each joint should implement
-to achieve that motion. After a plan is created, MoveIt uses a so called "fake controller" to 
-create a file containing the wanted trajectory in joint space, in a .csv format, that will 
-be published for execution in Gazebo.
-The type of fake controller determines the resulting trajectory. In OceanWATERS, the "interpolate" 
-fake controllers is chosen because it interpolates the position points given by the plan, using
-a user-defined frequency. The type of fake controller and the desired frequency are 
-set in the fake_controllers.yaml file. 
+calculates the plan to be followed in order to achieve that target.
 
+The generated trajectory is then sent to the JointTrajectoryController for execution.
 
 When planning an arm trajectory, MoveIt considers a simplified collision
 model to avoid interference with the lander body parts, as well as the masses
@@ -85,22 +78,19 @@ with the initial release of the software are summarized as:
 The arm motion planning for each of the above operations is done by means of ROS services. Services
 can be visualized running
 
-> rosservice list /planning/arm
+> rosservice list /arm
 
 while the OceanWATERS simulation is running. The motion planning services
 currently available are:
 
-| ROS service                       | Description                                   |
-|-----------------------------------|-----------------------------------------------|
-| /planning/arm/dig\_circular       | Dig with the scoop using a circular motion    |
-| /planning/arm/dig\_linear         | Dig with the scoop using a linear motion      |
-| /planning/arm/guarded\_move       | Move the scoop or grinder to the surface      |
-| /planning/arm/stow                | Move the arm to the stowed configuration      |
-| /planning/arm/deliver\_sample     | Discard or deliver to dock collected material |
-| /planning/arm/grind               | Use the grinder to excavate a trench          |
-| /planning/arm/publish\_trajectory | Use the grinder to excavate a trench          |
-
-Among the services above, the first six create a .csv file containing trajectories that the joints have to follow in order to accomplish the corresponding action. The publish_trajectory service is called whenever that trajectory needs to be executed. For instance, if the user wants to simulate the arm collecting a sample at a specific location through a circular motion, the dig_circular service should be called for the planning, followed by publish_trajectory for the plan execution.
+| ROS service              | Description                                   |
+|--------------------------|-----------------------------------------------|
+| /arm/dig\_circular       | Dig with the scoop using a circular motion    |
+| /arm/dig\_linear         | Dig with the scoop using a linear motion      |
+| /arm/guarded\_move       | Move the scoop or grinder to the surface      |
+| /arm/stow                | Move the arm to the stowed configuration      |
+| /arm/deliver\_sample     | Discard or deliver to dock collected material |
+| /arm/grind               | Use the grinder to excavate a trench          |
 
 The OceanWATERS [autonomy node](https://github.com/nasa/ow_simulator/wiki/Autonomy) uses different subsets of the available motions to dig and collect samples. 
 
@@ -111,7 +101,7 @@ The ROS services have specific parameters to be specified in their message field
 There are two ways to call the ROS services: 
 * from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
 * from terminal, typing the proper ROS command. For instance, for dig_circular, a feasible command is:
-> rosservice call /planning/arm/dig_circular True 0 0 0 0 0 False
+> rosservice call /arm/dig_circular True 0 0 0 0 0 False
 
 
 ### Mast Pan/Tilt Head
