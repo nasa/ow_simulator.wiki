@@ -4,46 +4,36 @@ Manually run a few ROS services which command the planning and execution of robo
 movements.
 
 1. Launch OceanWATERS.
-  ```
+  ```bash
   cd oceanwaters_ws
   source devel/setup.bash
   roslaunch ow europa_terminator_workspace.launch
   ```
 
-2. In the `rqt` window, on the bottom left, click on Service Caller.
+2. In the `rqt` window, on the bottom left, click on **Service Caller**.
 
-3. From the Service Caller pulldown menu, select `/planning/arm/unstow`.
-Press Call.
+3. From the Service Caller pulldown menu, select `/arm/unstow` as shown below and press _Call_.
+<p align="center"><img src="./media/service_caller_unstow.png" width="40%" ></p>
 
-  `rqt` will become unresponsive. Watch the `unstow` maneuver being planned in the
-  'rviz' 3D window. When it is finished, `rqt` will become responsive again.
+4. Once you press _Call_ **rviz** will show you the planned trajectory. Then the lander arm will start
+moving following the same trajectory shown rviz. The **Service Caller** window will be unresponsive until
+the activity is complete. The following image shows a snapshot of **rviz** when _unstow_ is requested.  
 
-4. From the Service Caller pulldown menu, select `/planning/arm/publish_trajectory`.
-Set the `use_latest` boolean to `True`. Press Call.
+<p align="center"><img src="./media/rviz_unstow.png" width="40%" ></p>
 
-  In both `gazebo` and `rviz` you can watch the `unstow` maneuver execute.
-
-5. From the Service Caller pulldown menu, select `/planning/arm/grind`.
+5. From the Service Caller pulldown menu, select `/arm/grind`.
 Set the `use_defaults` boolean to `True`. Press Call.
 
   `rqt` will become unresponsive. Watch the `grind` maneuver being planned in the
-  'rviz' 3D window. When it is finished, `rqt` will become responsive again.
+  'rviz' 3D window and executed in the simulator. Once the maneuver it is finished, `rqt` will become
+  responsive again.
 
-6. From the Service Caller pulldown menu, select `/planning/arm/publish_trajectory`.
-Set the `use_latest` boolean to `True`. Press Call.
-
-  In both `gazebo` and `rviz` you can watch the `grind` maneuver execute.
-
-7. From the Service Caller pulldown menu, select `/planning/arm/dig_circular`.
+7. From the Service Caller pulldown menu, select `/arm/dig_circular`.
 Set the `use_defaults` boolean to `True`. Press Call.
 
   `rqt` will become unresponsive. Watch the `dig_circular` maneuver being planned in the
-  'rviz' 3D window. When it is finished, `rqt` will become responsive again.
-
-8. From the Service Caller pulldown menu, select `/planning/arm/publish_trajectory`.
-Set the `use_latest` boolean to `True`. Press Call.
-
-  In both `gazebo` and `rviz` you can watch the `dig_circular` maneuver execute.
+  'rviz' 3D window and executed in the simulator. Once the maneuver it is finished, `rqt` will become
+  responsive again.
 
 Autonomy Demo
 -------------
