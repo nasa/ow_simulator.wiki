@@ -30,7 +30,6 @@ cause them to emit warnings and errors before nodes are all properly
 communicating with one another. Some errors you may see:
 ```
 [ERROR] [1600978208.628103326]: Failed to find 3D sensor plugin parameters for octomap generation
-[ERROR] [1562963343.559613217]: Could not find the planner configuration 'None' on the param server
 [ERROR] [1562963345.732187182]: Got low value for ros::Time::now() in the solar frame publisher: 0.000000000
 [Err] [msgs.cc:2883] Unrecognized geometry type
 [Err] [CameraSimVisualPlugin.cpp:46] Camera is null. CameraSimVisualPlugin won't load.
