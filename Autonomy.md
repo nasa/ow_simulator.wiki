@@ -44,14 +44,14 @@ this package.
 
 ### PLEXIL Plans
 
-PLEXIL is fully documented on its open-source portal at `http://plexil.sourceforge.net`. This website,
+PLEXIL is fully documented on its open-source portal at `[Sourceforge](http://plexil.sourceforge.net)`. This website,
 a wiki, includes a reference manual covering the language, its executive, its
 interfacing framework, and many other components of PLEXIL. We suggest that the
 OceanWATERS user start here, and then proceed to examine the PLEXIL plans
 provided with the testbed, referring to the online reference manual as needed.
 
 All PLEXIL plans for OceanWATERS are found in `ow_autonomy/src/plans`. New PLEXIL
-plans should only be added to this directory. Plans need to be compiled and they
+plans should be added to this directory. Plans need to be compiled and they
 will be automatically compiled when the `ow_autonomy` package is built.<sup>1</sup>
 
 OceanWATERS plans are encoded as `.plp` files. This variant of PLEXIL plan files
