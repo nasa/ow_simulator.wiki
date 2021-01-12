@@ -44,7 +44,7 @@ this package.
 
 ### PLEXIL Plans
 
-PLEXIL is fully documented on its open-source portal at `[Sourceforge](http://plexil.sourceforge.net)`. This website,
+PLEXIL is fully documented on its open-source portal at [Sourceforge](http://plexil.sourceforge.net). This website,
 a wiki, includes a reference manual covering the language, its executive, its
 interfacing framework, and many other components of PLEXIL. We suggest that the
 OceanWATERS user start here, and then proceed to examine the PLEXIL plans
