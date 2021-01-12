@@ -50,7 +50,7 @@ interfacing framework, and many other components of PLEXIL. We suggest that the
 OceanWATERS user start here, and then proceed to examine the PLEXIL plans
 provided with the testbed, referring to the online reference manual as needed.
 
-All PLEXIL plans for OceanWATERS are found in `ow_autonomy/src/plans`. New PLEXIL
+All PLEXIL plans for OceanWATERS are found in [ow_autonomy/src/plans](https://github.com/nasa/ow_autonomy/tree/master/src/plans). New PLEXIL
 plans should be added to this directory. Plans need to be compiled and they
 will be automatically compiled when the `ow_autonomy` package is built.<sup>1</sup>
 
