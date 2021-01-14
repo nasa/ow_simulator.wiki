@@ -1,20 +1,9 @@
 # Dynamic Terrain ROS/Gazebo
 
-The OceanWATERS lander will be taking samples of terrain soil which will slightly change the environment / terrain around the rover after it is done taking these samples. To provide higher fidelity of the simulation, we reflect these changes as they occur at run-time.
+The OceanWATERS lander will be taking samples of terrain soil which will slightly change the environment / terrain around the rover after it is done taking these samples. To provide higher fidelity of the simulation, the Dynamic Terrain plugin reflects these changes as they occur at run-time.
 Updating the world / terrain is typically not featured in the majority of simulation software. For that we extended the functionality of Gazebo – the simulation software for OceanWATERS – to dynamically manipulate the terrain at run-time.
 
 <p align="center"><img src="./media/scene_dynamic_terrain_no_smooth.gif" width="40%" ></p>
-
-## Implementation Notes:
-To fully realize this feature we need to be able to access a sizable patch of the terrain and manipulate its vertices in real-time. The update should be reflected visually and physically too.
-Gazebo doesn't have built-in support for updating their heightmap but permits extending its functionality using plugins. To update both the visual and the physical terrain representation, two separate plugins have been developed: a VisualPlugin and Model Plugin. The VisualPlugin uses some exposed Gazebo API to update the heightmap used to generate the terrain. Once the heightmap has been updated then Gazebo can perform the necessary operations to update terrain being rendered. The ModelPlugin on the other hand updates the terrain collision info by updating another copy of the heightmap maintained by Gazebo for physics simulation. Special care had to be taken to make sure that changes in one plugin affects the same spot handled by the other plugin.
-Notes:
-
-* It is not possible to have this implemented using a single plugin.
-* The implementation assuming that the sampling of the heightmap is same for both plugins.
-* This has been only test to work with ODE Physics engine. Other physics engine supplied by Gazebo are unlikely to work.
-* To make sure that visual changes match with physical updates, terrain smoothing is not invoked after the update. This would only affects the updated region and not the entire terrain.
-
 ## Usage
 
 The package is made up of two plugins, namely DynamicTerrainModel (ModelPlugin) and DyanmicTerrainVisual (VisualPlugin). The two plugins are typically used together towards a terrain model, although it is possible to use each one separately. Once the plugins are activated you may perform an operation on the terrain by publishing to "ow_dynamic_terrain/modify_terrain_*" topics. Current available topics/operations are:
@@ -154,7 +143,10 @@ Meanwhile, the DynamicTerrainModel plugin adds the following three topics:
 /ow_dynamic_terrain/modify_terrain_patch/collision
 
 ### Notes
-Terrain updates happen almost instantly but this largely depends on terrain resolution, patch size and the machine used to run the simulation.
+* Terrain updates happen almost instantly but this largely depends on terrain resolution, patch size and the machine used to run the simulation.
+* The implementation assumes that the sampling of the heightmap is same for both plugins.
+* This has been only test to work with ODE Physics engine. Other physics engine supplied by Gazebo are unlikely to work.
+* To make sure that visual changes match with physical updates, terrain smoothing is not invoked after the update. This would only affects the updated region and not the entire terrain.
 
 ### Compatibility
 The IRGLinkTracksPlugin and DynamicTerrainVisual plugin may conflict with each other as both affect the visual appearance of the terrain.
