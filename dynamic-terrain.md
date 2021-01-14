@@ -1,16 +1,30 @@
 # Dynamic Terrain ROS/Gazebo
 
+* [Introduction](##introduction)
+* [Compatibility](##compatibility)
+* [Usage](##usage)
+  - [Modify Terrain with Circle](#modify-terrain-with-circle)
+  - [Modify Terrain with Ellipse](#modify-terrain-with-ellipse)
+  - [Modify Terrain with Image](#modify-terrain-with-image)
+* [Notes](##notes)
+
+## Introduction
 The OceanWATERS lander will be taking samples of terrain soil which will slightly change the environment / terrain around the rover after it is done taking these samples. To provide higher fidelity of the simulation, the Dynamic Terrain plugin reflects these changes as they occur at run-time.
 Updating the world / terrain is typically not featured in the majority of simulation software. For that we extended the functionality of Gazebo – the simulation software for OceanWATERS – to dynamically manipulate the terrain at run-time.
 
 <p align="center"><img src="./media/scene_dynamic_terrain_no_smooth.gif" width="40%" ></p>
+
+## Compatibility
+* The IRGLinkTracksPlugin and DynamicTerrainVisual plugin may conflict with each other as both affect the visual appearance of the terrain.
+* The DynamicTerrainVisual is also incompatible with the HeightmapLODPlugin; Either disable the plugin or configure it to always use the highest LOD level.
+
 ## Usage
 
 The package is made up of two plugins, namely DynamicTerrainModel (ModelPlugin) and DyanmicTerrainVisual (VisualPlugin). The two plugins are typically used together towards a terrain model, although it is possible to use each one separately. Once the plugins are activated you may perform an operation on the terrain by publishing to "ow_dynamic_terrain/modify_terrain_*" topics. Current available topics/operations are:
 
-- /ow_dynamic_terrain/modify_terrain_circle
-- /ow_dynamic_terrain/modify_terrain_ellipse
-- /ow_dynamic_terrain/modify_terrain_patch
+* /ow_dynamic_terrain/modify_terrain_circle
+* /ow_dynamic_terrain/modify_terrain_ellipse
+* /ow_dynamic_terrain/modify_terrain_patch
 
 ### Modify Terrain with Circle
 You may perform a circle modify terrain operation by publishing a message as follows:
@@ -80,7 +94,7 @@ Results obtained by slightly varying the outer and inner radii:
 
 TODO: ADD IMAGES
 
-### Modify Terrain with Patch
+### Modify Terrain with Image
 
 You may use the provide modify_terrain_patch helper utility to submit a tiff image to modify the terrain as shown in the example below:
 
@@ -142,16 +156,10 @@ Meanwhile, the DynamicTerrainModel plugin adds the following three topics:
 /ow_dynamic_terrain/modify_terrain_ellipse/collision
 /ow_dynamic_terrain/modify_terrain_patch/collision
 
-### Notes
+## Notes
 * Terrain updates happen almost instantly but this largely depends on terrain resolution, patch size and the machine used to run the simulation.
 * The implementation assumes that the sampling of the heightmap is same for both plugins.
 * This has been only test to work with ODE Physics engine. Other physics engine supplied by Gazebo are unlikely to work.
 * To make sure that visual changes match with physical updates, terrain smoothing is not invoked after the update. This would only affects the updated region and not the entire terrain.
-
-### Compatibility
-The IRGLinkTracksPlugin and DynamicTerrainVisual plugin may conflict with each other as both affect the visual appearance of the terrain.
-
-The DynamicTerrainVisual  is also incompatible with the HeightmapLODPlugin; Either disable the plugin or configure it to always use the highest LOD level.
-
 
 
