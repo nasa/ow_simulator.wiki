@@ -64,11 +64,11 @@ In the above example, with z value set to 2.0 and weight is -1.0 this would prod
 
 The following images shows how to perform a lower and a raise operations by varying the sign of the weight parameter; in each row of the example we use different value of the outer_radius and inner_radius:
 
-| Original                        | weight: -1.0                    | weight: +1.0                    |  
-|---------------------------------|---------------------------------|---------------------------------|
-|![](./media/terrain_original.png)|![](./media/terrain_original.png)|![](./media/terrain_original.png)|
-|![](./media/terrain_original.png)|![](./media/terrain_original.png)|![](./media/terrain_original.png)|
-|![](./media/terrain_original.png)|![](./media/terrain_original.png)|![](./media/terrain_original.png)|
+| **Original**                    | **weight: -1.0**<br>**position: {x: 0, y: 0, z: 0}**<br>**merge_method: add**| **weight: +1.0**<br>**position: {x: 0, y: 0, z: 0}**<br>**merge_method: add**  |
+|---------------------------------|----------------------------------|----------------------------------|
+|![](./media/terrain_original.png)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.001.png)<br>outer_radius: 0.1<br>*inner_radius: 0.001*|![](./media/weight_+1_mm_add_inner_radius_0.001.png)<br>outer_radius: 0.1<br>*inner_radius: 0.001*|
+|![](./media/terrain_original.png)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.05.png)<br>outer_radius: 0.1<br>*inner_radius: 0.05*|![](./media/weight_+1_mm_add_inner_radius_0.05.png)<br>outer_radius: 0.1<br>*inner_radius: 0.05*|
+|![](./media/terrain_original.png)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.1.png)<br>outer_radius: 0.1<br>*inner_radius: 0.1*|![](./media/weight_+1_mm_add_inner_radius_0.1.png)<br>outer_radius: 0.1<br>*inner_radius: 0.1*|
 
 
 ### Modify Terrain with Ellipse
