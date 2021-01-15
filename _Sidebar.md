@@ -8,5 +8,6 @@
   - [Environment Simulation](Environment-Simulation)
   - [Lander-Environment Interaction](Lander---Environment-Interaction)
   - [Fault Injection and Modeling](Fault-Injection-and-Modeling)
+  - [Dynamic Terrain](Dynamic-Terrain)
   - [Autonomy](Autonomy)
 - [Appendices](Appendices)
