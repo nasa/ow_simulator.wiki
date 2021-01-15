@@ -66,17 +66,17 @@ The following images shows how to perform a lower and a raise operations by vary
 
 | Original                    | *weight: -1.0*<br>position: {x: 0, y: 0, z: 0}<br>merge_method: add | *weight: +1.0*<br>position: {x: 0, y: 0, z: 0}<br>merge_method: add |
 |---------------------------------|----------------------------------|----------------------------------|
-|![](./media/terrain_original.png)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.001.png)<br>outer_radius: 0.1<br>*inner_radius: 0.001*|![](./media/weight_+1_mm_add_inner_radius_0.001.png)<br>outer_radius: 0.1<br>*inner_radius: 0.001*|
-|![](./media/terrain_original.png)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.05.png)<br>outer_radius: 0.1<br>*inner_radius: 0.05*|![](./media/weight_+1_mm_add_inner_radius_0.05.png)<br>outer_radius: 0.1<br>*inner_radius: 0.05*|
-|![](./media/terrain_original.png)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.1.png)<br>outer_radius: 0.1<br>*inner_radius: 0.1*|![](./media/weight_+1_mm_add_inner_radius_0.1.png)<br>outer_radius: 0.1<br>*inner_radius: 0.1*|
+|![](./media/terrain_original.jpeg)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.001.jpeg)<br>outer_radius: 0.1<br>*inner_radius: 0.001*|![](./media/weight_+1_mm_add_inner_radius_0.001.jpeg)<br>outer_radius: 0.1<br>*inner_radius: 0.001*|
+|![](./media/terrain_original.jpeg)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.05.jpeg)<br>outer_radius: 0.1<br>*inner_radius: 0.05*|![](./media/weight_+1_mm_add_inner_radius_0.05.jpeg)<br>outer_radius: 0.1<br>*inner_radius: 0.05*|
+|![](./media/terrain_original.jpeg)<br><br><br>|![](./media/weight_-1_mm_add_inner_radius_0.1.jpeg)<br>outer_radius: 0.1<br>*inner_radius: 0.1*|![](./media/weight_+1_mm_add_inner_radius_0.1.jpeg)<br>outer_radius: 0.1<br>*inner_radius: 0.1*|
 
 The following table shows the effect of varying the z value based along with the merge_method:
 | Original                    | *merge_method: add*<br>outer_radius: 0.1<br>inner_radius: 0.001<br>weight: -1.0 | *merge_method: min*<br>outer_radius: 0.1<br>inner_radius: 0.001<br>weight: -1.0<br> |
 |---------------------------------|----------------------------------|----------------------------------|
-|![](./media/terrain_original.png)<br>|![](./media/circle_add_z_2.jpg)<br>position: {x: 0, y: 0, z: *2*}|![](./media/circle_sub_z_2.jpg)<br>position: {x: 0, y: 0, z: *2*}|
-|![](./media/terrain_original.png)<br>|![](./media/circle_add_z_1.jpg)<br>position: {x: 0, y: 0, z: *1*}|![](./media/circle_sub_z_1.jpg)<br>position: {x: 0, y: 0, z: *1*}|
-|![](./media/terrain_original.png)<br>|![](./media/circle_add_z_0.jpg)<br>position: {x: 0, y: 0, z: *0*}|![](./media/circle_sub_z_0.jpg)<br>position: {x: 0, y: 0, z: *2*}|
-|![](./media/terrain_original.png)<br>|![](./media/circle_add_z_-1.jpg)<br>position: {x: 0, y: 0, z: *-1*}|![](./media/circle_sub_z_-1.jpg)<br>position: {x: 0, y: 0, z: *-1*}|
+|![](./media/terrain_original.jpeg)<br>|![](./media/circle_add_z_2.jpg)<br>position: {x: 0, y: 0, z: *2*}|![](./media/circle_sub_z_2.jpg)<br>position: {x: 0, y: 0, z: *2*}|
+|![](./media/terrain_original.jpeg)<br>|![](./media/circle_add_z_1.jpg)<br>position: {x: 0, y: 0, z: *1*}|![](./media/circle_sub_z_1.jpg)<br>position: {x: 0, y: 0, z: *1*}|
+|![](./media/terrain_original.jpeg)<br>|![](./media/circle_add_z_0.jpg)<br>position: {x: 0, y: 0, z: *0*}|![](./media/circle_sub_z_0.jpg)<br>position: {x: 0, y: 0, z: *2*}|
+|![](./media/terrain_original.jpeg)<br>|![](./media/circle_add_z_-1.jpg)<br>position: {x: 0, y: 0, z: *-1*}|![](./media/circle_sub_z_-1.jpg)<br>position: {x: 0, y: 0, z: *-1*}|
 
 
 ### Modify Terrain with Ellipse
@@ -102,13 +102,13 @@ Additionally, an ellipse can have an orientation parameter (measured in degrees)
 
 | Original                    | *orientation: 0* | *orientation: 45* | *orientation: 90* |
 |-----------------------------|------------------|-------------------|-------------------|
-|![](./media/terrain_original.png)|![](./media/ellipse_orientation_0.jpg)|![](./media/ellipse_orientation_45.jpg)|![](./media/ellipse_orientation_90.jpg)|
+|![](./media/terrain_original.jpeg)|![](./media/ellipse_orientation_0.jpg)|![](./media/ellipse_orientation_45.jpg)|![](./media/ellipse_orientation_90.jpg)|
 
 Results obtained by slightly varying the outer and inner radii:
 
 | Original                    | outer_radius_a: 0.2<br>outer_radius_b: 0.1<br>*inner_radius_a: 0.001*<br>*inner_radius_b: 0.001* |  outer_radius_a: 0.2<br>outer_radius_b: 0.1<br>*inner_radius_a: 0.05*<br>*inner_radius_b: 0.05* |  outer_radius_a: 0.2<br>outer_radius_b: 0.1<br>*inner_radius_a: 0.1*<br>*inner_radius_b: 0.1* |
 |-----------------------------|------------------|-------------------|-------------------|
-|![](./media/terrain_original.png)|![](./media/ellipse_inner_a_0.001_inner_b_0.001.jpg)|![](./media/ellipse_inner_a_0.05_inner_b_0.05.jpg)|![](./media/ellipse_inner_a_0.1_inner_b_0.1.jpg)|
+|![](./media/terrain_original.jpeg)|![](./media/ellipse_inner_a_0.001_inner_b_0.001.jpg)|![](./media/ellipse_inner_a_0.05_inner_b_0.05.jpg)|![](./media/ellipse_inner_a_0.1_inner_b_0.1.jpg)|
 
 ### Modify Terrain with Image
 
@@ -157,13 +157,13 @@ Results when using an image and varying the orientation:
 
 | Original                    | *orientation: 0*<br>merge_method: add | *orientation: 45*<br>merge_method: add | *orientation: 90*<br>merge_method: add |
 |-----------------------------|------------------|-------------------|-------------------|
-|![](./media/terrain_original.png)|![](./media/image_orientation_0.jpg)|![](./media/image_orientation_45.jpg)|![](./media/image_orientation_90.jpg)|
+|![](./media/terrain_original.jpeg)|![](./media/image_orientation_0.jpg)|![](./media/image_orientation_45.jpg)|![](./media/image_orientation_90.jpg)|
 
 Results obtained by varying (mainly) the merge_method and the z value for first case only:
 
 | Original                | orientation: 0<br>*position_z: 0*<br>*merge_method: add* | orientation: 0<br>*position_z: 1.5*<br>*merge_method: min* | orientation: 0<br>*position_z: 1.5*<br>*merge_method: max* | orientation: 0<br>*position_z: 1.5*<br>*merge_method: avg* |
 |-------------------------|------------------|-------------------|-------------------|-------------------|
-|![](./media/terrain_original.png)|![](./media/image_add.jpg)|![](./media/image_min.jpg)|![](./media/image_max.jpg)|![](./media/image_avg.jpg)
+|![](./media/terrain_original.jpeg)|![](./media/image_add.jpg)|![](./media/image_min.jpg)|![](./media/image_max.jpg)|![](./media/image_avg.jpg)
 
 
 ### Control Visual and Physical Aspects of the Terrain Individually
