@@ -1,12 +1,13 @@
 # Dynamic Terrain ROS/Gazebo
 
-* [Introduction](##introduction)
-* [Compatibility](##compatibility)
-* [Usage](##usage)
+* [Introduction](#introduction)
+* [Compatibility](#compatibility)
+* [Usage](#usage)
   - [Modify Terrain with Circle](#modify-terrain-with-circle)
   - [Modify Terrain with Ellipse](#modify-terrain-with-ellipse)
   - [Modify Terrain with Image](#modify-terrain-with-image)
-* [Notes](##notes)
+  - [Control Visual and Physical Aspects of the Terrain Individually](#control-visual-and-physical-aspects-of-the-terrain-individually)
+* [Notes](#notes)
 
 ## Introduction
 The OceanWATERS lander will be taking samples of terrain soil which will slightly change the environment / terrain around the rover after it is done taking these samples. To provide higher fidelity of the simulation, the Dynamic Terrain plugin reflects these changes as they occur at run-time.
