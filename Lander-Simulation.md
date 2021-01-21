@@ -18,7 +18,7 @@ variant of RRT achieves *asymptotic optimality*, which means that an *optimal*
 solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
 of states with an optimal trajectory. RRT\* is more computationally intensive and, 
-for this reason, it is used only for planning the sample delivery, in order to have
+for this reason, it is used only for planning the sample delivery and grinding motion, in order to have
 consistent solutions among different service calls. For the other planning services, 
 RRTConnect is used. 
 
@@ -95,7 +95,7 @@ The OceanWATERS [autonomy node](https://github.com/nasa/ow_simulator/wiki/Autono
 
 While MoveIt provides solution to the planning problem, the definition of the problem is done using the ROS Python API. Python scripts are written and stored in the ow_lander>config folder. Every time a service is called, the corresponding script runs and provides MoveIt with the motion planning problem to be solved.
 
-The ROS services have specific parameters to be specified in their message fields. The meaning of these message fields is specified in each of the .srv files, as line comments, in the ow_lander>srv folder.
+The ROS services have specific parameters to be set in their message fields. The meaning of these message fields is specified in each of the .srv files, as line comments, in the ow_lander>srv folder.
 
 There are two ways to call the ROS services: 
 * from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
