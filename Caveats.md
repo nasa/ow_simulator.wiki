@@ -1,5 +1,10 @@
 Caveats and Known Issues in this Release
 ----------------------------------------
+# ow_simulator
+
+## rqt
+
+When the simulator is started the arm services (`/arm/*`) are sometimes not in the Service Caller menu.  Refresh the list to see them.
 
 # irg_open
 
