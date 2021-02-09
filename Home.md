@@ -1,4 +1,4 @@
-Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guide
+Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guidej for Release 7
 ================================================================================================
 
 Authors:
