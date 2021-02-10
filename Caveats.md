@@ -6,9 +6,9 @@ Caveats and Known Issues in this Release
 
 When the simulator is started the arm services (`/arm/*`) are sometimes not in the Service Caller menu.  Refresh the list to see them.
 
-# irg_open
+## irg_open
 
-When first built, the following warning occurs.  It may be safely ignored, and if desired, suppressed with `catkin build --cmake-args -Wno-dev`.
+When first built, the following warning occurs.  It can be safely ignored, and if desired, suppressed with `catkin build --cmake-args -Wno-dev`.
 
 ```
 CMake Warning (dev) at /usr/share/cmake-3.10/Modules/FindBoost.cmake:911 (if):
