@@ -4,9 +4,85 @@ Autonomy algorithms can be made more robust by developing them against degraded
 lander systems. To simulate such degradation, faults can be injected into the
 simulation.
 
+### Faults
+
+All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults.
+
+Please note: The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states, and this information is routed to the faults node, which adds any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
+
+Before:
+gazebo -> /joint_states (original) -> joint_state_publisher
+
+Now:
+gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
+       
+#### Arm Faults 
+
+while the OceanWATERS simulation is running. The arm components that we can inject failure to are:
+
+```
+ant_pan_encoder_failure
+ant_pan_torque_sensor_failure
+ant_tilt_encoder_failure
+ant_tilt_torque_sensor_failure
+dist_pitch_encoder_failure
+dist_pitch_torque_sensor_failure
+hand_yaw_encoder_failure
+hand_yaw_torque_sensor_failure
+prox_pitch_encoder_failure
+prox_pitch_torque_sensor_failure
+scoop_yaw_encoder_failure
+scoop_yaw_torque_sensor_failure
+shou_pitch_encoder_failure
+shou_pitch_torque_sensor_failure
+shou_yaw_encoder_failure
+shou_yaw_torque_sensor_failure
+
+```
+
+##### Behavior
+On any instance or combination of arm faults, the expected behavior of gazebo is to stop all movement of the arm until the faults are removed. 
+
+#### Power Faults 
+
+There are also Power faults that are injectable:
+
+```
+low_state_of_charge_power_failure
+instantaneous_capacity_loss_power_failure
+thermal_power_failure
+```
+
+##### Behavior
+On any instance or combination of power faults, the expected behavior of the system is stop all but critical tasks. This behavior is in progess and currently power faults have no impact on the behavior of the system. 
+
 ### Usage
 
 Faults can be set in `rqt`, on the command line, or from a python script.
+
+#### rqt
+
+In `rqt`, look at the faults section in the `Dynamic Reconfigure` widget. There you
+can see and set all faults available in OceanWATERS. There, you can select any faults and check the box to inject that particular fault. 
+
+This is a good interface for becoming familiar with faults settings, but when
+running trials of new autonomy algorithms, scripted faults will probably be more
+useful.
+
+#### Python script
+
+Include the `dynamic_reconfigure` client API:
+
+`import dynamic_reconfigure.client`
+
+Next, set faults on the faults node from anywhere in your script:
+
+```
+client = dynamic_reconfigure.client.Client('/faults')
+params = { 'ant\_pan_encoder_failure' : 'True',
+'ant_tilt_torque_sensor_failure' : 'True' }
+config = client.update_configuration(params)
+```
 
 #### command line
 
@@ -28,67 +104,13 @@ Note: you cannot use rosparam to set faults:
 That will set the param on the faults node, but it will not propagate to the
 rest of the simulation.
 
-#### rqt
-
-In `rqt`, look at the faults section in the `Dynamic Reconfigure` widget. There you
-can see and set all faults available in OceanWATERS.
-
-This is a good interface for becoming familiar with faults settings, but when
-running trials of new autonomy algorithms, scripted faults will probably be more
-useful.
-
-#### Python script
-
-Include the `dynamic_reconfigure` client API:
-
-`import dynamic_reconfigure.client`
-
-Next, set faults on the faults node from anywhere in your script:
-
-```
-client = dynamic_reconfigure.client.Client('/faults')
-params = { 'ant\_pan_encoder_failure' : 'True',
-'ant_tilt_torque_sensor_failure' : 'True' }
-config = client.update_configuration(params)
-```
-
-### Faults
-
-All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults.
-
-The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states, and this information is routed to the faults node, which adds any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
-
-Before:
-gazebo -> /joint_states (original) -> joint_state_publisher
-
-Now:
-gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
-       
-while the OceanWATERS simulation is running. The arm components that we can inject failure to are:
-
-```
-ant_pan_encoder_failure
-ant_pan_torque_sensor_failure
-ant_tilt_encoder_failure
-ant_tilt_torque_sensor_failure
-dist_pitch_encoder_failure
-dist_pitch_torque_sensor_failure
-hand_yaw_encoder_failure
-hand_yaw_torque_sensor_failure
-prox_pitch_encoder_failure
-prox_pitch_torque_sensor_failure
-scoop_yaw_encoder_failure
-scoop_yaw_torque_sensor_failure
-shou_pitch_encoder_failure
-shou_pitch_torque_sensor_failure
-shou_yaw_encoder_failure
-shou_yaw_torque_sensor_failure
-```
-### Messages
+### How to Track Faults
 
 Upon the triggering of faults, we have two additional topics that report on the status of the arm. Currently, we report only arm-hardware errors and system faults-arm execution errors. These are published on two topics, called /system_faults_status and /arm_faults_status. 
 
 1) SystemFaults Message
+System Faults messages are bitmasks according to the values below. 
+
 ```
 #System fault status mask
 Header header
