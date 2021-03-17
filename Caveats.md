@@ -10,7 +10,7 @@ When the simulator is started the arm services (`/arm/*`) are sometimes not in t
 
 ### Error messages
 
-The following error messages sometimes occur when the simulator is starting.  They may be safely ignored.
+The following error messages sometimes occur when the simulator is starting.  They may be safely ignored if they just occur a few times.
 
 ```
 [ERROR] [1615934813.654174508, 1916524802.002500057]: CelestialBodyPlugin::OnUpdate - "sun" passed to lookupTransform argument source_frame does not exist.
