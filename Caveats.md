@@ -2,11 +2,24 @@ Caveats and Known Issues in this Release
 ----------------------------------------
 # ow_simulator
 
-## rqt
+## Runtime issues
+
+### rqt
 
 When the simulator is started the arm services (`/arm/*`) are sometimes not in the Service Caller menu.  Refresh the list to see them.
 
-## irg_open
+### Error messages
+
+The following error messages sometimes occur when the simulator is starting.  They may be safely ignored.
+
+```
+[ERROR] [1615934813.654174508, 1916524802.002500057]: CelestialBodyPlugin::OnUpdate - "sun" passed to lookupTransform argument source_frame does not exist.
+[ERROR] [1615934813.654249084, 1916524802.002500057]: CelestialBodyPlugin::OnUpdate - "jupiter" passed to lookupTransform argument source_frame does not exist.
+```
+
+## Build issues
+
+### irg_open
 
 When first built, the following warning occurs.  It can be safely ignored, and if desired, suppressed with `catkin build --cmake-args -Wno-dev`.
 
