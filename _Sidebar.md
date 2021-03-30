@@ -10,5 +10,6 @@
   - [Fault Injection and Modeling](Fault-Injection-and-Modeling)
   - [Dynamic Terrain](Dynamic-Terrain)
   - [Autonomy](Autonomy)
-- [Caveats](Caveats)	
+- [Caveats](Caveats)
+- [Troubleshooting](Troubleshooting)
 - [Appendices](Appendices)
