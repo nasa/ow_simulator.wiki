@@ -14,6 +14,6 @@ The problem is that the download of jup365.bsp (over 1GB) failed, timed out, or 
 
 https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/jup365.bsp
 
-and place it in `ow_simulator/ow_ephemeris/data`.  Then try `catkin build` again.
+and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
 
