@@ -1,1 +1,17 @@
-Under construction!
+This chapter contains tips for troubleshooting common problems in building and running OceanWATERS.
+
+# Build Problems
+## ow_simulator/ow_ephemiris
+
+If the build fails with an error like this:
+
+CMake Error at ....ow/src/ow_simulator/ow_ephemeris/CMakeLists.txt:42 (message):
+  ....ow/src/ow_simulator/ow_ephemeris/data/jup365.bsp
+
+The problem is that the download of jup365.bsp (over 1GB) failed, timed out, or is corrupted.  A workaround is to download this file manually:
+
+https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/jup365.bsp
+
+and place it in `ow_simulator/ow_ephemeris/data`.  Then try `catkin build` again.
+
+
