@@ -1,7 +1,7 @@
 This chapter contains tips for troubleshooting common problems in building and running OceanWATERS.
 
 # Build Problems
-## ow_simulator/ow_ephemiris
+## ow_simulator/ow_ephemeris
 
 If the build fails with an error like this:
 
