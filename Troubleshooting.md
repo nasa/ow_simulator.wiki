@@ -5,8 +5,9 @@ This chapter contains tips for troubleshooting common problems in building and r
 
 If the build fails with an error like this:
 
-CMake Error at ....ow/src/ow_simulator/ow_ephemeris/CMakeLists.txt:42 (message):
+```CMake Error at ....ow/src/ow_simulator/ow_ephemeris/CMakeLists.txt:42 (message):
   ....ow/src/ow_simulator/ow_ephemeris/data/jup365.bsp
+```
 
 The problem is that the download of jup365.bsp (over 1GB) failed, timed out, or is corrupted.  A workaround is to download this file manually:
 
