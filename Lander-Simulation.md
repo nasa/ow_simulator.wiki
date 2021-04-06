@@ -103,15 +103,15 @@ There are two ways to call the ROS services:
 
 ### Force Torque Sensor
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
-distal pitch joint (highlighted below in red):  
+_distal pitch joint_ (highlighted below in red):  
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>  
 The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 250Hz.
 To view these readings simply execute the following command: 
 ```bash
 rostopic echo /ft_sensor_dist_pitch
 ```
-Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/melodic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  
-The lander itself relies on the F/T sensor when carrying some of its operations such as the guarded move activity.
+Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/melodic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  All the values are expressed in reference to the parent link of distal pitch joint which is _l_dist_.  
+The lander itself relies on readings of the F/T sensor when carrying some of its operations such as the guarded move activity.
 
 ### Mast Pan/Tilt Head
 
