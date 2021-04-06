@@ -110,7 +110,7 @@ To view these readings simply execute the following command:
 ```bash
 rostopic echo /ft_sensor_dist_pitch
 ```
-Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/melodic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  All the values are expressed in reference to the parent link of distal pitch joint which is _l_wrist_.  
+Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/melodic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  All the values are expressed in reference to the child link of distal pitch joint which is _l_wrist_.  
 The lander itself relies on readings of the F/T sensor when carrying some of its operations such as the guarded move activity.
 
 ### Mast Pan/Tilt Head
