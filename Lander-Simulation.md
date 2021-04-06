@@ -105,7 +105,7 @@ There are two ways to call the ROS services:
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
 _distal pitch joint_ (highlighted below in red):  
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>  
-The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 250Hz.
+The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 200Hz.
 To view these readings simply execute the following command: 
 ```bash
 rostopic echo /ft_sensor_dist_pitch
