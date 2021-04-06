@@ -84,14 +84,13 @@ currently available are:
 
 | ROS service              | Description                                   |
 |--------------------------|-----------------------------------------------|
+| /arm/unstow              | Move the arm to the unstowed configuration    |
+| /arm/stow                | Move the arm to the stowed configuration      |
+| /arm/grind               | Use the grinder to excavate a trench          |
 | /arm/dig\_circular       | Dig with the scoop using a circular motion    |
 | /arm/dig\_linear         | Dig with the scoop using a linear motion      |
 | /arm/guarded\_move       | Move the scoop or grinder to the surface      |
-| /arm/stow                | Move the arm to the stowed configuration      |
 | /arm/deliver\_sample     | Discard or deliver to dock collected material |
-| /arm/grind               | Use the grinder to excavate a trench          |
-
-The OceanWATERS [autonomy node](https://github.com/nasa/ow_simulator/wiki/Autonomy) uses different subsets of the available motions to dig and collect samples. 
 
 While MoveIt provides solution to the planning problem, the definition of the problem is done using the ROS Python API. Python scripts are written and stored in the ow_lander>config folder. Every time a service is called, the corresponding script runs and provides MoveIt with the motion planning problem to be solved.
 
@@ -102,6 +101,17 @@ There are two ways to call the ROS services:
 * from terminal, typing the proper ROS command. For instance, for dig_circular, a feasible command is:
 > rosservice call /arm/dig_circular True 0 0 0 0 0 False
 
+### Force Torque Sensor
+The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
+distal pitch joint (highlighted below in red):  
+<img src="media/ft_sensor_dist_pitch.png" width="300px"/>  
+The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 250Hz.
+To view these readings simply execute the following command: 
+```bash
+rostopic echo /ft_sensor_dist_pitch
+```
+Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/melodic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  
+The lander itself relies on the F/T sensor when carrying some of its operations such as the guarded move activity.
 
 ### Mast Pan/Tilt Head
 
