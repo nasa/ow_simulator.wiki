@@ -40,11 +40,11 @@ shou_yaw_encoder_failure
 shou_yaw_effort_failure
 ```
 
-#### General Arm Behavior
+**General Arm Behavior**
 On any instance or combination of arm faults, the expected behavior of gazebo is to stop all movement of the entire arm until the faults are removed. 
 
 ### Force Torque Sensor Faults
-
+[for Ussama]
 
 ## Antenna Faults 
 The following are the antennae faults that can be triggered in rqt/console:
@@ -55,7 +55,7 @@ ant_tilt_encoder_failure
 ant_tilt_effort_failure
 `
 
-### Behavior
+**Antenna Behavior**
 When Pan or Tilts are triggered, the pan or tilt functions stop at the last known position and all movement is halted in gazebo. Pan and Tilt operate individually, such that a pan error will not impact tilt/vice versa.
 
 ## Power Faults 
@@ -68,7 +68,7 @@ instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
 
-### Behavior
+**Behavior**
 On any instance or combination of power faults, the expected behavior of the system is stop all but critical tasks. This behavior is in progess and currently power faults have no impact on the behavior of the system. 
 
 # Usage
