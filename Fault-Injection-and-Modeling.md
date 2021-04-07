@@ -159,23 +159,23 @@ int32 NoForceData = 8
 ```
 
 3) Antenna Pant Tilt Message
-`
+```
 #Pan/Tilt fault status
 Header header
 int32 value
 int32 None = 0
 int32 Hardware = 1
 int32 JointLimit = 2
-`
+```
 
 4) Power Message
-`
+```
 #Power fault status
 Header header
 int32 value
 int32 None = 0
 int32 Hardware = 1
-`
+```
 
 ### Further reading
 
