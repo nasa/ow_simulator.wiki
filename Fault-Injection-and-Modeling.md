@@ -22,26 +22,37 @@ while the OceanWATERS simulation is running. The arm components that we can inje
 
 ```
 ant_pan_encoder_failure
-ant_pan_torque_sensor_failure
+ant_pan_effort_failure
 ant_tilt_encoder_failure
-ant_tilt_torque_sensor_failure
+ant_tilt_effort_failure
 dist_pitch_encoder_failure
-dist_pitch_torque_sensor_failure
+dist_pitch_effort_failure
 hand_yaw_encoder_failure
-hand_yaw_torque_sensor_failure
+hand_yaw_effort_failure
 prox_pitch_encoder_failure
-prox_pitch_torque_sensor_failure
+prox_pitch_effort_failure
 scoop_yaw_encoder_failure
-scoop_yaw_torque_sensor_failure
+scoop_yaw_effort_failure
 shou_pitch_encoder_failure
-shou_pitch_torque_sensor_failure
+shou_pitch_effort_failure
 shou_yaw_encoder_failure
-shou_yaw_torque_sensor_failure
-
+shou_yaw_effort_failure
 ```
 
 ##### Behavior
 On any instance or combination of arm faults, the expected behavior of gazebo is to stop all movement of the arm until the faults are removed. 
+
+#### Antenna Faults 
+The following are the antennae faults that can be triggered in rqt/console:
+`
+ant_pan_encoder_failure
+ant_pan_effort_failure
+ant_tilt_encoder_failure
+ant_tilt_effort_failure
+`
+
+##### Behavior
+When Pan or Tilts are triggered, the pan or tilt functions stop at the last known position and all movement is halted in gazebo. Pan and Tilt operate individually, such that a pan error will not impact tilt/vice versa.
 
 #### Power Faults 
 
