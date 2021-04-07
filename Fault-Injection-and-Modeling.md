@@ -1,10 +1,10 @@
-### Introduction
+# Introduction
 
 Autonomy algorithms can be made more robust by developing them against degraded
 lander systems. To simulate such degradation, faults can be injected into the
 simulation.
 
-### Faults
+# Faults
 
 All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults.
 
@@ -16,8 +16,9 @@ gazebo -> /joint_states (original) -> joint_state_publisher
 Now:
 gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
        
-#### Arm Faults 
+## Arm Faults 
 
+### General Arm Faults by Joint
 while the OceanWATERS simulation is running. The arm components that we can inject failure to are:
 
 ```
@@ -39,10 +40,13 @@ shou_yaw_encoder_failure
 shou_yaw_effort_failure
 ```
 
-##### Behavior
-On any instance or combination of arm faults, the expected behavior of gazebo is to stop all movement of the arm until the faults are removed. 
+#### General Arm Behavior
+On any instance or combination of arm faults, the expected behavior of gazebo is to stop all movement of the entire arm until the faults are removed. 
 
-#### Antenna Faults 
+### Force Torque Sensor Faults
+
+
+## Antenna Faults 
 The following are the antennae faults that can be triggered in rqt/console:
 `
 ant_pan_encoder_failure
@@ -51,10 +55,10 @@ ant_tilt_encoder_failure
 ant_tilt_effort_failure
 `
 
-##### Behavior
+### Behavior
 When Pan or Tilts are triggered, the pan or tilt functions stop at the last known position and all movement is halted in gazebo. Pan and Tilt operate individually, such that a pan error will not impact tilt/vice versa.
 
-#### Power Faults 
+## Power Faults 
 
 There are also Power faults that are injectable:
 
@@ -64,14 +68,14 @@ instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
 
-##### Behavior
+### Behavior
 On any instance or combination of power faults, the expected behavior of the system is stop all but critical tasks. This behavior is in progess and currently power faults have no impact on the behavior of the system. 
 
-### Usage
+# Usage
 
 Faults can be set in `rqt`, on the command line, or from a python script.
 
-#### rqt
+## rqt
 
 In `rqt`, look at the faults section in the `Dynamic Reconfigure` widget. There you
 can see and set all faults available in OceanWATERS. There, you can select any faults and check the box to inject that particular fault. 
@@ -80,7 +84,7 @@ This is a good interface for becoming familiar with faults settings, but when
 running trials of new autonomy algorithms, scripted faults will probably be more
 useful.
 
-#### Python script
+## Python script
 
 Include the `dynamic_reconfigure` client API:
 
@@ -95,7 +99,7 @@ params = { 'ant\_pan_encoder_failure' : 'True',
 config = client.update_configuration(params)
 ```
 
-#### command line
+## command line
 
 To see all possible faults, do this:
 
@@ -115,9 +119,9 @@ Note: you cannot use rosparam to set faults:
 That will set the param on the faults node, but it will not propagate to the
 rest of the simulation.
 
-### How to Track Faults
+# Fault Detection
 
-Upon the triggering of faults, we have two additional topics that report on the status of the arm. Currently, we report only arm-hardware errors and system faults-arm execution errors. These are published on two topics, called /system_faults_status and /arm_faults_status. 
+Upon the triggering of faults, we have two additional topics that report on the status of the arm. Currently, we report general high-level system faults-arm execution errors as well as specific component errors: arm-hardware errors, power-hardware errors, and antenna hardware errors. These are published on the respective topics, called /system_faults_status, /arm_faults_status, /power_faults_status, /pt_faults_status. 
 
 1) SystemFaults Message
 System Faults messages are bitmasks according to the values below. 
@@ -153,6 +157,25 @@ int32 TorqueLimit = 6
 int32 VelocityLimit = 7
 int32 NoForceData = 8
 ```
+
+3) Antenna Pant Tilt Message
+`
+#Pan/Tilt fault status
+Header header
+int32 value
+int32 None = 0
+int32 Hardware = 1
+int32 JointLimit = 2
+`
+
+4) Power Message
+`
+#Power fault status
+Header header
+int32 value
+int32 None = 0
+int32 Hardware = 1
+`
 
 ### Further reading
 
