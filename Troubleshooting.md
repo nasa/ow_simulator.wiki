@@ -16,4 +16,13 @@ https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/jup365.bsp
 
 and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
+# Runtime Problems
+
+## Endless "Exception sending a message" messages in terminal.
+
+This tends to happen when running Gazebo while on a VPN.  To prevent these messages, do the following:
+```
+export IGN_IP=127.0.0.1
+```
+For convenience you can add this to your shell init file, e.g. `.profile` or `.bashrc`.
 
