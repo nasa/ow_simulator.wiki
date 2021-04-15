@@ -203,42 +203,40 @@ Under the current operational requirements, the battery pack is discharged
 completely at the end of a mission. Under these circumstances, it is crucial to
 understand how the batteries behave under different loading conditions and to
 capture that knowledge in the form of models that can be used with monitoring,
-diagnosis, and prognosis algorithms. For the simulation, an
-electrochemistry-based model of lithium-ion batteries is implemented that
-captures the significant electrochemical processes, is computationally
+diagnosis, and prognosis algorithms. For the simulation, a modular Generic Software
+Architecture for Prognostics (GSAP) is used to model the lithium-ion batteries.
+The prognostics model, which by default employs a Monte Carlo based prognostics algorithm,
+captures the significant mechanical processes, is computationally
 efficient, and is of suitable accuracy for reliable state of charge (SOC)
-estimation and prediction of remaining useful life (RUL) until the end of
-battery discharge under different operating conditions of the lander. The
-algorithm output provides information to the decision-making module based on
-which the lander can perform specific actions. These can be based on the time of
-operation, state of charge of the battery, temperature, etc. See
-[Appendix A](Appendices.md) and \[Daigle2013\] for additional details.
+estimation, remaining useful life (RUL) prediction, and battery temperature
+estimation until the end of battery discharge under different operating conditions 
+of the lander. The algorithm output provides information to the decision-making 
+module based on which the lander can perform specific actions. These can be based 
+on the time of operation, state of charge of the battery, temperature, etc. Currently,
+there are limited reactionary measures taken by the autonomy node based on power system
+feedback. See [Appendix A](Appendices.md) and \[Daigle2013\] for additional details.
 
 #### Power System Node
 
 Using the battery model described above, the ROS node implementing the power
-system takes into account the power used by joint actions, and it publishes two
+system takes into account the power used by joint actions, and it publishes three
 topics:
 
-| ROS topic                                    | Description                                                           |
-|----------------------------------------------|-----------------------------------------------------------------------|
-| `/power_system_node/state_of_charge`       | Estimation of the current battery voltage level.                      |
-| `/power_system_node/remaining_useful_life` | The current best prediction for time left until the end of discharge. |
+| ROS topic                                  | Description                                                             |
+|--------------------------------------------|-------------------------------------------------------------------------|
+| `/power_system_node/state_of_charge`       | Median estimation of the current battery voltage level.                 |
+| `/power_system_node/remaining_useful_life` | The current median prediction for time left until the end of discharge. |
+| `/power_system_node/battery_temperature`   | The current best estimate of battery temperature.                       |
 
-Both topics are published at a default rate of 1Hz. The average computing power,
-average power consumption from other lander functions such as cameras and
-thermal systems, and the battery temperature are estimates which may need to be
-adjusted by the user for more specific cases.
+The topics are published each time a new average mechanical power output value is received from the lander. 
+The average computing power and average power consumption from other lander functions such as cameras and
+thermal systems, and the battery temperature are currently not included in the power consumption estimates, so
+the power consumption parameter may need to be adjusted by the user for more specific cases. A more accurate
+mechanical to electrochemical power conversion model is currently being developed.
 
-**NOTE: In the current release of OceanWATERS, the power system node is not integrated with a battery model -- this is work in progress.  The ROS topics listed in the table above broadcast SOC and RUL values that are read from static power profiles found in `.csv` files in the `ow_simulator/ow_power_system/data` directory.  See the `README.md` file in the parent directory for instructions on power profile selection.**
-
---------------------------------------------------------------------------------
-
-1. The equivalent ISO for the KAI-2020 sensor used by the MSL Mastcam-34 is
-   not readily available, so the value for a similar sensor, the KAI-16070, for
-   which the information is available
-   ([*https://www.onsemi.com/pub/Collateral/KAI-16070-D.PDF*](https://www.onsemi.com/pub/Collateral/KAI-16070-D.PDF)),
-   was used.
+Faults may also be injected into the node described above to simulate power system failures or operations in battery-
+constrained situations. The types of faults and specific descriptions to the scenarios they simulate can be found in
+the Faults Modeling section of the user guide.
 
 --------------------------------------------------------------------------------
 
