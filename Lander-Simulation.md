@@ -206,7 +206,7 @@ capture that knowledge in the form of models that can be used with monitoring,
 diagnosis, and prognosis algorithms. For the simulation, a modular Generic Software
 Architecture for Prognostics (GSAP) is used to model the lithium-ion batteries.
 The prognostics model, which by default employs a Monte Carlo based prognostics algorithm,
-captures the significant mechanical processes, is computationally
+captures the significant electrochemical processes, is computationally
 efficient, and is of suitable accuracy for reliable state of charge (SOC)
 estimation, remaining useful life (RUL) prediction, and battery temperature
 estimation until the end of battery discharge under different operating conditions 
@@ -231,8 +231,9 @@ topics:
 The topics are published each time a new average mechanical power output value is received from the lander. 
 The average computing power and average power consumption from other lander functions such as cameras and
 thermal systems are currently not included in the power consumption estimates, so
-the power consumption parameter may need to be adjusted by the user for more specific cases. A more accurate
-mechanical to electrochemical power conversion model is currently being developed.
+the power consumption parameter may need to be adjusted by the user for more specific cases. A mechanical to 
+electrochemical power conversion model has been implemented to realistically represent the power requirements of
+the system.
 
 Faults may also be injected into the node described above to simulate power system failures or operations in battery-
 constrained situations. The types of faults and specific descriptions to the scenarios they simulate can be found in
