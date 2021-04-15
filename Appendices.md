@@ -1,19 +1,6 @@
 Appendix A
 ----------
 
-### Battery Modeling
-
-In order to predict onboard End Of Discharge (EOD) as defined by a voltage
-cutoff value, the battery model computes voltage as a function of time given the
-current drawn from the battery. This simulation uses a lumped-parameter ordinary
-differential equation form, which is efficient and accurate enough for online
-prognostics. The model specifically is for single Li-ion 18650 batteries with an
-average nominal voltage of 3.7 V and nominal capacity of 2200 mA·h; however, the
-model is still general enough that with some modifications it may be applied to
-different battery chemistries. The battery pack is made up of several of these
-standard Li-ion cells in series-parallel configuration to achieve required
-voltage and current ratings.
-
 ### Prognostics Architecture
 
 The goal for a prognostics implementation is to predict accurately the
