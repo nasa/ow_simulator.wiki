@@ -214,7 +214,7 @@ of the lander. The algorithm output provides information to the decision-making
 module based on which the lander can perform specific actions. These can be based 
 on the time of operation, state of charge of the battery, temperature, etc. Currently,
 there are limited reactionary measures taken by the autonomy node based on power system
-feedback. See [Appendix A](Appendices.md) and \[Daigle2013\] for additional details.
+feedback. See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and \[Daigle2013\] for additional details.
 
 #### Power System Node
 
