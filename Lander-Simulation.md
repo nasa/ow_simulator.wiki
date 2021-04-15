@@ -230,13 +230,14 @@ topics:
 
 The topics are published each time a new average mechanical power output value is received from the lander. 
 The average computing power and average power consumption from other lander functions such as cameras and
-thermal systems, and the battery temperature are currently not included in the power consumption estimates, so
+thermal systems are currently not included in the power consumption estimates, so
 the power consumption parameter may need to be adjusted by the user for more specific cases. A more accurate
 mechanical to electrochemical power conversion model is currently being developed.
 
 Faults may also be injected into the node described above to simulate power system failures or operations in battery-
 constrained situations. The types of faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
+the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of 
+the user guide.
 
 --------------------------------------------------------------------------------
 
