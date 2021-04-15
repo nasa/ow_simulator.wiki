@@ -236,7 +236,7 @@ mechanical to electrochemical power conversion model is currently being develope
 
 Faults may also be injected into the node described above to simulate power system failures or operations in battery-
 constrained situations. The types of faults and specific descriptions to the scenarios they simulate can be found in
-the Faults Modeling section of the user guide.
+the Fault Injection and Modeling section of the user guide.
 
 --------------------------------------------------------------------------------
 
