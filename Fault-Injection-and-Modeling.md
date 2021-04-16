@@ -44,7 +44,7 @@ shou_yaw_effort_failure
 On any instance or combination of arm faults, the expected behavior of gazebo is to stop all movement of the entire arm until the faults are removed. 
 
 ### Force Torque Sensor Faults
-[for Ussama]
+[to be written]
 
 ## Antenna Faults 
 The following are the antennae faults that can be triggered in rqt/console:
