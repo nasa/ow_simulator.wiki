@@ -119,6 +119,10 @@ commands can be run in sequence or concurrently. So, for example, it is possible
 to perform an imaging operation while simultaneously operating the lander arm,
 using a uniform interface.
 
+### PLEXIL Interface Configuration
+
+PLEXIL commands and Lookups are handled by the Adapters listed in `plans/ow-config.xml`. Each adapter registers itself to handle specific commands and lookups, and the adapters are tried in the order listed. The final adapter "ow_adapter", which is implemented by `plexil-adapter/OwAdapter.cpp` is the default handler for anything that passes through, i.e. the domain-specific lookups and commands.
+
 --------------------------------------------------------------------------------
 
 1. Due to a build system deficiency, the `ow_autonomy` package must be
