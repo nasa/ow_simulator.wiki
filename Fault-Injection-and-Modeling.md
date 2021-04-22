@@ -71,6 +71,25 @@ thermal_power_failure
 **Behavior**
 On any instance or combination of power faults, the expected behavior of the system is stop all but critical tasks. This behavior is in progess and currently power faults have no impact on the behavior of the system. 
 
+## Force Torque Sensor Faults
+The simulation currently models three types of faults that affect the behavior of the force torque sensor:
+  - zero signal
+  - signal bias
+  - increase signal noise
+
+You can inject any combination of the three faults using the provided RQT faults interface:  
+![](./media/ft_sensor_faults_ui.png)  
+The **enable** checkbox needs to be checked first for any of the f/t sensor faults to take effect.    
+  
+  
+The following lists each individual fault along with the observed f/t senosr response: 
+| Fault | Signal |
+| :----------- | :----------- |
+| Zero Signal | ![](./media/ft_sensor_zero_signal.png) |
+| Signal Bias | ![](./media/ft_sensor_signal_bias.png) |
+| Increased Signal Noise | ![](./media/ft_sensor_increased_signal_noise.png) |  
+
+
 # Usage
 
 Faults can be set in `rqt`, on the command line, or from a python script.
