@@ -8,13 +8,13 @@ Caveats and Known Issues in this Release
 
 When the simulator is started the arm services (`/arm/*`) are sometimes not in the Service Caller menu.  Refresh the list to see them.
 
-### Error messages
+### Errors and warnings
 
-The following error messages sometimes occur when the simulator is starting.  They may be safely ignored if they just occur a few times.
-
+The following errors and warnings sometimes occur when the simulator is starting.  They may be safely ignored if they just occur a few times.
 ```
 [ERROR] [1615934813.654174508, 1916524802.002500057]: CelestialBodyPlugin::OnUpdate - "sun" passed to lookupTransform argument source_frame does not exist.
 [ERROR] [1615934813.654249084, 1916524802.002500057]: CelestialBodyPlugin::OnUpdate - "jupiter" passed to lookupTransform argument source_frame does not exist.
+[ WARN]: Skipping virtual joint 'fixed_base' because its child frame 'base_link' does not match the URDF frame 'world'
 ```
 
 ## Build issues
