@@ -26,3 +26,10 @@ export IGN_IP=127.0.0.1
 ```
 For convenience you can add this to your shell init file, e.g. `.profile` or `.bashrc`.
 
+## LCP errors
+
+These look like:
+```
+ODE Message 3: LCP internal error, s <= 0 (s=-0.0000e+00)
+```
+and generally indicate that a collision has occurred.  They should stop occurring if and when the collision is resolved.
