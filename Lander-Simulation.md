@@ -198,28 +198,19 @@ For additional usage details, see:
 
 ### Power System
 
-The lander is powered by a set of battery packs to perform all its operations.
-Under the current operational requirements, the battery pack is discharged
-completely at the end of a mission. Under these circumstances, it is crucial to
-understand how the batteries behave under different loading conditions and to
-capture that knowledge in the form of models that can be used with monitoring,
-diagnosis, and prognosis algorithms. For the simulation, a modular Generic Software
-Architecture for Prognostics (GSAP) is used to model the lithium-ion batteries.
-The prognostics model, which by default employs a Monte Carlo based prognostics algorithm,
-captures the significant electrochemical processes, is computationally
-efficient, and is of suitable accuracy for reliable state of charge (SOC)
-estimation, remaining useful life (RUL) prediction, and battery temperature
-estimation until the end of battery discharge under different operating conditions 
-of the lander. The algorithm output provides information to the decision-making 
-module based on which the lander can perform specific actions. These can be based 
-on the time of operation, state of charge of the battery, temperature, etc. Currently,
-there are limited reactionary measures taken by the autonomy node based on power system
-feedback. See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and \[Daigle2013\] for additional details.
+The lander is powered by a set of non-rechargeable lithium-ion battery packs to perform all its operations.  Under the current operational requirements, the battery pack is discharged completely at the end of a mission.  To support these requirements, it is crucial to understand the behavior of the battery pack system under different loading conditions and to capture its operation in the form of a developed first-principles model. The model can then be used to estimate the current health of the battery packs and predict end of discharge and remaining useful life (RUL), i.e. time to reach the lowest usable voltage based on future loading conditions.  
+
+The modular Generic Software Architecture for Prognostics (GSAP) tool integrates a battery model and a prognostics algorithm.  The prognostics algorithm employs a Monte Carlo framework to simulate the battery model open loop until a set lower threshold for state of charge is crossed.  State of charge (SOC) is defined as the ratio of the available capacity Q(t) and the maximum possible charge that can be stored in a battery.  The computationally efficient GSAP models capture electrochemical processes in the battery, estimate accurately its SOC, and predict battery voltage and temperature under different operating conditions of the lander.  The prognostics algorithm output provides information to the autonomy module based on which the lander can be commanded to perform desired actions, based on the time of operation, SOC, RUL, the temperature of the battery pack, etc.  Currently, there are limited reactionary measures taken by the autonomy node based on power system feedback. 
+
+The SOC, RUL, and temperature values are published on ROS topics each time a new average mechanical power output value is received from the lander.  The average computing power and average power consumption from other lander functions such as cameras and thermal systems are currently not included in the power consumption estimates, so the power consumption parameter may need to be adjusted by the user for more specific cases.  A mechanical to electrochemical power conversion model has been implemented to realistically represent the power requirements of the system.
+
+Related faults may be injected to simulate power system failures or operations in battery-constrained situations.  The types of faults and specific descriptions of the scenarios they simulate can be found in the Fault Injection and Modeling section of this user guide.
+
+See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and \[Daigle2013\] for additional details.
 
 #### Power System Node
 
-Using the battery model described above, the ROS node implementing the power
-system takes into account the power used by joint actions, and it publishes three
+Using the battery model described above, the ROS node implementing the power system takes into account the power used by joint actions, and it publishes three
 topics:
 
 | ROS topic                                  | Description                                                             |
