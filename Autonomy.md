@@ -123,6 +123,12 @@ using a uniform interface.
 
 PLEXIL commands and Lookups are handled by the Adapters listed in `plans/ow-config.xml`. Each adapter registers itself to handle specific commands and lookups, and the adapters are tried in the order listed. The final adapter "ow_adapter", which is implemented by `plexil-adapter/OwAdapter.cpp` is the default handler for anything that passes through, i.e. the domain-specific lookups and commands.
 
+### Architecture
+
+The following diagram illustrates the key artifacts of the `ow_autonomy` package and their relationships.
+
+[[/images/ow_autonomy.jpg|ow_autonomy package]]
+
 --------------------------------------------------------------------------------
 
 1. Due to a build system deficiency, the `ow_autonomy` package must be
