@@ -29,6 +29,16 @@ ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 ```
 
+### Verbose INFO messages
+
+The simulator shell output is verbose.  In particular there are many RRTstar (path planner) messages, such as:
+
+```
+RRTstar: problem definition is not set, deferring setup completion...
+RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
+RRTstar: Initial k-nearest value of 310
+```
+
 ## Build issues
 
 ### irg_open
