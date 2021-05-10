@@ -10,11 +10,23 @@ When the simulator is started the arm services (`/arm/*`) are sometimes not in t
 
 ### Errors and warnings
 
-The following errors and warnings sometimes occur when the simulator is starting.  They may be safely ignored if they just occur a few times.
+The following errors and warnings (listed in arbitrary order) sometimes occur when the simulator is starting.  They may be safely ignored unless they occur excessively.
 ```
 [ERROR] [1615934813.654174508, 1916524802.002500057]: CelestialBodyPlugin::OnUpdate - "sun" passed to lookupTransform argument source_frame does not exist.
 [ERROR] [1615934813.654249084, 1916524802.002500057]: CelestialBodyPlugin::OnUpdate - "jupiter" passed to lookupTransform argument source_frame does not exist.
 [ WARN]: Skipping virtual joint 'fixed_base' because its child frame 'base_link' does not match the URDF frame 'world'
+[ERROR] [1600978208.628103326]: Failed to find 3D sensor plugin parameters for octomap generation
+[ERROR] [1562963343.559613217]: Could not find the planner configuration 'None' on the param server
+[ERROR] [1562963345.732187182]: Got low value for ros::Time::now() in the solar frame publisher: 0.000000000
+[Err] [msgs.cc:2883] Unrecognized geometry type
+[Err] [CameraSimVisualPlugin.cpp:46] Camera is null. CameraSimVisualPlugin won't load.
+Error [Element.cc:702] Missing element description for [param]
+[Err] [Scene.cc:2949] Light [lander::lander_lights_link::lander_light_light1] already exists. Use topic ~/light/modify to modify it.
+[ERROR] [1562963346.929316708, 1631761200.000999928]: CelestialBodyPlugin::OnUpdate - "site" passed to lookupTransform argument target_frame does not exist.
+[ERROR] [1600978213.758398746, 1916524801.982500076]: CelestialBodyPlugin::OnUpdate - "sun" passed to lookupTransform argument source_frame does not exist. 
+[ERROR] [1600978213.763400607, 1916524801.987499952]: CelestialBodyPlugin::OnUpdate - "jupiter" passed to lookupTransform argument source_frame does not exist.    
+ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
+ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 ```
 
 ## Build issues
