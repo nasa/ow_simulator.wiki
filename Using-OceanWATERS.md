@@ -134,7 +134,7 @@ default will override the topic list in topics.yaml.
 
 ### Simulation Speed
 
-The "speed" at which the simulator runs relative to real time is known as its _real-time factor_.  A real-time factor of 1 means real time in the world.  A real-time factor greater than 1 is faster than real time.
+The rate at which the simulator runs relative to real time is known as its _real-time factor_.  A real-time factor of 1 means real time in the world.  A real-time factor greater than 1 is faster than real time.
 
 The current real-time factor is shown in the bottom left corner of the Gazebo viewer:
 
@@ -144,11 +144,11 @@ At present the OceanWATERS simulator can be safely set to run at a maximum real-
 
 The real-time factor is a product of the _real-time update rate_ and the _maximum timestep_ (also called _maximum step size_), both adjustable parameters in Gazebo.  The default values for these are generally 400 and 0.0025, respectively, which yields a real-time factor of 1.
 
-The best way to speed up the simulation is to increase the real-time update rate.  Use a setting of 1200 for 3x real time, 800 for 2x real time, etc.  Adjustments to the maximum timestep are possible, but can introduce physics issues.
+The best way to speed up the simulation is to increase the real-time update rate.  Use a setting of 1200 for three times faster than real time, 800 for twice real time, etc.  Adjustment of the maximum timestep is possible, but can introduce physics issues and is not recommended.
 
-There are 4 ways to set these parameters.  The following examples use real-time update rate; there is a corresponding method for maximum timestep.
+There are 4 ways to set these parameters.
 
-1. Gazebo interface.  Expand the Physics section of the World tab, and enter desired values for "real time update rate" and "max step size".  You must hit Enter for the change to take effect.
+1. Gazebo interface.  Expand the Physics section of the World tab, and enter desired values for `real time update rate` and `max step size`.  You must press Enter for the change to take effect.
 
 [[/images/gazebo-gui-physics-expanded.png]]
 
@@ -171,7 +171,7 @@ The world file settings are the initial values used by Gazebo.
 
 **Important Notes**
 
-1.  The four methods described above are independent and ignorant of each other.  In particular, the settings seen in Gazebo's Physics tab will not reflect changes made dynamically by other methods.
+1. The four methods described above are independent and ignorant of each other.  In particular, the settings seen in Gazebo's Physics tab will not reflect changes made dynamically by other methods.
 
 2. These settings rely on the use of ROS simulation time, and not system time or another time source.  The use of ROS time is specified as a launch parameter as follows.
 
