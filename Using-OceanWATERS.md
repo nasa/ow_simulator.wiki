@@ -132,13 +132,13 @@ utilities described above.
 Note that setting the options `record_all` and `node` to a value that's not their
 default will override the topic list in topics.yaml.
 
-### Simulation Speed (under construction)
+### Simulation Speed
 
 The "speed" at which the simulator runs relative to real time is known as its _real-time factor_.  A real-time factor of 1 means real time in the world.  A real-time factor greater than 1 is faster than real time.
 
 The current real-time factor is shown in the bottom left corner of the Gazebo viewer:
 
-(Image here)
+[[/images/real-time-factor-1.png]]
 
 At present the OceanWATERS simulator can be safely set to run at a maximum real-time factor of 3.  Faster speeds can be specified, but the physics model currently used by Gazebo (ODE) will fail.  In particular, terrain deformation will not work correctly.
 
@@ -150,7 +150,7 @@ There are 4 ways to set these parameters.  The following examples use real-time 
 
 1. Gazebo interface.  Expand the Physics section of the World tab, and enter desired values for "real time update rate" and "max step size".  You must hit Enter for the change to take effect.
 
-(Image here)
+[[/images/gazebo-gui-physics-expanded.png]]
 
 2. Command-line:
 ```
@@ -160,7 +160,7 @@ gz physics --step-size=0.0025
 
 3. rqt.  In the Dynamic Reconfigure tab, select `gazebo` and find slider bars for `time_step` and `max_update_rate`.  Note that the ranges are limited.
 
-(Image here)
+[[/images/rqt-speed.png]]
 
 4. World-specific.  World files (e.g. `ow_europa/worlds/terminator_workspace.world`) have a `physics` element where these settings are made, e.g.
 ```
