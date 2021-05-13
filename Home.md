@@ -1,4 +1,4 @@
-Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guide for Release 7
+Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guide for Release 7*
 ================================================================================================
 
 Authors:
@@ -51,6 +51,7 @@ the intent that autonomy software developed for OceanWATERS should be readily
 portable to the physical testbed and vice versa.
 
 --------------------------------------------------------------------------------
+*partially updated for Release 8, coming soon!
 
 **Notices**
 
