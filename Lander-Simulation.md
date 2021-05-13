@@ -106,11 +106,17 @@ All the motion planning services have been converted into ROS Actions. With ROS 
 To run each ros action:
 cd ow_simulator/ow_lander/scripts
 python unstow_action_client.py
+
 python guarded_move_action_client.py
+
 python grind_action_client.py
+
 python dig_circular_action_client.py
+
 python dig_linear_action_client.py
+
 python deliver_action_client.py
+
 python stow_action_client.py
 
 
