@@ -27,20 +27,8 @@ The sheer amount of console output can be unsettling to new ROS users, but it is
 to be expected. You may also see some error messages that can be safely ignored.
 Unfortunately, ROS typically launches all its nodes simultaneously. This can
 cause them to emit warnings and errors before nodes are all properly
-communicating with one another. Some errors you may see:
-```
-[ERROR] [1600978208.628103326]: Failed to find 3D sensor plugin parameters for octomap generation
-[ERROR] [1562963345.732187182]: Got low value for ros::Time::now() in the solar frame publisher: 0.000000000
-[Err] [msgs.cc:2883] Unrecognized geometry type
-[Err] [CameraSimVisualPlugin.cpp:46] Camera is null. CameraSimVisualPlugin won't load.
-Error [Element.cc:702] Missing element description for [param]
-[Err] [Scene.cc:2949] Light [lander::lander_lights_link::lander_light_light1] already exists. Use topic ~/light/modify to modify it.
-[ERROR] [1562963346.929316708, 1631761200.000999928]: CelestialBodyPlugin::OnUpdate - "site" passed to lookupTransform argument target_frame does not exist.
-[ERROR] [1600978213.758398746, 1916524801.982500076]: CelestialBodyPlugin::OnUpdate - "sun" passed to lookupTransform argument source_frame does not exist.
-[ERROR] [1600978213.763400607, 1916524801.987499952]: CelestialBodyPlugin::OnUpdate - "jupiter" passed to lookupTransform argument source_frame does not exist.   
-ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
-ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
-```
+communicating with one another. A list of errors, warnings, and other messages you
+may see are listed in the [Caveats](https://github.com/nasa/ow_simulator/wiki/Caveats) section of this user guide.
 
 ### Tutorials
 
