@@ -1,11 +1,11 @@
-Launching and Running the Simulation
-------------------------------------
+### Launching and Running the Simulation
+
 If you have not already done so, you will need to set up your development
 environment, download OceanWATERS, and build it. To do this, see the [Getting
 Started](https://github.com/nasa/ow_simulator#getting-started) section in our
 main code repository.
 
-To run OceanWATERS, execute the following commands:
+To run OceanWATERS, execute the following commands (this example uses the Atacama simulator world):
 ```
 cd oceanwaters_ws
 source devel/setup.bash
@@ -132,3 +132,10 @@ utilities described above.
 Note that setting the options `record_all` and `node` to a value that's not their
 default will override the topic list in topics.yaml.
 
+### Simulation Speed
+
+The "speed" at which the simulator runs relative to real time is known as its _real time factor_.  A real time factor of 1 means real time in the world.  A real time factor greater than 1 is faster than real time.
+
+At present the OceanWATERS simulator can be safely set to run at a maximum real time factor of 3.  Speeds faster than this can be specified, but the current physics models break down and will perform incorrectly.
+
+To be continued...
