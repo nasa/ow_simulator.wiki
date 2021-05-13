@@ -118,7 +118,7 @@ Lander operations can be implemented in three different ways in the simulator:
 The PLEXIL interface abstracts all of these as simply PLEXIL commands; the user
 need not be concerned with the underlying representation. Multiple PLEXIL
 commands can be run in sequence or concurrently. So, for example, it is possible
-to perform an imaging operation while simultaneously operating the lander arm,
+to perform an imaging operation while simultaneously operating the lander arm
 using a uniform interface.
 
 ### PLEXIL Interface Configuration
