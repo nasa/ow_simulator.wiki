@@ -104,7 +104,8 @@ There are two ways to call the ROS services:
 All the motion planning services have been converted into ROS Actions. With ROS actions we can dynamically interact with the arm while performing any of the above mentioned tasks and also receive real-time feedback about the end effector's position. 
 
 To run each ros action:
-cd ow_simulator/ow_lander/scripts
+> cd ow_simulator/ow_lander/scripts
+
 > python unstow_action_client.py
 
 > python guarded_move_action_client.py
