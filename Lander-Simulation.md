@@ -101,6 +101,19 @@ There are two ways to call the ROS services:
 * from terminal, typing the proper ROS command. For instance, for dig_circular, a feasible command is:
 > rosservice call /arm/dig_circular True 0 0 0 0 0 False
 
+All the motion planning services have been converted into ROS Actions. With ROS actions we can dynamically interact with the arm while performing any of the above mentioned tasks and also receive real-time feedback about the end effector's position. 
+
+To run each ros action:
+cd ow_simulator/ow_lander/scripts
+python unstow_action_client.py
+python guarded_move_action_client.py
+python grind_action_client.py
+python dig_circular_action_client.py
+python dig_linear_action_client.py
+python deliver_action_client.py
+python stow_action_client.py
+
+
 ### Force Torque Sensor
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
 _distal pitch joint_ (highlighted below in red):  
