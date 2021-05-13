@@ -50,8 +50,8 @@ interfacing framework, and many other components of PLEXIL. We suggest that the
 OceanWATERS user start here, and then proceed to examine the PLEXIL plans
 provided with the testbed, referring to the online reference manual as needed.
 
-All PLEXIL plans for OceanWATERS are found in [ow_autonomy/src/plans](https://github.com/nasa/ow_autonomy/tree/master/src/plans). New PLEXIL
-plans should be added to this directory. Plans need to be compiled and they
+All PLEXIL plans for OceanWATERS are found in [ow_autonomy/src/plans](https://github.com/nasa/ow_autonomy/tree/master/src/plans).
+New PLEXIL plans should be added to this directory. Plans need to be compiled and they
 will be automatically compiled when the `ow_autonomy` package is built.<sup>1</sup>
 
 OceanWATERS plans are encoded as `.plp` files. This variant of PLEXIL plan files
@@ -66,7 +66,7 @@ inclusion or named constants directly. Compiled PLEXIL plans have the extension
 
 A PLEXIL plan is executed by starting the autonomy node. Conversely, starting
 the autonomy node always runs a PLEXIL plan. The autonomy node must be started
-after the testbed is started. The following command will start the autonomy node
+_after_ the simulator is started. The following command will start the autonomy node
 with a simple demonstration plan:
 
 ```
@@ -80,9 +80,10 @@ directory. The `plan` argument is optional and defaults to `Demo.plx`, so the ab
 roslaunch ow_autonomy autonomy_node.launch"
 ```
 
-When the autonomy node starts, it
-executes the plan immediately. If and when the plan terminates, the autonomy
-node will continue to run, but no longer interact with the simulation in any way.  To execute a new plan, the autonomy node must be restarted.
+When the autonomy node starts, it executes the plan immediately.
+If and when the plan terminates, the autonomy node will continue to run, 
+but no longer interact with the simulation in any way.  
+To execute a new plan, the autonomy node must be restarted.
 
 The plans directory contains various test and demonstration plans (those
 containing “Test” or “Demo” in their filename), and a Europa reference mission
@@ -96,7 +97,8 @@ roslaunch ow_autonomy autonomy_node.launch plan:="ReferenceMission1.plx"
 The `ReferenceMission1` plan is the root of a hierarchy of plans, all found in
 the same directory. It is a simplification of the Sol 0 activities as described in
 [JPL's Europa Lander study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
-It exercises many of the lander's capabilities.
+It exercises many of the lander's capabilities.  The README.md file in this directory describes
+other plans found there.
 
 ### Lander control
 
