@@ -132,10 +132,49 @@ utilities described above.
 Note that setting the options `record_all` and `node` to a value that's not their
 default will override the topic list in topics.yaml.
 
-### Simulation Speed
+### Simulation Speed (under construction)
 
-The "speed" at which the simulator runs relative to real time is known as its _real time factor_.  A real time factor of 1 means real time in the world.  A real time factor greater than 1 is faster than real time.
+The "speed" at which the simulator runs relative to real time is known as its _real-time factor_.  A real-time factor of 1 means real time in the world.  A real-time factor greater than 1 is faster than real time.
 
-At present the OceanWATERS simulator can be safely set to run at a maximum real time factor of 3.  Speeds faster than this can be specified, but the current physics models break down and will perform incorrectly.
+The current real-time factor is shown in the bottom left corner of the Gazebo viewer:
 
-To be continued...
+(Image here)
+
+At present the OceanWATERS simulator can be safely set to run at a maximum real-time factor of 3.  Faster speeds can be specified, but the physics model currently used by Gazebo (ODE) will fail.  In particular, terrain deformation will not work correctly.
+
+The real-time factor is a product of the _real-time update rate_ and the _maximum timestep_ (also called _maximum step size_), both adjustable parameters in Gazebo.  The default values for these are generally 400 and 0.0025, respectively, which yields a real-time factor of 1.
+
+The best way to speed up the simulation is to increase the real-time update rate.  Use a setting of 1200 for 3x real time, 800 for 2x real time, etc.  Adjustments to the maximum timestep are possible, but can introduce physics issues.
+
+There are 4 ways to set these parameters.  The following examples use real-time update rate; there is a corresponding method for maximum timestep.
+
+1. Gazebo interface.  Expand the Physics section of the World tab, and enter desired values for "real time update rate" and "max step size".  You must hit Enter for the change to take effect.
+
+(Image here)
+
+2. Command-line:
+```
+gz physics --update-rate=1200
+gz physics --step-size=0.0025
+```
+
+3. rqt.  In the Dynamic Reconfigure tab, select `gazebo` and find slider bars for `time_step` and `max_update_rate`.  Note that the ranges are limited.
+
+(Image here)
+
+4. World-specific.  World files (e.g. `ow_europa/worlds/terminator_workspace.world`) have a `physics` element where these settings are made, e.g.
+```
+<max_step_size>0.0025</max_step_size>
+<real_time_update_rate>1200</real_time_update_rate>
+```
+The world file settings are the initial values used by Gazebo.
+
+**Important Notes**
+
+1.  The four methods described above are independent and ignorant of each other.  In particular, the settings seen in Gazebo's Physics tab will not reflect changes made dynamically by other methods.
+
+2. These settings rely on the use of ROS simulation time, and not system time or another time source.  The use of ROS time is specified as a launch parameter as follows.
+
+```
+<param name="/use_sim_time" value="true"/>
+```
