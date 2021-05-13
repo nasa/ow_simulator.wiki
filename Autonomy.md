@@ -23,9 +23,8 @@ executed when the PLEXIL executive starts.
 ### Autonomy Package and ROS Node
 
 OceanWATERS’ autonomy components are contained entirely in the ow\_autonomy ROS
-package. The ow\_autonomy package is built by default when building OceanWATERS,
-if PLEXIL has been installed. It can also be individually built with the
-command:
+package. The ow\_autonomy package is built by default when building OceanWATERS. 
+It can also be individually built with the following command.
 
 ```
 catkin build ow_autonomy
@@ -39,18 +38,18 @@ found in different packages. It sends commands to, and reads telemetry from, the
 simulated lander.
 
 The following sections provide the essential instructions for the `ow_autonomy`
-package and autonomy node. Additional details are found in the README files in
+package and autonomy node. Additional details are found in the README.md files in
 this package.
 
 ### PLEXIL Plans
 
-PLEXIL is fully documented on its open-source portal at [Sourceforge](http://plexil.sourceforge.net). This website,
-a wiki, includes a reference manual covering the language, its executive, its
+PLEXIL has its own users guide at its open-source portal, [Sourceforge](http://plexil.sourceforge.net). 
+There is a reference manual covering the language, the PLEXIL executive, the
 interfacing framework, and many other components of PLEXIL. We suggest that the
 OceanWATERS user start here, and then proceed to examine the PLEXIL plans
-provided with the testbed, referring to the online reference manual as needed.
+provided with the testbed, referring to the PLEXIL users guide as needed.
 
-All PLEXIL plans for OceanWATERS are found in [ow_autonomy/src/plans](https://github.com/nasa/ow_autonomy/tree/master/src/plans).
+PLEXIL plans for OceanWATERS are found in [ow_autonomy/src/plans](https://github.com/nasa/ow_autonomy/tree/master/src/plans).
 New PLEXIL plans should be added to this directory. Plans need to be compiled and they
 will be automatically compiled when the `ow_autonomy` package is built.<sup>1</sup>
 
@@ -135,7 +134,12 @@ The following diagram illustrates the key artifacts of the `ow_autonomy` package
 
 1. Due to a build system deficiency, the `ow_autonomy` package must be
    rebuilt any time a new plan is added. This is not the case when an existing
-   plan is edited.
+   plan is edited.  To rebuild just the `ow_autonomy` package, perform these steps:
+```
+rm -r <ow_workspace>/build/ow_autonomy
+catkin build ow_autonomy
+```
+
 
 --------------------------------------------------------------------------------
 
