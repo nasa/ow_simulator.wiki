@@ -142,7 +142,7 @@ The current real-time factor is shown in the bottom left corner of the Gazebo vi
 
 At present the OceanWATERS simulator can be safely set to run at a maximum real-time factor of 3.  Faster speeds can be specified, but the physics model currently used by Gazebo (ODE) will fail.  In particular, terrain deformation will not work correctly.
 
-The real-time factor is a product of the _real-time update rate_ and the _maximum timestep_ (also called _maximum step size_), both adjustable parameters in Gazebo.  The default values for these are generally 400 and 0.0025, respectively, which yields a real-time factor of 1.
+The real-time factor is a product of the _real-time update rate_ and the _maximum timestep_ (also called _maximum step size_), both adjustable parameters in Gazebo.  The default values for these in OceanWATERS are 400 and 0.0025, respectively, which yields a real-time factor of 1.
 
 The best way to speed up the simulation is to increase the real-time update rate.  Use a setting of 1200 for three times faster than real time, 800 for twice real time, etc.  Adjustment of the maximum timestep is possible, but can introduce physics issues and is not recommended.
 
