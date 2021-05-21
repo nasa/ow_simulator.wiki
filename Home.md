@@ -18,7 +18,7 @@ The OceanWATERS User Guide describes the purpose, usage, and operating
 environment of the OceanWATERS software. It is intended to help new users become
 quickly familiar with and productive using OceanWATERS.
 
-### Overview
+# Overview
 
 The OceanWATERS software was developed at NASA Ames Research Center (ARC) to
 provide a virtual testbed for developing and maturing autonomy technologies
@@ -49,6 +49,45 @@ OceanWATERS complements a physical testbed that was developed by the NASA Jet
 Propulsion Laboratory (JPL). The two testbeds are developed collaboratively with
 the intent that autonomy software developed for OceanWATERS should be readily
 portable to the physical testbed and vice versa.
+
+# New Features
+
+This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this release are the following.
+
+## Simulator
+
+### ROS Actions
+* Implemented all arm operations as ROS Actions (ROS Service implementation still exists).
+* ROS Actions uses plan concatenation for stitching together several plans. 
+* ROS Actions provides real-time feedback of the end effector position. 
+* In the event of planning failure or faults the action server handle the failures accordingly. 
+
+### Fault Injection and Modeling
+* New faults for Arms, Antenna, and Power System.
+* Arm faults can be triggered during any arm operation.  Movement in Gazebo will stop immediately. 
+* Antenna faults can also be triggered at any time, for pan and tilt. The faults between pan and tilt are agnostic of each other.
+* Power system has 3 types of faults: low voltage, instantaneous capacity, and thermal fault. Effect on telemetry for each are defined in the power profiles.
+* Faults are categorized, with corresponding ROS topics: system level, arm component, antenna component, and power system. Autonomy monitors each topic.
+
+### Power Model
+* Integrated power model for the battery, with prognostics provided by Generic Software Architecture for Prognostics (GSAP)
+* Telemetry for battery's state of charge, estimated remaining useful life, and temperature are published on ROS topics.
+
+### Physical Lander Model
+* Added a Force/Torque (F/T) sensor, to the dist_pitch joint of the arm.  F/T sensor is used for ground detection.
+
+### Miscellaneous
+* Researched and documented simulation speedup techniques.
+
+## Autonomy
+* Support for ROS Action-based lander operations (all ROS Service support removed).
+* Revamped EuropaMission plan.
+* Includes the same excavation process at ReferenceMission1
+* Removes confusing steps, which were stubs
+* Fixes bugs found in Release 7
+* New plan (ReferenceMisssion2) that illustrates basic power monitoring and power fault mitigation.
+* Miscellaneous code cleanups and refactoring, including removal of some extraneous classes/files.
+* Established stable PLEXIL open source version for OceanWATERS.
 
 --------------------------------------------------------------------------------
 
