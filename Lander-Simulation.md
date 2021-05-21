@@ -74,13 +74,11 @@ with the initial release of the software are summarized as:
 7.  Deliver sample: deliver samples to the Sample Transfer Dock.
 8.  Discard sample: discard tailing.
 
-The arm motion planning for each of the above operations is done by means of ROS services. Services
-can be visualized running
+The arm motion planning for each of the above operations has two implementations, one using _ROS Services_ and the using _ROS Actions_.  The arm services can be listed with:
 
-> rosservice list /arm
+`rosservice list /arm`
 
-while the OceanWATERS simulation is running. The motion planning services
-currently available are:
+while the OceanWATERS simulation is running. The motion planning services currently available are:
 
 | ROS service              | Description                                   |
 |--------------------------|-----------------------------------------------|
@@ -99,27 +97,19 @@ The ROS services have specific parameters to be set in their message fields. The
 There are two ways to call the ROS services: 
 * from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
 * from terminal, typing the proper ROS command. For instance, for dig_circular, a feasible command is:
-> rosservice call /arm/dig_circular True 0 0 0 0 0 False
 
-All the motion planning services have been converted into ROS Actions. With ROS actions we can dynamically interact with the arm while performing any of the above mentioned tasks and also receive real-time feedback about the end effector's position. 
+`rosservice call /arm/dig_circular True 0 0 0 0 0 False`
 
-To run each ros action:
-> cd ow_simulator/ow_lander/scripts
-
-> python unstow_action_client.py
-
-> python guarded_move_action_client.py
-
-> python grind_action_client.py
-
-> python dig_circular_action_client.py
-
-> python dig_linear_action_client.py
-
-> python deliver_action_client.py
-
-> python stow_action_client.py
-
+These ROS Services are useful for interactively testing, observing, and demonstrating the arm operations, but because they are inherently synchronous and _blocking_, they do not support reactive autonomy.  With ROS actions one can dynamically interact with the arm while performing any of the above mentioned tasks and also receive real-time feedback about the end effector's position.  The [autonomy package](https://github.com/nasa/ow_autonomy) uses the ROS Action versions of arm operations exclusively.  These actions may be exercised at the command line using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
+```
+unstow_action_client.py
+guarded_move_action_client.py
+grind_action_client.py
+dig_circular_action_client.py
+dig_linear_action_client.py
+deliver_action_client.py
+stow_action_client.py
+```
 
 ### Force Torque Sensor
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
@@ -140,11 +130,10 @@ cover the full sky. It is possible to point the antenna at a particular
 direction in the sky using the pan and tilt position controller. An example to
 directly control the antenna pan and tilt is:
 
-> rostopic pub /ant\_tilt\_position\_controller/command std\_msgs/Float64 "data:
-> 0.5"
->
-> rostopic pub /ant\_pan\_position\_controller/command std\_msgs/Float64 "data:
-> 0.5"
+```
+rostopic pub /ant\_tilt\_position\_controller/command std\_msgs/Float64 "data: 0.5"
+rostopic pub /ant\_pan\_position\_controller/command std\_msgs/Float64 "data: 0.5"
+```
 
 ### Cameras
 
@@ -205,16 +194,14 @@ computer image algorithms.
 Any of these topics can be set while the simulation is running by issuing a
 command such as:
 
-> rostopic pub -1 /gazebo/plugins/camera\_sim/exposure std\_msgs/Float64 0.04
+`rostopic pub -1 /gazebo/plugins/camera\_sim/exposure std\_msgs/Float64 0.04`
 
 Remember to insert gui/ into the topic name if you want to affect the gzclient
 camera instead of the lander camera.
 
 #### Further reading
 
-For additional usage details, see:
-
-> irg\_open/irg\_gazebo\_plugins/src/IRGCameraSimPlugins/README.md
+For additional usage details, see `irg\_open/irg\_gazebo\_plugins/src/IRGCameraSimPlugins/README.md`
 
 ### Power System
 
