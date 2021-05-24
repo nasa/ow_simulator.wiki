@@ -1,20 +1,18 @@
 # Introduction
 
-Autonomy algorithms can be made more robust by developing them against degraded
-lander systems. To simulate such degradation, faults can be injected into the
-simulation.
+OW comes with a set of degraded lander systems. To simulate such degradation, faults can be injected into the simulation.
 
 # Faults
 
-All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults.
+All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults (dynamic reconfigure -> faults -> individual faults.
 
-Please note: The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states, and this information is routed to the faults node, which adds any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
+Please note: The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states. This 'original' topic is routed first to the faults node, which injects any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
 
 Before:
-gazebo -> /joint_states (original) -> joint_state_publisher
+Gazebo -> /joint_states (original) -> joint_state_publisher
 
 Now:
-gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
+Gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
        
 ## Arm Faults 
 
@@ -41,10 +39,7 @@ shou_yaw_effort_failure
 ```
 
 **General Arm Behavior**
-On any instance or combination of arm faults, the expected behavior of gazebo is to stop all movement of the entire arm until the faults are removed. 
-
-### Force Torque Sensor Faults
-[to be written]
+On any instance or combination of arm faults, the expected behavior of Gazebo is to stop all movement of the entire arm until the faults are removed. 
 
 ## Antenna Faults 
 The following are the antennae faults that can be triggered in rqt/console:
@@ -56,7 +51,7 @@ ant_tilt_effort_failure
 `
 
 **Antenna Behavior**
-When Pan or Tilts are triggered, the pan or tilt functions stop at the last known position and all movement is halted in gazebo. Pan and Tilt operate individually, such that a pan error will not impact tilt/vice versa.
+When Pan or Tilts are triggered, the pan or tilt functions stop at the last known position and all movement is halted in Gazebo. Pan and Tilt operate individually, such that a pan error will not impact tilt and vice versa.
 
 ## Power Faults 
 
@@ -69,7 +64,7 @@ thermal_power_failure
 ```
 
 **Behavior**
-On any instance or combination of power faults, the expected behavior of the system is stop all but critical tasks. This behavior is in progess and currently power faults have no impact on the behavior of the system. 
+On any instance or combination of power faults, the system's expected behavior is stop all but critical tasks. This behavior is in progress and currently, power faults have no impact on the behavior of the system. 
 
 ## Force Torque Sensor Faults
 The simulation currently models three types of faults that affect the behavior of the force torque sensor:
@@ -82,7 +77,7 @@ You can inject any combination of the three faults using the provided RQT faults
 The **enable** checkbox needs to be checked first for any of the f/t sensor faults to take effect.    
   
   
-The following lists each individual fault along with the observed f/t senosr response: 
+The following lists each individual fault along with the observed f/t sensor response: 
 | Fault | Signal |
 | :----------- | :----------- |
 | Zero Signal | ![](./media/ft_sensor_zero_signal.png) |
@@ -140,7 +135,7 @@ rest of the simulation.
 
 # Fault Detection
 
-Upon the triggering of faults, we have two additional topics that report on the status of the arm. Currently, we report general high-level system faults-arm execution errors as well as specific component errors: arm-hardware errors, power-hardware errors, and antenna hardware errors. These are published on the respective topics, called /system_faults_status, /arm_faults_status, /power_faults_status, /pt_faults_status. 
+Upon the triggering of faults, we have two additional topics that report on the status of the arm. We currently report general high-level system faults-arm execution errors and specific component errors: arm-hardware errors, power-hardware errors, and antenna hardware errors. These are published on the respective topics, called /system_faults_status, /arm_faults_status, /power_faults_status, /pt_faults_status. 
 
 1) SystemFaults Message
 System Faults messages are bitmasks according to the values below. 
