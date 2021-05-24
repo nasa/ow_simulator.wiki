@@ -1,6 +1,6 @@
 # Introduction
 
-OW comes with a set of degraded lander systems. To simulate such degradation, faults can be injected into the simulation.
+OceanWATERS comes with a set of degraded lander systems. To simulate such degradation, faults can be injected into the simulation.
 
 # Faults
 
@@ -17,7 +17,7 @@ Gazebo -> /_original/joint_states (original) -> faults (where faults are injecte
 ## Arm Faults 
 
 ### General Arm Faults by Joint
-while the OceanWATERS simulation is running. The arm components that we can inject failure to are:
+While the OceanWATERS simulation is running, the arm components that we can inject failure to are:
 
 ```
 ant_pan_encoder_failure
@@ -42,7 +42,7 @@ shou_yaw_effort_failure
 On any instance or combination of arm faults, the expected behavior of Gazebo is to stop all movement of the entire arm until the faults are removed. 
 
 ## Antenna Faults 
-The following are the antennae faults that can be triggered in rqt/console:
+The following are the antenna faults that can be triggered in rqt/console:
 `
 ant_pan_encoder_failure
 ant_pan_effort_failure
