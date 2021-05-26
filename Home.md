@@ -14,6 +14,8 @@ NASA Ames Research Center
 
 --------------------------------------------------------------------------------
 
+**_Scroll down for New Features in Release 8._**
+
 The OceanWATERS User Guide describes the purpose, usage, and operating
 environment of the OceanWATERS software. It is intended to help new users become
 quickly familiar with and productive using OceanWATERS.
@@ -52,7 +54,9 @@ portable to the physical testbed and vice versa.
 
 # New Features
 
-This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this release are the following.
+This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this release are listed below.  
+
+**Please note that this release requires you to update/install some software prerequisites.  The open-source GSAP is a new requirement, and your PLEXIL installation needs an update.  Instructions for both are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the GSAP and PLEXIL/Rebuilding Plexil sections, respectively.**
 
 ## Simulator
 
@@ -71,7 +75,6 @@ This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this re
 
 ### Power Model
 * Integrated power model for the battery, with prognostics provided by the open-source Generic Software Architecture for Prognostics (GSAP).  
-> NOTE: GSAP is a new prerequisite for OceanWATERS.  Its installation instructions are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).
 * Telemetry for battery's state of charge, estimated remaining useful life, and temperature are published on ROS topics.
 
 ### Physical Lander Model
