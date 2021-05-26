@@ -70,7 +70,8 @@ This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this re
 * Faults are categorized, with corresponding ROS topics: system level, arm component, antenna component, and power system. Autonomy monitors each topic.
 
 ### Power Model
-* Integrated power model for the battery, with prognostics provided by Generic Software Architecture for Prognostics (GSAP)
+* Integrated power model for the battery, with prognostics provided by the open-source Generic Software Architecture for Prognostics (GSAP).  
+> NOTE: GSAP is a new prerequisite for OceanWATERS.  Its installation instructions are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).
 * Telemetry for battery's state of charge, estimated remaining useful life, and temperature are published on ROS topics.
 
 ### Physical Lander Model
