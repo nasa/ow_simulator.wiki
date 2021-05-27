@@ -1,18 +1,10 @@
 # Introduction
 
-OceanWATERS comes with a set of degraded lander systems. To simulate such degradation, faults can be injected into the simulation.
+OceanWATERS comes with a set of degraded lander systems to complement user simulations and experiments with off-nominal lander performance. To simulate such degradation, faults can be injected into the simulation.
 
 # Faults
 
 All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults (dynamic reconfigure -> faults -> individual faults.
-
-Please note: The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states. This 'original' topic is routed first to the faults node, which injects any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
-
-Before:
-Gazebo -> /joint_states (original) -> joint_state_publisher
-
-Now:
-Gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
        
 ## Arm Faults 
 
@@ -191,7 +183,17 @@ int32 None = 0
 int32 Hardware = 1
 ```
 
-### Further reading
+# Remapping Topics for Faults
+
+Please note: The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states. This 'original' topic is routed first to the faults node, which injects any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
+
+Before:
+Gazebo -> /joint_states (original) -> joint_state_publisher
+
+Now:
+Gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
+
+# Further reading
 
 For additional usage details, see https://github.com/nasa/ow_simulator/blob/master/ow_faults/README.md
 
