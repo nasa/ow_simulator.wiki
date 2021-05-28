@@ -77,7 +77,7 @@ The `plan` argument must correspond to a file with the same base name but a `.pl
 directory. The `plan` argument is optional and defaults to `Demo.plx`, so the above command is equivalent to:
 
 ```
-roslaunch ow_autonomy autonomy_node.launch"
+roslaunch ow_autonomy autonomy_node.launch
 ```
 
 When the autonomy node starts, it executes the plan immediately. If and when the plan terminates, the autonomy node will continue to run, but no longer interact with the simulation in any way. To execute a new plan, the autonomy node must be restarted: type Control-C and repeat the `roslaunch` as described above.
