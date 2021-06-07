@@ -22,8 +22,8 @@ executed when the PLEXIL executive starts.
 
 ### Autonomy Package
 
-OceanWATERS’ autonomy components are contained entirely in the ow\_autonomy ROS
-package. The ow\_autonomy package is built by default when building OceanWATERS. 
+OceanWATERS’ autonomy components are contained entirely in the `ow_autonomy` ROS
+package. The `ow_autonomy` package is built by default when building OceanWATERS. 
 It can also be individually built with the following command.
 
 ```
@@ -38,7 +38,7 @@ found in different packages. It sends commands to, and reads telemetry from, the
 simulated lander.
 
 The following sections provide the essential instructions for the `ow_autonomy`
-package and autonomy node. Additional details are found in the README.md files in
+package and autonomy node. Additional details are found in the `README.md` files in
 this package.
 
 ### PLEXIL Plans
