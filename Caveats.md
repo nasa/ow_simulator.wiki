@@ -4,6 +4,10 @@ Caveats and Known Issues in this Release
 
 ## Runtime issues
 
+### Gazebo
+
+Pausing Gazebo during arm operations often causes a ROS action server to crash.  Thus, pause is not properly supported at this time.
+
 ### rqt
 
 When the simulator is started the arm services (`/arm/*`) are sometimes not in the Service Caller menu.  Refresh the list to see them.
