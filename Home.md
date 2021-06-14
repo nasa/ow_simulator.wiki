@@ -62,9 +62,9 @@ This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this re
 
 ### ROS Actions
 * Implemented all arm operations as ROS Actions (ROS Service implementation still exists).
-* ROS Actions uses plan concatenation for stitching together several plans. 
-* ROS Actions provides real-time feedback of the end effector position. 
-* In the event of planning failure or faults the action server handle the failures accordingly. 
+  * ROS Actions uses plan concatenation for stitching together several plans. 
+  * ROS Actions provides real-time feedback of the end effector position. 
+  * In the event of planning failure or faults the action server handle the failures accordingly. 
 
 ### Fault Injection and Modeling
 * New faults for Arms, Antenna, and Power System.
@@ -86,9 +86,9 @@ This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this re
 ## Autonomy
 * Support for ROS Action-based lander operations (all ROS Service support removed).
 * Revamped EuropaMission plan.
-* Includes the same excavation process at ReferenceMission1
-* Removes confusing steps, which were stubs
-* Fixes bugs found in Release 7
+  * Includes the same excavation process at ReferenceMission1
+  * Removes confusing steps, which were stubs
+  * Fixes bugs found in Release 7
 * New plan (ReferenceMisssion2) that illustrates basic power monitoring and power fault mitigation.
 * Miscellaneous code cleanups and refactoring, including removal of some extraneous classes/files.
 * Established stable PLEXIL open source version for OceanWATERS.
