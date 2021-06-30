@@ -20,25 +20,29 @@ plans resident on the lander and activated after the lander becomes operational
 on the surface of the world. A single top-level plan would be loaded and
 executed when the PLEXIL executive starts.
 
-### Autonomy Package
+### Autonomy Repository
 
-OceanWATERS’ autonomy components are contained entirely in the `ow_autonomy` ROS
-package. The `ow_autonomy` package is built by default when building OceanWATERS. 
-It can also be individually built with the following command.
+OceanWATERS’ autonomy components are contained entirely in the [ow_autonomy
+repository](http://github.com/nasa/ow_autonomy).  At present there is just one
+package in this repository, containing the PLEXIL plan executive and plans.
+
+### ow_plexil Package
+
+The `ow_plexil` package contains the PLEXIL executive and sample PLEXIL plans for OceanWATERS. This package is built by default when building OceanWATERS.  It can also be individually built with the following command.
 
 ```
-catkin build ow_autonomy
+catkin build ow_plexil
 ```
 
-The central autonomy component is a ROS node named `autonomy_node` and is henceforth
-referred to simply as the “autonomy node”. The PLEXIL executive is
-embedded in the autonomy node, and accessed through the node’s interface and not directly.
-The autonomy node interacts with different ROS nodes comprising the testbed,
+The central autonomy component is a ROS node named `plexil_node` and is henceforth
+referred to simply as the “Plexil node”. The PLEXIL executive is
+embedded in the Plexil node, and accessed through the node’s interface and not directly.
+The Plexil node interacts with different ROS nodes comprising the testbed,
 found in different packages. It sends commands to, and reads telemetry from, the
 simulated lander.
 
-The following sections provide the essential instructions for the `ow_autonomy`
-package and autonomy node. Additional details are found in the `README.md` files in
+The following sections provide the essential instructions for the `ow_plexil`
+package and Plexil node. Additional details are found in the `README.md` files in
 this package.
 
 ### PLEXIL Plans
@@ -49,9 +53,9 @@ interfacing framework, and many other components of PLEXIL. We suggest that the
 OceanWATERS user start here, and then proceed to examine the PLEXIL plans
 provided with the testbed, referring to the PLEXIL documentation as needed.
 
-PLEXIL plans for OceanWATERS are found in [ow_autonomy/src/plans](https://github.com/nasa/ow_autonomy/tree/master/src/plans).
+PLEXIL plans for OceanWATERS are found in [ow_plexil/src/plans](https://github.com/nasa/ow_autonomy/tree/master/ow_plexil/src/plans).
 New PLEXIL plans should be added to this directory. Plans need to be compiled and they
-will be automatically compiled when the `ow_autonomy` package is built.<sup>1</sup>
+will be automatically compiled when the `ow_plexil` package is built.<sup>1</sup>
 
 OceanWATERS plans are encoded as `.plp` files. This variant of PLEXIL plan files
 allows the definition and use of C language macros, and in particular the
@@ -63,24 +67,24 @@ inclusion or named constants directly. Compiled PLEXIL plans have the extension
 <ow_workspace>/devel/etc/plexil
 ```
 
-A PLEXIL plan is executed by starting the autonomy node. 
+A PLEXIL plan is executed by starting the Plexil node. 
 
-### Autonomy Node
+### Plexil Node
 
-Converse to the previous sentence, starting the autonomy node always runs a PLEXIL plan. The autonomy node must be started _after_ the simulator is started. The following command will start the autonomy node with a simple demonstration plan:
+Converse to the previous sentence, starting the Plexil node always runs a PLEXIL plan. The Plexil node must be started _after_ the simulator is started. The following command will start the Plexil node with a simple demonstration plan:
 
 ```
-roslaunch ow_autonomy autonomy_node.launch plan:="Demo.plx"
+roslaunch ow_plexil plexil_node.launch plan:="Demo.plx"
 ```
 
-The `plan` argument must correspond to a file with the same base name but a `.plp` extension in the `ow_autonomy/src/plans`
+The `plan` argument must correspond to a file with the same base name but a `.plp` extension in the `ow_plexil/src/plans`
 directory. The `plan` argument is optional and defaults to `Demo.plx`, so the above command is equivalent to:
 
 ```
-roslaunch ow_autonomy autonomy_node.launch
+roslaunch ow_plexil plexil_node.launch
 ```
 
-When the autonomy node starts, it executes the plan immediately. If and when the plan terminates, the autonomy node will continue to run, but no longer interact with the simulation in any way. To execute a new plan, the autonomy node must be restarted: type Control-C and repeat the `roslaunch` as described above.
+When the Plexil node starts, it executes the plan immediately. If and when the plan terminates, the Plexil node will continue to run, but no longer interact with the simulation in any way. To execute a new plan, the Plexil node must be restarted: type Control-C and repeat the `roslaunch` as described above.
 
 The plans directory contains various test and demonstration plans (those
 containing “Test” or “Demo” in their filename), and a Europa reference mission
@@ -88,7 +92,7 @@ plan, ReferenceMission1.plp. This plan, a substantive autonomy example, is run a
 follows.
 
 ```
-roslaunch ow_autonomy autonomy_node.launch plan:="ReferenceMission1.plx"
+roslaunch ow_plexil plexil_node.launch plan:="ReferenceMission1.plx"
 ```
 
 The `ReferenceMission1` plan is the root of a hierarchy of plans, all found in
@@ -99,7 +103,7 @@ the same directory. It is a simplification of the Sol 0 activities as described 
 
 Plans interact with the lander by reading and reacting to telemetry, and
 commanding lander operations. Telemetry is read through PLEXIL *lookups*, and
-lander operations are invoked through PLEXIL *commands*.  The [plan-interface.h](https://github.com/nasa/ow_autonomy/blob/master/src/plans/plan-interface.h) file summarized all of the commands and lookups available.
+lander operations are invoked through PLEXIL *commands*.  The [plan-interface.h](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/plan-interface.h) file summarized all of the commands and lookups available.
 
 Lander operations can be implemented in three different ways in the simulator:
 
@@ -121,21 +125,21 @@ PLEXIL commands and Lookups are handled by the Adapters listed in `plans/ow-conf
 
 ### Architecture
 
-The following diagram illustrates the key artifacts of the `ow_autonomy` package and their relationships.
+The following diagram illustrates the key artifacts of the `ow_plexil` package and their relationships.
 
-[[/images/ow_autonomy.jpg|ow_autonomy package]]
+[[/images/ow_autonomy.jpg|ow_plexil package]]
 
 --------------------------------------------------------------------------------
 
-1. Due to a build system deficiency, the `ow_autonomy` package must be
+1. Due to a build system deficiency, the `ow_plexil` package must be
    rebuilt any time a new plan is added. This is not the case when an existing
-   plan is edited.  To rebuild just the `ow_autonomy` package, perform these steps:
+   plan is edited.  To rebuild just the `ow_plexil` package, perform these steps:
 ```
-rm -r <ow_workspace>/build/ow_autonomy
-catkin build ow_autonomy
+rm -r <ow_workspace>/build/ow_plexil
+catkin build ow_plexil
 ```
 
-2. Due to another build system deficiency, when PLEXIL `.plp` files are compiled, an intermediate file with `.ple` extension is generated and saved in the same directory as the `.plp` files.  They are _not_ automatically deleted when the ow_autonomy package is cleaned, but may be safely ignored, since the `.plp` files are recompiled whenever needed. 
+2. Due to another build system deficiency, when PLEXIL `.plp` files are compiled, an intermediate file with `.ple` extension is generated and saved in the same directory as the `.plp` files.  They are _not_ automatically deleted when the ow_plexil package is cleaned, but may be safely ignored, since the `.plp` files are recompiled whenever needed. 
 
 --------------------------------------------------------------------------------
 

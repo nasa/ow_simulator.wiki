@@ -98,7 +98,7 @@ files for different uses. Create a link to the default repository list:
 > ln -s oceanwaters/workspaces/oceanwaters_v1.rosinstall .rosinstall
 
 Note: if use of the provided autonomy module is not desired, and PLEXIL is not
-installed, comment out or remove the line referencing the `ow_autonomy` package
+installed, comment out or remove the line referencing the `ow_autonomy` repository
 in `oceanwaters_v1.rosinstall` to avoid build errors.
 
 Now use wstool to checkout/update the source code:

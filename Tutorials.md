@@ -54,7 +54,7 @@ exercising common simulator functions.
   ```
   cd oceanwaters_ws
   source devel/setup.bash
-  roslaunch ow_autonomy autonomy_node.launch
+  roslaunch ow_plexil plexil_node.launch
   ```
 
 4. Watch `rqt`, `rviz`, and `gazebo` as the lander plans and executes this

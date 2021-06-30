@@ -100,7 +100,17 @@ There are two ways to call the ROS services:
 
 `rosservice call /arm/dig_circular True 0 0 0 0 0 False`
 
-These ROS Services are useful for interactively testing, observing, and demonstrating the arm operations, but because they are inherently synchronous and _blocking_, they do not support reactive autonomy.  With ROS actions one can dynamically interact with the arm while performing any of the above mentioned tasks and also receive real-time feedback about the end effector's position.  The [autonomy package](https://github.com/nasa/ow_autonomy) uses the ROS Action versions of arm operations exclusively.  These actions may be exercised at the command line using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
+These ROS Services are useful for interactively testing, observing, and
+demonstrating the arm operations, but because they are inherently synchronous
+and _blocking_, they do not support reactive autonomy.  With ROS actions one can
+dynamically interact with the arm while performing any of the above mentioned
+tasks and also receive real-time feedback about the end effector's position.
+The [ow_plexil
+package](https://github.com/nasa/ow_autonomy/tree/master/ow_plexil) uses the ROS
+Action versions of arm operations exclusively.  These actions may be exercised
+at the command line using the sample client scripts provided in
+`ow_simulator/ow_lander/scripts`:
+
 ```
 unstow_action_client.py
 guarded_move_action_client.py
