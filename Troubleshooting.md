@@ -33,3 +33,13 @@ These look like:
 ODE Message 3: LCP internal error, s <= 0 (s=-0.0000e+00)
 ```
 and generally indicate that a collision has occurred.  They should stop occurring if and when the collision is resolved.
+
+## Gazebo scaling problems
+
+If your Gazebo looks like the image at the top of [this page](https://github.com/osrf/gazebo/issues/2688), put the following in your shell init file (e.g. `.bashrc`):
+```
+export QT_AUTO_SCREEN_SCALE_FACTOR=0
+export QT_SCREEN_SCALE_FACTORS=[1.0]
+```
+This has worked in Ubuntu 18.04 with Gazebo 9.19.0.
+
