@@ -21,7 +21,7 @@ required):
    -   *Virtual machines* (e.g., VMware, Parallels, VirtualBox) work to some
     degree, but tend to have limited graphics support. They are not recommended
     for OceanWATERS testbed development.
--   The Robot Operating System (ROS), Melodic Morenia distribution, with:
+-   The Robot Operating System (ROS), Noetic Ninjemys distribution, with:
    -   Gazebo 9.13
    -   The Catkin build system
 
@@ -50,14 +50,14 @@ See [Appendix C](Appendices.md) for detailed PLEXIL installation instructions.
 
 ### ROS
 
-Installation of OceanWATERS requires prior installation of ROS Melodic. ROS
+Installation of OceanWATERS requires prior installation of ROS Noetic. ROS
 binary downloads for Ubuntu Linux are available at
 [http://wiki.ros.org/ROS/Installation](http://wiki.ros.org/ROS/Installation),
 and instructions for installing ROS are available at 
-[http://wiki.ros.org/melodic/Installation/Ubuntu](http://wiki.ros.org/melodic/Installation/Ubuntu).
+[http://wiki.ros.org/noetic/Installation/Ubuntu](http://wiki.ros.org/noetic/Installation/Ubuntu).
 
 By default, ROS is installed in `/opt/ros/release`. In the following
-installation instructions, we assume that ROS is installed in `/opt/ros/melodic`.
+installation instructions, we assume that ROS is installed in `/opt/ros/noetic`.
 
 #### ROS Workspace Setup
 
@@ -73,7 +73,7 @@ repositories.
 To create a ROS workspace for OceanWATERS first use the setup.bash script
 provided in the ROS installation to set required ROS environment variables:
 
-> source /opt/ros/melodic/setup.bash
+> source /opt/ros/noetic/setup.bash
 
 For convenience users may want to add the above command to their ~/.bashrc
 file.
