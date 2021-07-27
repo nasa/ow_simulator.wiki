@@ -64,25 +64,30 @@ inclusion or named constants directly. Compiled PLEXIL plans have the extension
 <ow_workspace>/devel/etc/plexil
 ```
 
-A PLEXIL plan is executed by starting the autonomy node. Conversely, starting
-the autonomy node always runs a PLEXIL plan. The autonomy node must be started
-after the testbed is started. The following command will start the autonomy node
-with a simple demonstration plan:
+A PLEXIL plan is executed by starting the plexil_node.launch file and entering in a corresponding `.plx` plan to the terminal prompt. 
+Alternatively an optional `plan:=` paramater can be passed to the launch file to immediately begin running a given plan before the 
+terminal prompt is shown. The following command will start the plexil_node with a simple demonstration plan:
 
 ```
-roslaunch ow_autonomy autonomy_node.launch plan:="Demo.plx"
+roslaunch ow_plexil plexil_node.launch plan:="Demo.plx"
 ```
-
 The `plan` argument must correspond to a file with the same base name but a `.plp` extension in the `ow_autonomy/src/plans`
-directory. The `plan` argument is optional and defaults to `Demo.plx`, so the above command is equivalent to:
+directory. The `plan` argument is optional. 
 
-```
-roslaunch ow_autonomy autonomy_node.launch"
-```
+### PLEXIL Plan Selection
 
-When the autonomy node starts, it
-executes the plan immediately. If and when the plan terminates, the autonomy
-node will continue to run, but no longer interact with the simulation in any way.  To execute a new plan, the autonomy node must be restarted.
+You have two options after starting the `plexil_node.launch` file for plan selection: The GUI Plan Selection
+interface or the Terminal Plan Selection Interface.
+
+The Terminal Plan Selection interface is fairly straightforward, the terminal will prompt you to enter in a valid
+`.plx` plan name and it will execute it before prompting you again.
+
+The GUI Plan Selection interface gives you a bit more control and information over what plans have been run and their
+current status. It is brought up in the rqt viewer as a plugin when the simulator side launch file is started 
+(Ex: `europa_terminator_workspace.launch`) but will not be able to function until the `plexil_node.launch file` has begun.
+Currently PLEXIL plans that require arguments to run are not supported in either interface and will instead return as "FAILED".
+
+### Existing Plans
 
 The plans directory contains various test and demonstration plans (those
 containing “Test” or “Demo” in their filename), and a Europa reference mission
@@ -90,7 +95,7 @@ plan, ReferenceMission1.plp. This plan, a substantive autonomy example, is run a
 follows.
 
 ```
-roslaunch ow_autonomy autonomy_node.launch plan:="ReferenceMission1.plx"
+roslaunch ow_plexil plexil_node.launch plan:="ReferenceMission1.plx"
 ```
 
 The `ReferenceMission1` plan is the root of a hierarchy of plans, all found in
@@ -98,7 +103,7 @@ the same directory. It is a simplification of the Sol 0 activities as described 
 [JPL's Europa Lander study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
 It exercises many of the lander's capabilities.
 
-### Lander control
+### Lander Control
 
 Plans interact with the lander by reading and reacting to telemetry, and
 commanding lander operations. Telemetry is read through PLEXIL *lookups*, and
