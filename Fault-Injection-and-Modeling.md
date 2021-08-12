@@ -34,7 +34,7 @@ shou_yaw_effort_failure
 On any instance or combination of arm faults, the expected behavior of Gazebo is to stop all movement of the entire arm until the faults are removed. 
 
 ## Antenna Faults 
-The following are the antenna faults that can be triggered in rqt/console:
+The following antenna faults can be injected using rqt or the terminal.
 ```
 ant_pan_encoder_failure
 ant_pan_effort_failure
@@ -43,7 +43,7 @@ ant_tilt_effort_failure
 ```
 
 **Antenna Behavior**
-When Pan or Tilts are triggered, the pan or tilt functions stop at the last known position and all movement is halted in Gazebo. Pan and Tilt operate individually, such that a pan error will not impact tilt and vice versa.
+When a pan or tilt failure is injected, the pan or tilt operation, respectively, stop at the last known position and all movement is halted in Gazebo.  Pan and tilt operate individually, e.g. a pan failure will not impact tilt.
 
 ## Power Faults 
 
