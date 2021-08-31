@@ -1,24 +1,27 @@
 Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guide for Release 8
 ================================================================================================
 
-Authors:
-
-Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence Edwards, Jason Fugate, Chetan
-Kulkarni, Lanssie Ma, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh
-
-Custodian:
-
-K. Michael Dalal, Project Lead
-
-NASA Ames Research Center
-
---------------------------------------------------------------------------------
-
-**_Scroll down for New Features in Release 8, and Upcoming Features in Release 9._**
-
 The OceanWATERS User Guide describes the purpose, usage, and operating
 environment of the OceanWATERS software. It is intended to help new users become
 quickly familiar with and productive using OceanWATERS.
+
+**_Scroll down for New Features in Release 8, and Upcoming Features in Release 9._**
+
+Authors: Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence Edwards, Jason Fugate, Chetan
+Kulkarni, Lanssie Ma, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh
+
+Custodian: K. Michael Dalal, Project Lead, NASA Ames Research Center
+
+--------------------------------------------------------------------------------
+
+* [Overview](#overview)
+* [New Features](#new-features)
+  - [Simulator](#simulator)
+  - [Autonomy](#autonomy)
+* [Upcoming Features](#upcoming-features)
+* [Notices](#notices)
+  - [Copyright](#copyright)
+  - [Disclaimers](#disclaimers)
 
 # Overview
 
@@ -103,7 +106,9 @@ The following features are planned for Release 9.  They are currently available 
 
 --------------------------------------------------------------------------------
 
-**Notices**
+*Notices*
+
+**Copyright**
 
 Copyright © 2020-2021 United States Government as represented by the
 Administrator of the National Aeronautics and Space
