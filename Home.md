@@ -106,15 +106,15 @@ The following features are planned for Release 9.  They are currently available 
 
 --------------------------------------------------------------------------------
 
-*Notices*
+# Notices
 
-**Copyright**
+## Copyright
 
 Copyright © 2020-2021 United States Government as represented by the
 Administrator of the National Aeronautics and Space
 Administration. All Rights Reserved.
 
-**Disclaimers**
+## Disclaimers
 
 *No Warranty*: THE SUBJECT SOFTWARE IS
 PROVIDED "AS IS" WITHOUT ANY WARRANTY OF ANY KIND, EITHER EXPRESSED, IMPLIED, OR
