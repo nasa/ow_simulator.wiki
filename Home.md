@@ -14,13 +14,15 @@ NASA Ames Research Center
 
 --------------------------------------------------------------------------------
 
-**_Scroll down for New Features in Release 8._**
+**_Scroll down for New Features in Release 8, and Upcoming Features in Release 9._**
 
 The OceanWATERS User Guide describes the purpose, usage, and operating
 environment of the OceanWATERS software. It is intended to help new users become
 quickly familiar with and productive using OceanWATERS.
 
 # Overview
+
+[[/media/lander_europa.jpg|Caption]]
 
 The OceanWATERS software was developed at NASA Ames Research Center (ARC) to
 provide a virtual testbed for developing and maturing autonomy technologies
@@ -92,6 +94,12 @@ This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this re
 * New plan (ReferenceMisssion2) that illustrates basic power monitoring and power fault mitigation.
 * Miscellaneous code cleanups and refactoring, including removal of some extraneous classes/files.
 * Established stable PLEXIL open source version for OceanWATERS.
+
+# Upcoming Features
+
+(under construction)
+
+The following features are planned for Release 9.  They are currently available on the `melodic-devel` branches of the OceanWATERS repositories.  This branch should be stable but is not as rigorously tested as the Release 8 based `master` branch.
 
 --------------------------------------------------------------------------------
 
