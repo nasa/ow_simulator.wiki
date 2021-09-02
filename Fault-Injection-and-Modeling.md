@@ -54,6 +54,11 @@ low_state_of_charge_power_failure
 instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
+low_state_of_charge_power_failure : This fault is an indicator of low state-of-charge (SOC)  in the battery. The SOC thresholds are user-defined and can be changed based on operational requirements. This fault indicates that the battery is low in its capacity and a decision needs to be taken based on SOC level and any prior set tasks to be performed. 
+
+instantaneous_capacity_loss_power_failure: This fault indicates a sudden loss in the capacity of the battery/pack. This fault could be instantiated either due to a sudden unknown load i.e. high resistance which draws a high current leading to loss incapacity in the battery, or if it is a battery pack, one of the parallel banks of the battery pack is disconnected due to connection failures.
+
+thermal_power_failure: A thermal fault indicates the rise in the temperature of the battery/cell above a certain threshold. This is to avoid the battery operating in high temperatures which decrease the operational efficiency or may lead to thermal runaway conditions.  
 
 **Behavior**
 On any instance or combination of power faults, the system's expected behavior is stop all but critical tasks. This behavior is in progress and currently, power faults have no impact on the behavior of the system. 
