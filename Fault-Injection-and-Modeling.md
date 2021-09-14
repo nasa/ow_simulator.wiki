@@ -4,7 +4,7 @@ OceanWATERS has a fault injection facility to support the simulation of degraded
 
 # Fault Injection
 
-Specific types of faults in the lander arm, antenna, power system, force-torque sensor, and camera can be injected dynamically as a simulation scenario runs, or prior to its start.  Faults may be injected using the RQT GUI, the command line, or scripts.
+Specific types of faults in the lander arm, antenna, power system, and force-torque sensor can be injected dynamically as a simulation scenario runs, or prior to its start.  Faults may be injected using the RQT GUI, the command line, or scripts.
 
 The following sections describe the specific faults injectable in each lander system.  
        
