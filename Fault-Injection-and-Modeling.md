@@ -1,21 +1,19 @@
-# Introduction
+# Overview
 
-OceanWATERS comes with a set of degraded lander systems to complement user simulations and experiments with off-nominal lander performance. To simulate such degradation, faults can be injected into the simulation.
+OceanWATERS has a fault injection facility to support the simulation of degraded lander systems.  Any _injectable_ fault that occurs during a simulation, whether injected by the user or the result of lander operations or lander/environment conditions, is detected by the lander in a fashion that represents realistic onboard fault detection.  More advanced and higher levels of fault detection would need to be implemented in the onboard autonomy; OceanWATERS comes with simple illustrative fault detection plans (written in PLEXIL) that recognize solely the injectable faults.
 
-# Faults
+# Fault Injection
 
-All possible fault topics can be seen in rqt by observing dynamic reconfigure tab and clicking on the faults (dynamic reconfigure -> faults -> individual faults.
+Specific types of faults in the lander arm, antenna, power system, force-torque sensor, and camera can be injected dynamically as a simulation scenario runs, or prior to its start.  Faults may be injected using the RQT GUI, the command line, or scripts.
+
+The following sections describe the specific faults injectable in each lander system.  
        
 ## Arm Faults 
 
 ### General Arm Faults by Joint
-While the OceanWATERS simulation is running, the arm components that we can inject failure to are:
+While the OceanWATERS simulation is running, the arm components that we can inject failure to are the following.
 
 ```
-ant_pan_encoder_failure
-ant_pan_effort_failure
-ant_tilt_encoder_failure
-ant_tilt_effort_failure
 dist_pitch_encoder_failure
 dist_pitch_effort_failure
 hand_yaw_encoder_failure
@@ -54,7 +52,7 @@ low_state_of_charge_power_failure
 instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
-low_state_of_charge_power_failure : This fault is an indicator of low state-of-charge (SOC)  in the battery. The SOC thresholds are user-defined and can be changed based on operational requirements. This fault indicates that the battery is low in its capacity and a decision needs to be taken based on SOC level and any prior set tasks to be performed. 
+low_state_of_charge_power_failure : This fault is an indicator of low state-of-charge (SOC)  in the battery. The SOC thresholds are user-defined and can be changed based on operational requirements. This fault indicates that the battery is low in its capacity so that a decision can be made (by onboard autonomy) based on SOC level and any planned lander operations. 
 
 instantaneous_capacity_loss_power_failure: This fault indicates a sudden loss in the capacity of the battery/pack. This fault could be instantiated either due to a sudden unknown load i.e. high resistance which draws a high current leading to loss incapacity in the battery, or if it is a battery pack, one of the parallel banks of the battery pack is disconnected due to connection failures.
 
