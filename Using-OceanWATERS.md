@@ -97,7 +97,7 @@ are published, and events can be filtered by [verbosity level](http://wiki.ros.o
 
 Each simulation run will generate a rosout.log that contains, in text format,
 the aggregated feed in its entirety. The rosout.log for the most recently ran
-simulation can be found inside the \~/.ros/log/latest directory, or if you've
+simulation can be found inside the `~/.ros/log/latest directory`, or if you've
 set the `ROS_HOME` environment variable it can be found in `$ROS_HOME/log/latest`.
 
 #### Data Recording
