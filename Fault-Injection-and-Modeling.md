@@ -29,7 +29,7 @@ Similar to the arm faults, OceanWATERS currently only implements a locked joint 
 ant_pan_joint_locked_failure
 ant_tilt_joint_locked_failure
 ```
-Unlike the arm failure, when a joint locked failure is imposed on of the two joints, this would not result of stopping all motion of the antenna. Instead only the affected joint would stop moving. 
+Unlike the arm failure, when a joint locked failure is imposed on of the two joints, this would not result of stopping all motion of the antenna. Instead only the affected joint would stop moving. Once the specific failure is cleared the antenna would resume that last issued antenna command.
 
 ## Power Faults 
 
