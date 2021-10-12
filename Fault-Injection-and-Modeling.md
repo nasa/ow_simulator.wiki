@@ -24,7 +24,7 @@ shou_yaw_joint_locked_failure
 Once injected the specific joint will stop moving immediately, the state would be immediately propagate to the arm firmware which would stop the arm from moving in case a motion was taking place. The arm will stay in a stand still position until the joint locked failure is cleared.
 
 ## Antenna Faults
-Similar to the arm faults, OceanWATERS currently only implements a locked joint types of failure for the antenna. The antenna has two joints an each of the joints can have the failure injected individually.
+Similar to the arm faults, OceanWATERS currently only implements a locked joint type of failure for the antenna. The antenna has two joints an each of the joints can have the failure injected individually.
 ```
 ant_pan_joint_locked_failure
 ant_tilt_joint_locked_failure
