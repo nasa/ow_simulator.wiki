@@ -12,36 +12,24 @@ The following sections describe the specific faults injectable in each lander sy
 
 ### General Arm Faults by Joint
 While the OceanWATERS simulation is running, the arm components that we can inject failure to are the following.
-
+There are various types of arm faults that can take place in a real robotic arm. The list includes free-swining joints, locked joints, incorrect measured joint position or velocity. OceanWATERS currently only supports locked joints failure. This fault can injected on each of the joints individually by setting any of the following flags: 
 ```
-dist_pitch_encoder_failure
-dist_pitch_effort_failure
-hand_yaw_encoder_failure
-hand_yaw_effort_failure
-prox_pitch_encoder_failure
-prox_pitch_effort_failure
-scoop_yaw_encoder_failure
-scoop_yaw_effort_failure
-shou_pitch_encoder_failure
-shou_pitch_effort_failure
-shou_yaw_encoder_failure
-shou_yaw_effort_failure
+dist_pitch_joint_locked_failure
+hand_yaw_joint_locked_failure
+prox_pitch_joint_locked_failure
+scoop_yaw_joint_locked_failure
+shou_pitch_joint_locked_failure
+shou_yaw_joint_locked_failure
 ```
+Once injected the specific joint will stop moving immediately, the state would be immediately propagate to the arm firmware which would stop the arm from moving in case a motion was taking place. The arm will stay in a stand still position until the joint locked failure is cleared.
 
-**General Arm Behavior**
-On any instance or combination of arm faults, the expected behavior of Gazebo is to stop all movement of the entire arm until the faults are removed. 
-
-## Antenna Faults 
-The following antenna faults can be injected using rqt or the terminal.
+## Antenna Faults
+Similar to the arm faults, OceanWATERS currently only implements a locked joint types of failure for the antenna. The antenna has two joints an each of the joints can have the failure injected individually.
 ```
-ant_pan_encoder_failure
-ant_pan_effort_failure
-ant_tilt_encoder_failure
-ant_tilt_effort_failure
+ant_pan_joint_locked_failure
+ant_tilt_joint_locked_failure
 ```
-
-**Antenna Behavior**
-When a pan or tilt failure is injected, the pan or tilt operation, respectively, stop at the last known position and all movement is halted in Gazebo.  Pan and tilt operate individually, e.g. a pan failure will not impact tilt.
+Unlike the arm failure, when a joint locked failure is imposed on of the two joints, this would not result of stopping all motion of the antenna. Instead only the affected joint would stop moving. 
 
 ## Power Faults 
 
