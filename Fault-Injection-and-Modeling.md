@@ -9,10 +9,10 @@ Specific types of faults in the lander arm, antenna, power system, and force-tor
 The following sections describe the specific faults injectable in each lander system.  
        
 ## Arm Faults 
+There are various types of arm faults that can take place in a real robotic arm. The list includes free-swining joints, locked joints, incorrect measured joint position and incorrect measured joint velocity. OceanWATERS currently only supports locked joint failure.
 
-### General Arm Faults by Joint
-While the OceanWATERS simulation is running, the arm components that we can inject failure to are the following.
-There are various types of arm faults that can take place in a real robotic arm. The list includes free-swining joints, locked joints, incorrect measured joint position or velocity. OceanWATERS currently only supports locked joints failure. This fault can injected on each of the joints individually by setting any of the following flags: 
+### Locked Joint Fault
+This fault can injected on each of the joints individually by setting any of the following flags:
 ```
 dist_pitch_joint_locked_failure
 hand_yaw_joint_locked_failure
