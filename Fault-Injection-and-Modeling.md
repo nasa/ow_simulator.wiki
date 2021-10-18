@@ -9,7 +9,7 @@ Specific types of faults in the lander arm, antenna, power system, and force-tor
 The following sections describe the specific faults injectable in each lander system.  
        
 ## Arm Faults 
-There are various types of arm faults that can take place in a real robotic arm. The list includes free-swining joints, locked joints, incorrect measured joint position and incorrect measured joint velocity. OceanWATERS currently only supports locked joint failure.
+There are various types of arm faults that can take place in a real robotic arm. The list includes free-swinging joints, locked joints, incorrect measured joint position and incorrect measured joint velocity. OceanWATERS currently only supports locked joint failure.
 
 ### Locked Joint Fault
 This fault can injected on each of the joints individually by setting any of the following flags:
@@ -21,15 +21,15 @@ scoop_yaw_joint_locked_failure
 shou_pitch_joint_locked_failure
 shou_yaw_joint_locked_failure
 ```
-Once injected the specific joint will stop moving immediately, the state would be immediately propagate to the arm firmware which would stop the arm from moving in case a motion was taking place. The arm will stay in a stand still position until the joint locked failure is cleared.
+Once injected the specific joint will stop moving immediately, and the state will immediately propagate to the arm firmware which will stop the arm from moving in case a motion was taking place.  The arm will stay in a stand-still position until the locked joint failure is cleared.
 
 ## Antenna Faults
-Similar to the arm faults, OceanWATERS currently only implements a locked joint type of failure for the antenna. The antenna has two joints an each of the joints can have the failure injected individually.
+Similar to the arm faults, OceanWATERS currently only implements a locked joint type of failure for the antenna. The antenna has two joints and each of the joints can have the failure injected individually.
 ```
 ant_pan_joint_locked_failure
 ant_tilt_joint_locked_failure
 ```
-Unlike the arm failure, when a joint locked failure is imposed on of the two joints, this would not result of stopping all motion of the antenna. Instead only the affected joint would stop moving. Once the specific failure is cleared the antenna would resume that last issued antenna command.
+Unlike the arm failure, when a locked joint failure is injected on either of the two joints, this does not result in stopping all motion of the antenna.  Instead, only the affected joint will stop moving.  Once the specific failure is cleared the antenna will resume the last issued antenna command.
 
 ## Power Faults 
 
