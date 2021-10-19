@@ -58,18 +58,20 @@ ant_tilt_effort_failure
 
 ## Power Faults 
 
-There are also Power faults that are injectable:
+The following Power faults are injectable. The injected faults can be classified as gradual faults wherein on injection the faults gradually change over several timesteps. This predominantly is due to the operational constraints of the battery. While others are instantaneous faults. Currently, all the power faults are injected individually and not as a combination of faults.  
 
 ```
 low_state_of_charge_power_failure
 instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
-low_state_of_charge_power_failure : This fault is an indicator of low state-of-charge (SOC)  in the battery. The SOC thresholds are user-defined and can be changed based on operational requirements. This fault indicates that the battery is low in its capacity so that a decision can be made (by onboard autonomy) based on SOC level and any planned lander operations. 
+low_state_of_charge_power_failure : This fault is an indicator of low state-of-charge (SOC) in the battery. The SOC thresholds are user-defined and can be changed based on operational requirements. This fault indicates that the battery is low in its capacity so that a decision can be made (by onboard autonomy) based on SOC level and any planned lander operations. The telemetry information transmitted is the low voltage value along with the SOC percentage value.  
 
-instantaneous_capacity_loss_power_failure: This fault indicates a sudden loss in the capacity of the battery/pack. This fault could be instantiated either due to a sudden unknown load i.e. high resistance which draws a high current leading to loss incapacity in the battery, or if it is a battery pack, one of the parallel banks of the battery pack is disconnected due to connection failures.
+instantaneous_capacity_loss_power_failure: This fault indicates a sudden fault injected by parasitic load or loss in the capacity of the battery pack. 
 
-thermal_power_failure: A thermal fault indicates the rise in the temperature of the battery/cell above a certain threshold. This is to avoid the battery operating in high temperatures which decrease the operational efficiency or may lead to thermal runaway conditions.  
+At the cell level, this fault is instantiated due to a sudden parasitic load i.e. high resistance which draws a high current and this leads to a gradual drop in the battery capacity. At the battery intra-pack level, if one of the parallel banks of the battery pack is disconnected due to connection failures an instantaneous capacity loss is observed. The second type of fault discussed is currently not being implemented. The telemetry information transmitted is voltage and SOC percentage value. 
+
+thermal_power_failure: A thermal fault indicates the rise in the temperature of the battery/cell above a certain threshold. This is to avoid the battery operating in high temperatures which decrease the operational efficiency or may lead to thermal runaway conditions. The telemetry information transmitted is temperature, voltage, and SOC percentage value. 
 
 **Behavior**
 On any instance or combination of power faults, the system's expected behavior is stop all but critical tasks. This behavior is in progress and currently, power faults have no impact on the behavior of the system. 
