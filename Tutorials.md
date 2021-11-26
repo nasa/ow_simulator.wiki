@@ -54,11 +54,11 @@ exercising common simulator functions.
   ```
   cd oceanwaters_ws
   source devel/setup.bash
-  roslaunch ow_autonomy autonomy_node.launch
+  roslaunch ow_plexil ow_exec.launch
   ```
 
 4. Watch `rqt`, `rviz`, and `gazebo` as the lander plans and executes this
-sequence of operations (it will take about 8 minutes):
+   sequence of operations (it will take about 8 minutes):
    1. Brief landing site imaging: antenna tilts, pans in several iterations,
       taking pictures. The images should be visible in `rqt`.
    2. The arm is made ready using the `unstow` service.

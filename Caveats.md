@@ -43,6 +43,16 @@ RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
 ```
 
+### Battery Telemetry Issues
+
+There are currently some known issues with reported telemetry of Battery State of Charge, Battery Remaining Useful and Battery Temperature which will addressed in a separate hotfix after Release 9.
+
+### Frequent Warning Messages when Scoop Carries Sample
+
+When particles are carried in the scoop, the console will be flooded with the following message.
+
+```ODE Message 3: LCP internal error, s <= 0```
+
 ## Build issues
 
 ### irg_open
