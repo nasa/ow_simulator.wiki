@@ -1,4 +1,4 @@
-### Launching and Running the Simulation
+# Launching and Running the Simulation
 
 If you have not already done so, you will need to set up your development
 environment, download OceanWATERS, and build it. To do this, see the [Getting
@@ -21,7 +21,7 @@ provides interactive 3D visualization showing planned lander arm trajectories
 and executed arm trajectories, and the Gazebo GUI provides interactive 3D
 visualization of the lander operating within the planetary surface environment.
 
-### Console Output
+## Console Output
 
 The sheer amount of console output can be unsettling to new ROS users, but it is
 to be expected. You may also see some error messages that can be safely ignored.
@@ -30,12 +30,12 @@ cause them to emit warnings and errors before nodes are all properly
 communicating with one another. A list of errors, warnings, and other messages you
 may see are listed in the [Caveats](https://github.com/nasa/ow_simulator/wiki/Caveats) section of this user guide.
 
-### Tutorials
+## Tutorials
 
 Please see our [Tutorials](Tutorials) page for some practical examples of
 running OceanWATERS and an introduction to the simulator's capabilities.
 
-### System Introspection
+## System Introspection
 
 When launching OceanWATERS in its default configuration, some windows will
 appear on your screen. Among these are `gzclient` (Gazebo's user interface),
@@ -85,7 +85,7 @@ The `rqt` tool can display a graph of ROS
 nodes with topics, this facility is also available in the standalone `rqt_graph`
 tool.
 
-### Event Logging
+## Event Logging
 
 Event logging in OceanWATERS utilizes ROS's existing logging capabilities.
 During runtime the ROS topic `rosout_agg` provides an aggregated feed of all
@@ -100,7 +100,7 @@ the aggregated feed in its entirety. The rosout.log for the most recently ran
 simulation can be found inside the `~/.ros/log/latest directory`, or if you've
 set the `ROS_HOME` environment variable it can be found in `$ROS_HOME/log/latest`.
 
-#### Data Recording
+## Data Recording
 
 Recording of any other type of ROS message (images, joint angles, ect.) can be
 accomplished in OceanWATERS with the bag recorder node. In ROS, messages of any
@@ -132,7 +132,7 @@ utilities described above.
 Note that setting the options `record_all` and `node` to a value that's not their
 default will override the topic list in topics.yaml.
 
-### Simulation Speed
+## Simulation Speed
 
 The rate at which the simulator runs relative to real time is known as its _real-time factor_.  A real-time factor of 1 means real time in the world.  A real-time factor greater than 1 is faster than real time.
 
@@ -169,7 +169,7 @@ gz physics --step-size=0.0025
 ```
 The world file settings are the initial values used by Gazebo.
 
-**Important Notes**
+### Important Notes
 
 1. The four methods described above are independent and ignorant of each other.  In particular, the settings seen in Gazebo's Physics tab will not reflect changes made dynamically by other methods.
 

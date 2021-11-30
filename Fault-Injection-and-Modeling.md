@@ -85,8 +85,8 @@ The simulation currently models three types of faults that affect the behavior o
 You can inject any combination of the three faults using the provided RQT faults interface:  
 ![](./media/ft_sensor_faults_ui.png)  
 The **enable** checkbox needs to be checked first for any of the f/t sensor faults to take effect.    
-  
-  
+
+
 The following lists each individual fault along with the observed f/t sensor response: 
 | Fault | Signal |
 | :----------- | :----------- |

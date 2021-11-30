@@ -32,7 +32,7 @@ These look like:
 ```
 ODE Message 3: LCP internal error, s <= 0 (s=-0.0000e+00)
 ```
-and generally indicate that a collision has occurred.  They should stop occurring if and when the collision is resolved.
+and generally indicate that a collision has occurred.  They will typically stop occurring if and when the collision is resolved. However, when using the **regolith node**, they will occur frequently as long as regolith is carried in scoop.
 
 ## Gazebo scaling problems
 

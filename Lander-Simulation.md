@@ -81,7 +81,7 @@ have been designed with the initial release of the software are summarized as:
 The arm motion planning for each of the above operations has two 
 implementations, one using _ROS Services_ and the using _ROS Actions_.  
 
-## Arm ROS Services
+## ROS Services for Arm
 
 The arm services can be listed with:
 
@@ -111,7 +111,7 @@ There are two ways to call the ROS services:
 
 These ROS Services are useful for interactively testing, observing, and demonstrating the arm operations, but because they are inherently synchronous and _blocking_, they do not support reactive autonomy. 
 
-## Arm ROS Actions
+## ROS Actions for Arm
 
 With ROS actions one can dynamically interact with the arm while performing any of the above mentioned tasks and also receive real-time feedback about the end effe∫ctor's position.  The [autonomy package](https://github.com/nasa/ow_autonomy) uses the ROS Action versions of arm operations exclusively.  These actions may be exercised at the command line using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
 

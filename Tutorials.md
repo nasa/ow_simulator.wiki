@@ -1,5 +1,5 @@
 Executing Services
-------------------
+==================
 Manually run a few ROS services which command the planning and execution of robotic arm
 movements.
 
@@ -36,7 +36,7 @@ Set the `use_defaults` boolean to `True`. Press Call.
   responsive again.
 
 Autonomy Demo
--------------
+=============
 Run a ROS launch script which demonstrates the PLEXIL-based autonomy node
 exercising common simulator functions.
 
