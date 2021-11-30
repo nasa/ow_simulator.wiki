@@ -1,26 +1,62 @@
 In OceanWATERS, lander/environment interaction is limited to the arm's
-end effectors interacting with the terrain.  At present the lander legs are
-anchored to the ground and there is no force feedback during arm operations.
+end-effectors interacting with the terrain.  At present the lander legs are
+anchored to the ground and there is no force feedback during arm operations. The section, [Digging Feedback Forces](https://github.com/nasa/ow_simulator/wiki/Lander---Environment-Interaction#digging-feedback-forces), does describe how force feedback may be implemented; however, this implementation is not yet complete and is unavailable in the current software release.
 
-NOTE: The LinkForcePlugin and associated lookup tables described in the following paragraphs are implemented in the code but are not integrated or available for use in the current release of OceanWATERS.
+# End-effector Interaction
 
-The scoop/terrain interaction is characterized in terms of dynamic feedback on
-the scoop during the sample collection. Dynamic feedback is implemented by the
-LinkForcePlugin, which is a Gazebo plugin that provides force and torque
+The arm's end-effectors can interact with the terrain in three major ways, they can: deform the terrain, collect regolith from the terrain, or be pushed by the terrain.
+
+## Deforming Terrain
+
+Both the scoop and grinder are capable of deforming the terrain in their own ways. The grinder deforms the terrain's invisible collision model; whereas the scoop deforms the terrain's visual model.
+
+### Grinder Deformation of Terrain Collision Model
+
+When the grinder end-effector is submerged beneath the terrain, the `ow_dynamic_terrain` package will track its pose, and modify the terrain's collision model as it moves. The modification is approximated by a circular terrain brush that affects the area around the grinder.
+
+### Scoop Deformation of Terrain Visual Model
+
+When scoop end-effector moves into the terrain, the `ow_dynamic_terrain`  package will track its pose, and modify the terrain's visual model as it moves. The modification is approximated by an ellipsoidal terrain brush that affects the area around the scoop.
+
+### ow_dynamic_terrain
+
+More about how the `ow_dynamic_terrain` package works can be find in [Dynamic Terrain](https://github.com/nasa/ow_simulator/wiki/Dynamic-Terrain).
+
+## Collecting Regolith
+
+Regolith is what we will call the granular material produced by grinding of the solid ice surface. Following a grind operation, regolith should fill the scoop as it digs through the region of terrain that was grinded. By default this does not happen, but it can be enabled with the use of the regolith node.
+
+### Regolith Node
+
+To enable regolith in the simulation, set the `sim_regolith` argument to `true` when launching any of the supported launch files provided with the project. For example, the following command will launch the `atacama_y1a` world with the regolith node enabled.
+
+`roslaunch ow atacama_y1a.launch sim_regolith:=true`
+
+The regolith node works by listening to the `/ow_dynamic_terrain/modification_differential/visual` topic, which publishes a differential image showing how terrain has been modified by the `ow_dynamic_terrain` package each time a modification takes place. This image is used to estimate the volume of material subtracted from the terrain as a result of the modification. Each time a volume threshold is reached, a regolith model is spawned just above the tip of the scoop, and is pushed into the rear of the scoop by a minimal force which is removed upon completion of a dig action. Upon completion of a deliver action, all spawned regolith models will be removed from the simulation world.
+
+See the README.md located in the `ow_regolith` package for more information, including caveats and how to change the volume threshold and regolith model.
+
+## Digging Feedback Forces
+
+**NOTE**: The `LinkForcePlugin` and associated lookup tables described in the following paragraphs are implemented in the code but are not integrated or available for use in the current release of OceanWATERS.
+
+Digging feedback forces are dynamic feedback on
+the scoop end-effector during a dig operation. Dynamic feedback is implemented by the
+`LinkForcePlugin`, which is a Gazebo plugin that provides force and torque
 resulting from the scooping operation as the scoop moves through granular
 material produced by the grinding operation. The torque vector is calculated
 with respect to the center of mass. The force and torque vectors are applied to
-the center of mass of the scoop. The LinkForcePlugin subscribes to a ROS topic
+the center of mass of the scoop. The `LinkForcePlugin` subscribes to a ROS topic
 published by the autonomy node to receive information about: material type, the
-scoop targeted bite depth and pass number. The exact meaning of these parameters
+scoop targeted bite depth, and pass number. The exact meaning of these parameters
 will be explained in the following section.
 
-The LinkForcePlugin reads a lookup table, which contains numerical data on force
+The `LinkForcePlugin` reads a lookup table which contains numerical data on force
 and torque applied to the scoop during a trenching motion through granular
 material simulated using a Discrete Element Method (DEM) model. DEM modeling has
 been chosen to provide terrain feedback because it takes into account the
-specific end effector geometry, granular material properties and the
-environmental conditions, providing a more realistic and customizable force
+specific end effector geometry, granular material properties, and
+environmental conditions; providing a more realistic and customizable force
 feedback characterization. DEM software is based on the modeling of physical
 interactions at a particle level, taking into account elastic forces, normal and
 rolling friction, plastic deformation of the particles and cohesion. The lookup
@@ -67,20 +103,17 @@ planned feature would allow users to specify:
 -   Simulation parameters typical of DEM, such as: particle size and time step
     interval.
 
-This may be accomplished by integrating the open source DEM software Yade into
+This may be accomplished by integrating the open-source DEM software [Yade](https://yade-dem.org/doc/) into
 OceanWATERS.
 
 Users interested in this potential feature should be aware that computations of
-this nature are much slower than real-time. Depending on the material and end
-effector properties and the simulation parameters selected, a custom terrain
-interaction scenario can take up to 20 hours or more to process on a modern
+this nature are much slower than real-time. Depending on the material, end-effector properties, and the simulation parameters selected, a custom terrain
+interaction scenario can take up to 24 hours or more to process on a modern
 laptop or workstation. Users interested in eventually incorporating this potential
 feature into their studies should carefully consider how long each simulation
-run will take and schedule accordingly.
+run will take and plan accordingly.
 
-The Yade integration would use a custom Cosimulation Gazebo plugin for ROS. The plugin allows the user to initially either select from preset terrain profiles, such as: snow, sand, and ice, which have been used and tested in development, or to provide characterization parameters for a custom terrain. As previously mentioned, the user-specified parameters may include material properties, end effector properties, and/or YADE simulation parameters. Additionally, the user may specify where raw force and torque feedback output files are generated. This provides the user with high levels of flexibility in catering the simulation to a specific use case.
-
-The parameters would be utilized to create a wrapper for the use case that interacts with the Yade API to generate a simulation. The terrain interaction scenario would be completed by Yade and the output files found in the directory specified by the user. The output files are also parsable by the Cosimulation plugin to scan for potential system failure based on preset tolerances. The plugin can inform the user of when and where failure might be expected based on the simulation results. 
+The Yade integration would use a custom Cosimulation Gazebo plugin for ROS. The plugin allows the user to initially either select from preset terrain profiles, such as: snow, sand, and ice, which have been used and tested in development, or to provide characterization parameters for a custom terrain. As previously mentioned, the user-specified parameters may include material properties, end effector properties, and/or Yade simulation parameters. Additionally, the user may specify where raw force and torque feedback output files are generated. This provides the user with a high level of flexibility in catering the simulation to a specific use case. The parameters would be utilized to create a wrapper for the use case that interacts with the Yade API to generate simulation results. 
 
 
 --------------------------------------------------------------------------------

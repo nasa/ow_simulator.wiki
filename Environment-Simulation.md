@@ -78,7 +78,7 @@ unrealistic changes in lighting when moved.
 ### Surface Properties
 
 Terrain is currently assumed to be a homogeneous icy material that can be ground
-up by our lander's grinder tool. There is little or no visual feedback when
+up by our lander's grinder tool. There is no visual feedback when
 terrain is ground into ice tailings, which is an area for future improvement.
 The grinder will, however, form a trench in the simulation's collision model
 allowing the scoop to follow where the grinder has been. The scoop will have a

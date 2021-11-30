@@ -23,7 +23,7 @@ Custodian: K. Michael Dalal, Project Lead, NASA Ames Research Center
   - [Copyright](#copyright)
   - [Disclaimers](#disclaimers)
 
-# Overview
+## Overview
 
 [[/media/lander_europa.jpg|Caption]]
 
@@ -57,17 +57,17 @@ Propulsion Laboratory (JPL). The two testbeds are developed collaboratively with
 the intent that autonomy software developed for OceanWATERS should be readily
 portable to the physical testbed and vice versa.
 
-# New Features
+## New Features
 
 This guide (wiki) documents Release 9.0 of OceanWATERS.  New features in this release are listed below.  
 
 **Please note that this release requires you to update/install some software prerequisites.  The open-source GSAP is a new requirement, and your PLEXIL installation needs an update.  Instructions for both are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the GSAP and PLEXIL/Rebuilding Plexil sections, respectively.**
 
-## Simulator
+### Simulator
 
-## Simulator
+Major changes made to the [ow_simulator](https://github.com/nasa/ow_simulator) package for Release 9.0 categorized by subsystem.
 
-### ROS Actions
+#### ROS Actions
 
 Ros action was modified from the last release:
 
@@ -75,27 +75,27 @@ Ros action was modified from the last release:
 - ROS Action support has been added to Antenna Pan and Tilt
 - ROS Action code has been refactored to be more efficient and compact
 
-### Fault Injection and Modeling
+#### Fault Injection and Modeling
 
 - The System Fault Detection code now resides in a module (*ow_fault_detection*) that is distinct from the Simulator Fault Injection module (*ow_fault_injection*). 
 - The set of Arm Faults and Antenna mechanical faults are restricted to Joint Locking.
   - This fault can be applied individually to each joint, however, the default system response is to halt the movement of the entire arm.
 
-### Power Model
+#### Power Model
 
 - No major features were implemented in this release with regard to the Power Model. Check caveats for issues identified during system tests for this release.
 
-### Physical Lander Model
+#### Physical Lander Model
 
 - The Sample Bin is now shaped to hold sample.
 - Scoop collision model was rebuilt to work around an issue where particles would fall through the bottom.
 
-### Lander **Environment Interaction**
+#### Lander **Environment Interaction**
 
 - Modifications of the terrain with the scoop end-effector now result in particles filling the scoop.
   - Launch files must be launched with sim_regolith:=true for this to work.
 
-### Miscellaneous
+#### Miscellaneous
 
 - Sample Delivery Arm Movement revised to ensure samples are successfully dropped into the Sample Bin (Applies to the ROS Service Interface).
   - The `rosservice call /arm/sample_delivery` no longer takes arguments.
@@ -104,7 +104,9 @@ Ros action was modified from the last release:
   - ft_sensor.test: Validates the behavior of the Force/Torque sensor
   - fps_monitor.test: Checks the frame rate of the simulator is above a certain threshold value (45 fps)
 
-## Autonomy
+### Autonomy
+
+Major changes made to the [ow_autonomy](https://github.com/nasa/ow_autonomy) package for Release 9.0.
 
 - PLEXIL interface to JPL's OWLAT Simulator
   - All OWLAT commands and telemetry are supported
@@ -121,7 +123,7 @@ Ros action was modified from the last release:
     - Command-line specification of plan is optional.
     - No default plan (used to be `Demo.plx)`.
 
-# Upcoming Features
+## Upcoming Features
 
 (under construction)
 
@@ -129,15 +131,15 @@ The following features are planned for Release 10.  They are currently in develo
 
 --------------------------------------------------------------------------------
 
-# Notices
+## Notices
 
-## Copyright
+### Copyright
 
 Copyright © 2020-2021 United States Government as represented by the
 Administrator of the National Aeronautics and Space
 Administration. All Rights Reserved.
 
-## Disclaimers
+### Disclaimers
 
 *No Warranty*: THE SUBJECT SOFTWARE IS
 PROVIDED "AS IS" WITHOUT ANY WARRANTY OF ANY KIND, EITHER EXPRESSED, IMPLIED, OR
