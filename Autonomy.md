@@ -67,24 +67,31 @@ inclusion or named constants directly. Compiled PLEXIL plans have the extension
 <ow_workspace>/devel/etc/plexil
 ```
 
-A PLEXIL plan is executed by starting the Plexil node. 
-
-### Plexil Node
-
-Converse to the previous sentence, starting the Plexil node always runs a PLEXIL plan. The Plexil node must be started _after_ the simulator is started. The following command will start the Plexil node with a simple demonstration plan:
+A PLEXIL plan is executed by starting the plexil_node.launch file and entering in a corresponding `.plx` plan to the terminal prompt. 
+Alternatively an optional `plan:=` paramater can be passed to the launch file to immediately begin running a given plan before the 
+terminal prompt is shown. The following command will start the plexil_node with a simple demonstration plan:
 
 ```
 roslaunch ow_plexil plexil_node.launch plan:="Demo.plx"
 ```
 
 The `plan` argument must correspond to a file with the same base name but a `.plp` extension in the `ow_plexil/src/plans`
-directory. The `plan` argument is optional and defaults to `Demo.plx`, so the above command is equivalent to:
+directory. The `plan` argument is optional.
 
-```
-roslaunch ow_plexil plexil_node.launch
-```
+### PLEXIL Plan Selection
 
-When the Plexil node starts, it executes the plan immediately. If and when the plan terminates, the Plexil node will continue to run, but no longer interact with the simulation in any way. To execute a new plan, the Plexil node must be restarted: type Control-C and repeat the `roslaunch` as described above.
+You have two options after starting the `plexil_node.launch` file for plan selection: The GUI Plan Selection
+interface or the Terminal Plan Selection Interface.
+
+The Terminal Plan Selection interface is fairly straightforward, the terminal will prompt you to enter in a valid
+`.plx` plan name and it will execute it before prompting you again.
+
+The GUI Plan Selection interface gives you a bit more control and information over what plans have been run and their
+current status. It is brought up in the rqt viewer as a plugin when the simulator side launch file is started 
+(Ex: `europa_terminator_workspace.launch`) but will not be able to function until the `plexil_node.launch file` has begun.
+Currently PLEXIL plans that require arguments to run are not supported in either interface and will instead return as "FAILED".
+
+### Existing Plans
 
 The plans directory contains various test and demonstration plans (those
 containing “Test” or “Demo” in their filename), and a Europa reference mission
@@ -144,4 +151,3 @@ catkin build ow_plexil
 --------------------------------------------------------------------------------
 
 \[SDT2016\] [Europa Lander Science Definition Team Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
-
