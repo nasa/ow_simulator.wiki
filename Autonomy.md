@@ -28,26 +28,28 @@ package in this repository, containing the PLEXIL plan executive and plans.
 
 ### ow_plexil Package
 
-The `ow_plexil` package contains the PLEXIL executive and sample PLEXIL plans for OceanWATERS. This package is built by default when building OceanWATERS.  It can also be individually built with the following command.
+The `ow_plexil` package contains the PLEXIL executive and sample PLEXIL plans
+for OceanWATERS. This package is built by default when building OceanWATERS.  It
+can also be individually built with the following command.
 
 ```
 catkin build ow_plexil
 ```
 
-The central autonomy component is a ROS node named `plexil_node` and is henceforth
-referred to simply as the “Plexil node”. The PLEXIL executive is
-embedded in the Plexil node, and accessed through the node’s interface and not directly.
-The Plexil node interacts with different ROS nodes comprising the testbed,
-found in different packages. It sends commands to, and reads telemetry from, the
-simulated lander.
+The central autonomy component is a ROS node named `ow_exec_node` and is
+henceforth referred to simply as the “executive node”. The PLEXIL executive is
+embedded in the executive node, and accessed through the node’s interface and not
+directly.  The executive node interacts with different ROS nodes comprising the
+testbed, found in different packages. It sends commands to, and reads telemetry
+from, the simulated lander.
 
 The following sections provide the essential instructions for the `ow_plexil`
-package and Plexil node. Additional details are found in the `README.md` files in
+package and executive node. Additional details are found in the `README.md` files in
 this package.
 
 ### PLEXIL Plans
 
-PLEXIL is documented at its open-source portal, [Sourceforge](http://plexil.sourceforge.net). 
+PLEXIL is documented at its open-source portal, [Sourceforge](http://plexil.sourceforge.net).
 There is a reference manual covering the language, the PLEXIL executive, the
 interfacing framework, and many other components of PLEXIL. We suggest that the
 OceanWATERS user start here, and then proceed to examine the PLEXIL plans
@@ -67,50 +69,65 @@ inclusion or named constants directly. Compiled PLEXIL plans have the extension
 <ow_workspace>/devel/etc/plexil
 ```
 
-A PLEXIL plan is executed by starting the plexil_node.launch file and entering in a corresponding `.plx` plan to the terminal prompt. 
-Alternatively an optional `plan:=` paramater can be passed to the launch file to immediately begin running a given plan before the 
-terminal prompt is shown. The following command will start the plexil_node with a simple demonstration plan:
+The executive node is normally started as part of the `ow_exec.launch` file:
 
 ```
-roslaunch ow_plexil plexil_node.launch plan:="Demo.plx"
+roslaunch ow_plexil ow_exec.launch
 ```
-
-The `plan` argument must correspond to a file with the same base name but a `.plp` extension in the `ow_plexil/src/plans`
-directory. The `plan` argument is optional.
 
 ### PLEXIL Plan Selection
 
-You have two options after starting the `plexil_node.launch` file for plan selection: The GUI Plan Selection
-interface or the Terminal Plan Selection Interface.
+There are three ways that PLEXIL plans can be selected for execution: the
+Terminal Plan Selection interface, the GUI Plan Selection interface, and launch
+file option.
 
-The Terminal Plan Selection interface is fairly straightforward, the terminal will prompt you to enter in a valid
-`.plx` plan name and it will execute it before prompting you again.
+The Terminal Plan Selection interface is fairly straightforward. The terminal
+prompts for a valid `.plx` plan name and it will execute it before prompting you
+again.
 
-The GUI Plan Selection interface gives you a bit more control and information over what plans have been run and their
-current status. It is brought up in the rqt viewer as a plugin when the simulator side launch file is started 
-(Ex: `europa_terminator_workspace.launch`) but will not be able to function until the `plexil_node.launch file` has begun.
-Currently PLEXIL plans that require arguments to run are not supported in either interface and will instead return as "FAILED".
+The GUI Plan Selection interface provides a bit more control and information
+over what plans have been run and their current status. It is brought up in the
+`rqt` viewer as a plugin when the simulator side launch file is started (e.g.
+`europa_terminator_workspace.launch`) but will not be able to function until the
+`ow_exec.launch file` has begun.
+
+Finally, an optional `plan:=` paramater can be passed to the launch file to
+immediately begin running a given plan before the terminal prompt is shown.
+
+A PLEXIL plan specified via the `plan` argument, or entered at the terminal
+prompt, must correspond to a file with the same base name but a `.plp` extension
+in the `ow_plexil/src/plans` directory.
+
+Currently PLEXIL plans that require input arguments (have interface variables)
+cannot be run at the top level by any of these means.  They will return as
+"FAILED" in the Plan Selection GUI.
+
 
 ### Existing Plans
 
 The plans directory contains various test and demonstration plans (those
 containing “Test” or “Demo” in their filename), and a Europa reference mission
-plan, ReferenceMission1.plp. This plan, a substantive autonomy example, is run as
-follows.
+plan, `ReferenceMission1.plp`. This plan, a substantive autonomy example, can be
+run as follows.
 
 ```
-roslaunch ow_plexil plexil_node.launch plan:="ReferenceMission1.plx"
+roslaunch ow_plexil ow_exec.launch plan:="ReferenceMission1.plx"
 ```
 
 The `ReferenceMission1` plan is the root of a hierarchy of plans, all found in
-the same directory. It is a simplification of the Sol 0 activities as described in
-[JPL's Europa Lander study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/). It exercises many of the lander's capabilities.  The README.md file in this directory describes other plans found there.
+the same directory. It is a simplification of the Sol 0 activities as described
+in [JPL's Europa Lander
+study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/). It
+exercises many of the lander's capabilities.  The README.md file in this
+directory describes other plans found there.
 
 ### Lander Operations
 
 Plans interact with the lander by reading and reacting to telemetry, and
 commanding lander operations. Telemetry is read through PLEXIL *lookups*, and
-lander operations are invoked through PLEXIL *commands*.  The [plan-interface.h](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/plan-interface.h) file summarized all of the commands and lookups available.
+lander operations are invoked through PLEXIL *commands*.  The
+[plan-interface.h](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/plan-interface.h)
+file summarized all of the commands and lookups available.
 
 Lander operations can be implemented in three different ways in the simulator:
 
@@ -128,11 +145,17 @@ using a uniform interface.
 
 ### PLEXIL Interface Configuration
 
-PLEXIL commands and Lookups are handled by the Adapters listed in `plans/ow-config.xml`. Each adapter registers itself to handle specific commands and lookups, and the adapters are tried in the order listed. The final adapter "ow_adapter", which is implemented by `plexil-adapter/OwAdapter.cpp` is the default handler for anything that passes through, i.e. the domain-specific lookups and commands.
+PLEXIL commands and Lookups are handled by the Adapters listed in
+`plans/ow-config.xml`. Each adapter registers itself to handle specific commands
+and lookups, and the adapters are tried in the order listed. The final adapter
+"ow_adapter", which is implemented by `plexil-adapter/OwAdapter.cpp` is the
+default handler for anything that passes through, i.e. the domain-specific
+lookups and commands.
 
 ### Architecture
 
-The following diagram illustrates the key artifacts of the `ow_plexil` package and their relationships.
+The following diagram illustrates the key artifacts of the `ow_plexil` package
+and their relationships.
 
 [[/images/ow_autonomy.jpg|ow_plexil package]]
 
@@ -146,8 +169,13 @@ rm -r <ow_workspace>/build/ow_plexil
 catkin build ow_plexil
 ```
 
-2. Due to another build system deficiency, when PLEXIL `.plp` files are compiled, an intermediate file with `.ple` extension is generated and saved in the same directory as the `.plp` files.  They are _not_ automatically deleted when the ow_plexil package is cleaned, but may be safely ignored, since the `.plp` files are recompiled whenever needed. 
+2. Due to another build system deficiency, when PLEXIL `.plp` files are
+compiled, an intermediate file with `.ple` extension is generated and saved in
+the same directory as the `.plp` files.  They are _not_ automatically deleted
+when the ow_plexil package is cleaned, but may be safely ignored, since the
+`.plp` files are recompiled whenever needed.
 
 --------------------------------------------------------------------------------
 
-\[SDT2016\] [Europa Lander Science Definition Team Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
+\[SDT2016\] [Europa Lander Science Definition Team
+Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
