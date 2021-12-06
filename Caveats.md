@@ -1,18 +1,18 @@
 Caveats and Known Issues in this Release
-----------------------------------------
-# ow_simulator
+========================================
+## ow_simulator
 
-## Runtime issues
+### Runtime issues
 
-### Gazebo
+#### Gazebo
 
 Pausing Gazebo during arm operations often causes a ROS action server to crash.  Thus, pause is not properly supported at this time.
 
-### rqt
+#### rqt
 
 When the simulator is started the arm services (`/arm/*`) are sometimes not in the Service Caller menu.  Refresh the list to see them.
 
-### Errors and warnings
+#### Errors and warnings
 
 The following errors and warnings (listed in arbitrary order) sometimes occur when the simulator is starting.  They may be safely ignored unless they occur excessively.
 ```
@@ -33,7 +33,7 @@ ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 ```
 
-### Verbose INFO messages
+#### Verbose INFO messages
 
 The simulator shell output is verbose.  In particular there are many RRTstar (path planner) messages, such as:
 
@@ -43,9 +43,19 @@ RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
 ```
 
-## Build issues
+#### Battery Telemetry Issues
 
-### irg_open
+There are currently some known issues with reported telemetry of Battery State of Charge, Battery Remaining Useful and Battery Temperature which will addressed in a separate hotfix after Release 9.
+
+#### Frequent Warning Messages when Scoop Carries Sample
+
+When particles are carried in the scoop, the console will be flooded with the following message.
+
+```ODE Message 3: LCP internal error, s <= 0```
+
+### Build issues
+
+#### irg_open
 
 When first built, the following warning occurs.  It can be safely ignored, and if desired, suppressed with `catkin build --cmake-args -Wno-dev`.
 

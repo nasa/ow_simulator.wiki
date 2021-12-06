@@ -1,10 +1,10 @@
-### Celestial Sphere Appearance
+# Celestial Sphere Appearance
 
 OceanWATERS models the appearance of the celestial sphere. The apparent position
 of Jupiter, and the Sun as a function of time are represented in the
 environment, taking into account lightspeed delays.
 
-#### Planetary Ephemerides
+## Planetary Ephemerides
 
 To determine the location of celestial objects OceanWATERS utilizes the SPICE
 Toolkit, ephemerides and software developed by [NASA JPL’s Navigation and
@@ -13,14 +13,14 @@ given observer location and time, SPICE determines the position, velocity, and
 orientation of a given target body relative to the observer. These capabilities
 are also utilized for illumination and shadow modeling.
 
-#### Planetary Ephemeris Node
+### Planetary Ephemeris Node
 
 Support for determination of the positions of the sun and planetary bodies is
 implemented in the irg\_planetary\_ephemeris ROS node. A configuration file and
 ephemerides for the node can be found in the config and data sub-directories,
 respectively, of the ow\_ephemeris package.
 
-### Illumination
+# Illumination
 
 Gazebo is used to simulate illumination conditions in OceanWATERS. The
 simulation has three light sources:
@@ -43,7 +43,7 @@ flux per unit area, as our light
 “intensity” values. To simulate light outside the visual spectrum, physical
 units of Watts per unit area would be more appropriate.
 
-#### Direct Illumination
+## Direct Illumination
 
 Direct illumination modeling is implemented in custom [GLSL](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) shader code.
 Because the sun is very far away it can be implemented as a directional light,
@@ -53,7 +53,7 @@ the sun. Lander lights are modeled as “spotlights,” in computer graphics
 parlance. Lander lights are defined such that their cast light intensity at one
 meter is 1000 lux and attenuates with distance.
 
-#### Indirect Illumination
+## Indirect Illumination
 
 Sunlight reflected from large bodies, such as Jupiter and terrain at a mission
 site, and starlight, which is effectively emitted by the whole sky, is more
@@ -75,17 +75,17 @@ create the irradiance environment map. The sun is a direct light source
 simulated separately, and the lander has large moving parts which would cause
 unrealistic changes in lighting when moved.
 
-### Surface Properties
+# Surface Properties
 
 Terrain is currently assumed to be a homogeneous icy material that can be ground
-up by our lander's grinder tool. There is little or no visual feedback when
+up by our lander's grinder tool. There is no visual feedback when
 terrain is ground into ice tailings, which is an area for future improvement.
 The grinder will, however, form a trench in the simulation's collision model
 allowing the scoop to follow where the grinder has been. The scoop will have a
 more obvious effect on the visuals and show where ice tailings have been removed.
 
 
-### Example Worlds
+# Example Worlds
 
 The software comes with a synthesized set of Gazebo worlds that the simulator can be run against:
 * atacama_y1a.world: This world currently provides the best approximation to the landing site for for the europa mission

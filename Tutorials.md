@@ -1,5 +1,5 @@
 Executing Services
-------------------
+==================
 Manually run a few ROS services which command the planning and execution of robotic arm
 movements.
 
@@ -17,7 +17,7 @@ movements.
 
 4. Once you press _Call_ **rviz** will show you the planned trajectory. Then the lander arm will start
 moving following the same trajectory shown rviz. The **Service Caller** window will be unresponsive until
-the activity is complete. The following image shows a snapshot of **rviz** when _unstow_ is requested.  
+the activity is complete. The following image shows a snapshot of **rviz** when _unstow_ is requested.
 
 <p align="center"><img src="./media/rviz_unstow.png" width="40%" ></p>
 
@@ -36,7 +36,7 @@ Set the `use_defaults` boolean to `True`. Press Call.
   responsive again.
 
 Autonomy Demo
--------------
+=============
 Run a ROS launch script which demonstrates the PLEXIL-based autonomy node
 exercising common simulator functions.
 
@@ -54,11 +54,11 @@ exercising common simulator functions.
   ```
   cd oceanwaters_ws
   source devel/setup.bash
-  roslaunch ow_plexil plexil_node.launch plan:="Demo.plx"
+  roslaunch ow_plexil ow_exec.launch plan:="Demo.plx"
   ```
 
 4. Watch `rqt`, `rviz`, and `gazebo` as the lander plans and executes this
-sequence of operations (it will take about 8 minutes):
+   sequence of operations (it will take about 8 minutes):
    1. Brief landing site imaging: antenna tilts, pans in several iterations,
       taking pictures. The images should be visible in `rqt`.
    2. The arm is made ready using the `unstow` service.
@@ -68,4 +68,3 @@ sequence of operations (it will take about 8 minutes):
    5. Tailings are removed using `dig_circular`. There will be visible modification
       of the terrain.
    6. The arm is stowed using the `stow` service.
-

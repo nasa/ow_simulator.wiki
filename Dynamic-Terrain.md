@@ -171,6 +171,7 @@ Results obtained by varying (mainly) the merge_method and the z value for first 
 
 In certain situations it may be desirable to only modify one of the two terrain aspects: the visual part and the physical. This certainly can be achieved by enabling one of the two plugins for the model. However, in other cases the
 user may want to alter each aspect slightly different than the other. To handle such use case, the two plugins **DynamicTerrainVisual** and **DynamicTerrainModel** both add an extension to the three topics listed above that correspond to their aspect. i.e. The **DynamicTerrainVisual** plugin has the following three additional topics that it subscribes to:
+
 * `/ow_dynamic_terrain/modify_terrain_circle/visual`
 * `/ow_dynamic_terrain/modify_terrain_ellipse/visual`
 * `/ow_dynamic_terrain/modify_terrain_patch/visual`
@@ -180,10 +181,25 @@ Meanwhile, the DynamicTerrainModel plugin adds the following three topics:
 * `/ow_dynamic_terrain/modify_terrain_ellipse/collision`
 * `/ow_dynamic_terrain/modify_terrain_patch/collision`
 
+### Reading Results of Terrain Modification
+
+The **DynamicTerrainVisual** and **DynamicTerrainModel** plugins both publish their own topics that provide information on how terrain has been modified each time a modification occurs.
+
+- `/ow_dynamic_terrain/modification_differential/visual`
+- `/ow_dynamic_terrain/modification_differential/collision`
+
+These two topics can be used to cause terrain modification to trigger secondary behavior in the simulation, or simply as debug tools. Their message format is defined by `ow_dyanmic_terrain/msg/modified_terrain_diff.msg`, and it contains the following.
+
+| Field Name | Type                                                         | Description                                                  |
+| ---------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| diff       | [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) | An image that contains changes in terrain height value as a result of modification. The image is always centered with the terrain brush that caused the modification. |
+| position   | [geometry_msgs/Point32](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Point32.html) | The position in the world where modification took place. This is the same as the position of the terrain brush. |
+| height     | float32                                                      | The height of the image in world units.                      |
+| width      | float32                                                      | The width of the image in world units.                       |
+
 ## Notes
 * Terrain updates happen almost instantly but this largely depends on terrain resolution, patch size and the machine used to run the simulation.
 * The implementation assumes that the sampling of the heightmap is same for both plugins.
 * This has been only test to work with ODE Physics engine. Other physics engine supplied by Gazebo are unlikely to work.
 * To make sure that visual changes match with physical updates, terrain smoothing is not invoked after the update. This would only affects the updated region and not the entire terrain.
-
 
