@@ -1,6 +1,6 @@
 **User Guide**
 
-- [Introduction](Introduction)
+- [Introduction](Home)
 - [Using OceanWATERS](Using-OceanWATERS)
 - [Tutorials](Tutorials)
 - [System Description](System-Description)
