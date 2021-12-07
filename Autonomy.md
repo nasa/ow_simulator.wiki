@@ -157,7 +157,7 @@ lookups and commands.
 The following diagram illustrates the key artifacts of the `ow_plexil` package
 and their relationships.
 
-[[/images/ow_plexil.jpg|ow_plexil package]]
+[[/images/ow_autonomy.jpg|ow_plexil package]]
 
 --------------------------------------------------------------------------------
 
