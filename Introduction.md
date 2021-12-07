@@ -63,17 +63,19 @@ This guide (wiki) documents Release 9.0 of OceanWATERS.  New features in this re
 
 **Please note that this release requires you to update/install some software prerequisites.  The open-source GSAP is a new requirement, and your PLEXIL installation needs an update.  Instructions for both are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the GSAP and PLEXIL/Rebuilding Plexil sections, respectively.**
 
+### Platform
+
+OceanWATERS 9 is released under ROS Noetic.
+
 ### Simulator
 
 Major changes made to the [ow_simulator](https://github.com/nasa/ow_simulator) package for Release 9.0 categorized by subsystem.
 
 #### ROS Actions
 
-Ros action was modified from the last release:
-
-- ROS Actions now allows arguments to be passed to action clients called from command line
-- ROS Action support has been added to Antenna Pan and Tilt
-- ROS Action code has been refactored to be more efficient and compact
+- ROS Action goal values can be specified on the command line in the action client scripts.
+- ROS Action support has been added to Antenna Pan and Tilt.
+- ROS Action code has been refactored to be more efficient and compact.
 
 #### Fault Injection and Modeling
 
@@ -87,8 +89,9 @@ Ros action was modified from the last release:
 
 #### Physical Lander Model
 
-- The Sample Bin is now shaped to hold sample.
+- The Sample Bin has been redesigned to hold collected samples.
 - Scoop collision model was rebuilt to work around an issue where particles would fall through the bottom.
+- An interface was added for adjusting the intensity of the left and right antenna-mounted lights individually.  They can be set in the range 0.0 (off) to 1.0 (full intensity).
 
 #### Lander **Environment Interaction**
 
@@ -109,6 +112,7 @@ Ros action was modified from the last release:
 Major changes made to the [ow_autonomy](https://github.com/nasa/ow_autonomy) package for Release 9.0.
 
 - PLEXIL interface to JPL's OWLAT Simulator
+  - NOTE: pending release of ROS Noetic version of OWLAT; tested only in ROS Melodic.
   - All OWLAT commands and telemetry are supported
   - OceanWATERS and OWLAT have separate plans; the latter are in `ow_plexil/src/plans/owlat`
 - Significant refactoring and renaming in the `ow_autonomy` repository
