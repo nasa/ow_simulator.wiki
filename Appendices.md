@@ -1,3 +1,14 @@
+Table of Contents
+=================
+
+* [Appendix A](#appendix-a)
+   * [Prognostics Architecture](#prognostics-architecture)
+* [Appendix B](#appendix-b)
+   * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
+* [Appendix C](#appendix-c)
+* [Appendix D](#appendix-d)
+   * [Lander Command and Telemetry Dictionary](#lander-command-and-telemetry-dictionary)
+
 Appendix A
 ==========
 
