@@ -1,3 +1,15 @@
+Table of Contents
+=================
+
+* [Celestial Sphere Appearance](#celestial-sphere-appearance)
+   * [Planetary Ephemerides](#planetary-ephemerides)
+      * [Planetary Ephemeris Node](#planetary-ephemeris-node)
+* [Illumination](#illumination)
+   * [Direct Illumination](#direct-illumination)
+   * [Indirect Illumination](#indirect-illumination)
+* [Surface Properties](#surface-properties)
+* [Example Worlds](#example-worlds)
+
 # Celestial Sphere Appearance
 
 OceanWATERS models the appearance of the celestial sphere. The apparent position
