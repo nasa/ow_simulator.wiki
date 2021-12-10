@@ -1,5 +1,16 @@
 This chapter contains tips for troubleshooting common problems in building and running OceanWATERS.
 
+Table of Contents
+=================
+
+* [Build Problems](#build-problems)
+   * [ow_simulator/ow_ephemeris](#ow_simulatorow_ephemeris)
+* [Runtime Problems](#runtime-problems)
+   * [Endless "Exception sending a message" messages in terminal.](#endless-exception-sending-a-message-messages-in-terminal)
+   * [LCP errors](#lcp-errors)
+   * [Gazebo scaling problems](#gazebo-scaling-problems)
+
+
 # Build Problems
 ## ow_simulator/ow_ephemeris
 
