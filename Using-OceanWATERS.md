@@ -1,3 +1,6 @@
+Table of Contents
+=================
+
 * [Launching and Running the Simulation](#launching-and-running-the-simulation)
    * [Console Output](#console-output)
    * [Tutorials](#tutorials)
