@@ -1,3 +1,9 @@
+Table of Contents
+=================
+
+* [Executing Services](#executing-services)
+* [Autonomy Demo](#autonomy-demo)
+
 Executing Services
 ==================
 Manually run a few ROS services which command the planning and execution of robotic arm
