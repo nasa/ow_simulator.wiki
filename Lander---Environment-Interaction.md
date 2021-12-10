@@ -1,3 +1,17 @@
+Table of Contents
+=================
+
+* [End-effector Interaction](#end-effector-interaction)
+   * [Deforming Terrain](#deforming-terrain)
+      * [Grinder Deformation of Terrain Collision Model](#grinder-deformation-of-terrain-collision-model)
+      * [Scoop Deformation of Terrain Visual Model](#scoop-deformation-of-terrain-visual-model)
+      * [ow_dynamic_terrain](#ow_dynamic_terrain)
+   * [Collecting Regolith](#collecting-regolith)
+      * [Regolith Node](#regolith-node)
+   * [Digging Feedback Forces](#digging-feedback-forces)
+      * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
+      * [Run-time Force/Torque Computation (Potential future feature)](#run-time-forcetorque-computation-potential-future-feature)
+
 In OceanWATERS, lander/environment interaction is limited to the arm's
 end-effectors interacting with the terrain.  At present the lander legs are
 anchored to the ground and there is no force feedback during arm operations. The section, [Digging Feedback Forces](https://github.com/nasa/ow_simulator/wiki/Lander---Environment-Interaction#digging-feedback-forces), does describe how force feedback may be implemented; however, this implementation is not yet complete and is unavailable in the current software release.
