@@ -1,5 +1,19 @@
-This section describes a simple high-level autonomy solution provided with
+This chapter describes a simple high-level autonomy solution provided with
 OceanWATERS, and provides basic usage instructions.
+
+Table of Contents
+=================
+
+      * [Approach](#approach)
+      * [Autonomy Repository](#autonomy-repository)
+      * [ow_plexil Package](#ow_plexil-package)
+      * [PLEXIL Plans](#plexil-plans)
+      * [PLEXIL Plan Selection](#plexil-plan-selection)
+      * [Existing Plans](#existing-plans)
+      * [Lander Operations](#lander-operations)
+      * [PLEXIL Interface Configuration](#plexil-interface-configuration)
+      * [Architecture](#architecture)
+
 
 ### Approach
 
