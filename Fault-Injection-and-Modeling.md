@@ -1,3 +1,21 @@
+Table of Contents
+=================
+
+* [Overview](#overview)
+* [Fault Injection](#fault-injection)
+   * [Arm Faults](#arm-faults)
+      * [Locked Joint Fault](#locked-joint-fault)
+   * [Antenna Faults](#antenna-faults)
+   * [Power Faults](#power-faults)
+   * [Force Torque Sensor Faults](#force-torque-sensor-faults)
+* [Usage](#usage)
+   * [rqt](#rqt)
+   * [Python script](#python-script)
+   * [command line](#command-line)
+* [Fault Detection](#fault-detection)
+* [Remapping Topics for Faults](#remapping-topics-for-faults)
+* [Further reading](#further-reading)
+
 # Overview
 
 OceanWATERS has a fault injection facility to support the simulation of degraded lander systems.  Any _injectable_ fault that occurs during a simulation, whether injected by the user or the result of lander operations or lander/environment conditions, is detected by the lander in a fashion that represents realistic onboard fault detection.  More advanced and higher levels of fault detection would need to be implemented in the onboard autonomy; OceanWATERS comes with simple illustrative fault detection plans (written in PLEXIL) that recognize solely the injectable faults.
