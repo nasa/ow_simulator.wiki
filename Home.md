@@ -59,17 +59,15 @@ portable to the physical testbed and vice versa.
 
 ## New Features
 
-This guide (wiki) documents Release 9.0 of OceanWATERS.  New features in this release are listed below.  
+New features in OceanWATERS Release 9 (compared to Release 8) are as follows. 
 
-**Please note that this release requires you to update/install some software prerequisites.  The open-source GSAP is a new requirement, and your PLEXIL installation needs an update.  Instructions for both are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the GSAP and PLEXIL/Rebuilding Plexil sections, respectively.**
+**Please note that this release requires you to update your PLEXIL installation.  Instructions are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the PLEXIL/Rebuilding Plexil sections.**
 
 ### Platform
 
-OceanWATERS 9 is released under ROS Noetic.
+OceanWATERS 9 is built on ROS Noetic.  (Earlier releases were built on ROS Melodic).
 
-### Simulator
-
-Major changes made to the [ow_simulator](https://github.com/nasa/ow_simulator) package for Release 9.0 categorized by subsystem.
+### Simulator ([ow_simulator](https://github.com/nasa/ow_simulator))
 
 #### ROS Actions
 
@@ -83,10 +81,6 @@ Major changes made to the [ow_simulator](https://github.com/nasa/ow_simulator) p
 - The set of Arm Faults and Antenna mechanical faults are restricted to Joint Locking.
   - This fault can be applied individually to each joint, however, the default system response is to halt the movement of the entire arm.
 
-#### Power Model
-
-- No major features were implemented in this release with regard to the Power Model. Check caveats for issues identified during system tests for this release.
-
 #### Physical Lander Model
 
 - The Sample Bin has been redesigned to hold collected samples.
@@ -96,42 +90,39 @@ Major changes made to the [ow_simulator](https://github.com/nasa/ow_simulator) p
 #### Lander **Environment Interaction**
 
 - Modifications of the terrain with the scoop end-effector now result in particles filling the scoop.
-  - Launch files must be launched with sim_regolith:=true for this to work.
 
 #### Miscellaneous
 
-- Sample Delivery Arm Movement revised to ensure samples are successfully dropped into the Sample Bin (Applies to the ROS Service Interface).
+- Sample Delivery Arm Movement was revised to ensure samples are successfully dropped into the Sample Bin (Applies to the ROS Service Interface).
   - The `rosservice call /arm/sample_delivery` no longer takes arguments.
 - Introduced the first set of automated tests using ROS Test. There are 3 separate tests that can be found in ow_sim_tests, these are:
-  - arm_check.test: Performs rigorous checks of all arm movements on the arm using the ROS Service Interface
-  - ft_sensor.test: Validates the behavior of the Force/Torque sensor
-  - fps_monitor.test: Checks the frame rate of the simulator is above a certain threshold value (45 fps)
+  - arm_check.test: Performs rigorous checks of all arm movements on the arm using the ROS Service Interface.
+  - ft_sensor.test: Validates the behavior of the Force/Torque sensor.
+  - fps_monitor.test: Checks the frame rate of the simulator is above a certain threshold value (45 fps).
 
-### Autonomy
+### Autonomy ([ow_autonomy](https://github.com/nasa/ow_autonomy))
 
-Major changes made to the [ow_autonomy](https://github.com/nasa/ow_autonomy) package for Release 9.0.
-
-- PLEXIL interface to JPL's OWLAT Simulator
-  - NOTE: pending release of ROS Noetic version of OWLAT; tested only in ROS Melodic.
-  - All OWLAT commands and telemetry are supported
-  - OceanWATERS and OWLAT have separate plans; the latter are in `ow_plexil/src/plans/owlat`
-- Significant refactoring and renaming in the `ow_autonomy` repository
-  - ow_autonomy package is now ow_plexil package
-  - "autonomy node" is now the "executive node"
-  - autonomy_node.launch is now ow_exec.launch (with owlat_exec.launch for OWLAT)
-- PLEXIL plan selection interface
+- PLEXIL interface to JPL's OWLAT Simulator.
+  - NOTE: pending release of ROS Noetic version of OWLAT Simulator; tested only in ROS Melodic.
+  - All OWLAT commands and telemetry are supported.
+  - OceanWATERS and OWLAT have separate plans; the latter are in `ow_plexil/src/plans/owlat`.
+- Significant refactoring and renaming in the `ow_autonomy` repository.
+  - ow_autonomy package is now ow_plexil package.
+  - "autonomy node" is now the "executive node".
+  - autonomy_node.launch is now ow_exec.launch (with owlat_exec.launch for OWLAT).
+- PLEXIL plan selection interface.
   - Executive node no longer needs restarting to run a new plan. 
-  - New GUI in RQT that allows plans to be staged and executed in sequence, with status feedback
-  - New terminal interface
+  - New GUI in RQT that allows plans to be staged and executed in sequence, with status feedback.
+  - New terminal interface.
     - Prompts for new plan when no plan is executing.
     - Command-line specification of plan is optional.
     - No default plan (used to be `Demo.plx)`.
 
 ## Upcoming Features
 
-(under construction)
+The following features are planned for Release 10.  They are currently available on the `noetic-devel` branches of the OceanWATERS repositories.  This branch should be stable but is not as rigorously tested as the Release 9 based `master` branch.
 
-The following features are planned for Release 10.  They are currently in development on the `noetic-devel` branches of the OceanWATERS repositories.  This branch should be stable but is not as rigorously tested as the Release 9 based `master` branch.
+- Fixed black image with lens flare.
 
 --------------------------------------------------------------------------------
 
