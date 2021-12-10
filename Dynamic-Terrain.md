@@ -1,5 +1,8 @@
 # Dynamic Terrain ROS/Gazebo
 
+Table of Contents
+=================
+
 * [Introduction](#introduction)
 * [Compatibility](#compatibility)
 * [Usage](#usage)
