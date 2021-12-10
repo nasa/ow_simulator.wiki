@@ -1,3 +1,12 @@
+* [Launching and Running the Simulation](#launching-and-running-the-simulation)
+   * [Console Output](#console-output)
+   * [Tutorials](#tutorials)
+   * [System Introspection](#system-introspection)
+   * [Event Logging](#event-logging)
+   * [Data Recording](#data-recording)
+   * [Simulation Speed](#simulation-speed)
+      * [Important Notes](#important-notes)
+
 # Launching and Running the Simulation
 
 If you have not already done so, you will need to set up your development
