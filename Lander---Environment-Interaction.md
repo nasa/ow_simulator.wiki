@@ -38,17 +38,17 @@ More about how the `ow_dynamic_terrain` package works can be find in [Dynamic Te
 
 ## Collecting Regolith
 
-Regolith is what we will call the granular material produced by grinding of the solid ice surface. Following a grind operation, regolith should fill the scoop as it digs through the region of terrain that was grinded. By default this does not happen, but it can be enabled with the use of the regolith node.
+Regolith is what we will call the granular material produced by grinding of the solid ice surface. Following a grind operation, regolith should fill the scoop as it digs through the region of terrain that was ground. 
 
 ### Regolith Node
-
-To enable regolith in the simulation, set the `sim_regolith` argument to `true` when launching any of the supported launch files provided with the project. For example, the following command will launch the `atacama_y1a` world with the regolith node enabled.
-
-`roslaunch ow atacama_y1a.launch sim_regolith:=true`
 
 The regolith node works by listening to the `/ow_dynamic_terrain/modification_differential/visual` topic, which publishes a differential image showing how terrain has been modified by the `ow_dynamic_terrain` package each time a modification takes place. This image is used to estimate the volume of material subtracted from the terrain as a result of the modification. Each time a volume threshold is reached, a regolith model is spawned just above the tip of the scoop, and is pushed into the rear of the scoop by a minimal force which is removed upon completion of a dig action. Upon completion of a deliver action, all spawned regolith models will be removed from the simulation world.
 
 See the README.md located in the `ow_regolith` package for more information, including caveats and how to change the volume threshold and regolith model.
+
+Note that regolith collection can be disabled.  To do so, set the `sim_regolith` argument to `false` when launching any of the supported launch files provided with the project. For example, the following command will launch the `atacama_y1a` world with the regolith node disabled.
+
+`roslaunch ow atacama_y1a.launch sim_regolith:=false`
 
 ## Digging Feedback Forces
 
