@@ -24,7 +24,7 @@ Updating the world / terrain is typically not featured in the majority of simula
 
 ## Usage
 
-The package is made up of two plugins, namely **DynamicTerrainModel** (ModelPlugin) and **DyanmicTerrainVisual** (VisualPlugin). The two plugins are typically used together towards a terrain model, although it is possible to use each one separately. Once the plugins are activated you may perform an operation on the terrain by publishing to `/ow_dynamic_terrain/modify_terrain_*` topics. Current available topics/operations are:
+The package is made up of two plugins, namely **DynamicTerrainModel** (ModelPlugin) and **DynamicTerrainVisual** (VisualPlugin). The two plugins are typically used together towards a terrain model, although it is possible to use each one separately. Once the plugins are activated you may perform an operation on the terrain by publishing to `/ow_dynamic_terrain/modify_terrain_*` topics. Current available topics/operations are:
 
 * `/ow_dynamic_terrain/modify_terrain_circle`
 * `/ow_dynamic_terrain/modify_terrain_ellipse`
