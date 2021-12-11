@@ -13,7 +13,8 @@ Table of Contents
    * [Python script](#python-script)
    * [command line](#command-line)
 * [Fault Detection](#fault-detection)
-* [Remapping Topics for Faults](#remapping-topics-for-faults)
+* [Altering and Remapping Telemetry](#altering-and-remapping-telemetry)
+* [Faults Architecture](#faults-architecture)
 * [Further reading](#further-reading)
 
 # Overview
@@ -129,7 +130,7 @@ To set a particular fault:
 Here is more information about
 [dynparam](http://wiki.ros.org/dynamic_reconfigure#dynamic_reconfigure.2BAC8-groovy.dynparam_command-line_tool).
 
-Note: you cannot use rosparam to set faults:
+Note: you cannot use `rosparam` to set faults:
 
 `rosparam set /faults/ant_pan_encoder_failure True`
 
@@ -138,10 +139,10 @@ rest of the simulation.
 
 # Fault Detection
 
-Upon the triggering of faults, we have two additional topics that report on the status of the arm. We currently report general high-level system faults-arm execution errors and specific component errors: arm-hardware errors, power-hardware errors, and antenna hardware errors. These are published on the respective topics, called /system_faults_status, /arm_faults_status, /power_faults_status, /pt_faults_status. 
+Upon the triggering of faults, we have two additional topics that report on the status of the arm. We currently report general high-level system faults-arm execution errors and specific component errors: arm-hardware errors, power-hardware errors, and antenna hardware errors. These are published on the respective topics, called `/system_faults_status`, `/arm_faults_status`, `/power_faults_status`, and `/pt_faults_status`.  These topics are also called _fault flags_.
 
-1) SystemFaults Message
-System Faults messages are bitmasks according to the values below. 
+1) `SystemFaults` Message
+System Faults messages are bitmasks having the values below. 
 
 ```
 #System fault status mask
@@ -194,15 +195,23 @@ int32 None = 0
 int32 Hardware = 1
 ```
 
-# Remapping Topics for Faults
+# Altering and remapping telemetry
 
-Please note: The addition of faults adds a new hidden topic and rerouting of topics, in particular /joint_states. /joint_states is now renamed as /_original/joint_states. This 'original' topic is routed first to the faults node, which injects any faults to the 'new' topic /joint_states. All other nodes that previously subscribed to the /joint_states topic are now receiving the version that the faults node outputs. 
+In essence, fault injection alters lander telemetry, giving it a _faulty_ value.  In some cases, telemetry is _remapped_ such that the original telemetry is preserved on a "hidden" topic (used by the simulator).  
 
-Before:
-Gazebo -> /joint_states (original) -> joint_state_publisher
+For example, when an arm fault is injected, `/joint_states` is renamed to `/_original/joint_states`. This 'original' topic is routed first to the faults node, which injects any faults to the 'new' topic `/joint_states`. All other nodes that previously subscribed to the `/joint_states` topic are now receiving the version that the faults node outputs.  This is further illustrated as follows.
 
-Now:
-Gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher
+Prior to fault injection:
+`Gazebo -> /joint_states (original) -> joint_state_publisher`
+
+With injected fault:
+`Gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher`
+
+# Faults Architecture
+
+The basic design and mechanism of fault injection and handling in OceanWATERS, with an added view of the role of autonomy, is shown in the following diagram.
+
+[[/images/ow-faults-architecture.jpg|Faults Architecture]]
 
 # Further reading
 
