@@ -12,6 +12,7 @@ Table of Contents
   * [Battery Telemetry Issues](#battery-telemetry-issues)
   * [Frequent Warning Messages when Scoop Carries Sample](#frequent-warning-messages-when-scoop-carries-sample)
   * [Antenna errors](#antenna-errors)
+  * [Spurious battery warnings](#spurious-battery-warnings)
 * [Build issues](#build-issues)
   * [irg_open](#irg_open)
 
@@ -73,6 +74,15 @@ The following kind of error occasionally appears in the executive terminal durin
 ```
 [ERROR] [1637092964.828277383, 1916524887.799999952]: PanAntenna timed out
 [ERROR] [1637092964.828318296, 1916524887.799999952]: PanAntenna failed. Ended at 69.477832 degrees, goal was 70.000000.
+```
+
+### Spurious battery warnings
+
+Warnings like the following might appear soon after the executive node is started.  They are spurious and have to do with initialization order.
+
+```
+[ WARN] [1637249546.320531960, 1916524870.472500086]: PLEXIL: Battery charge is low!
+[ WARN] [1637249546.320597956, 1916524870.474999905]: PLEXIL: Battery too hot!
 ```
 
 ## Build issues
