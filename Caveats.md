@@ -4,19 +4,18 @@ Caveats and Known Issues in this Release
 Table of Contents
 =================
 
-* [Caveats and Known Issues in this Release](#caveats-and-known-issues-in-this-release)
-   * [ow_simulator](#ow_simulator)
-      * [Runtime issues](#runtime-issues)
-         * [Gazebo](#gazebo)
-         * [rqt](#rqt)
-         * [Errors and warnings](#errors-and-warnings)
-         * [Verbose INFO messages](#verbose-info-messages)
-         * [Battery Telemetry Issues](#battery-telemetry-issues)
-         * [Frequent Warning Messages when Scoop Carries Sample](#frequent-warning-messages-when-scoop-carries-sample)
-      * [Build issues](#build-issues)
-         * [irg_open](#irg_open)
+* [Caveats in ow_simulator](#caveats-in-ow_simulator)
+   * [Runtime issues](#runtime-issues)
+      * [Gazebo](#gazebo)
+      * [rqt](#rqt)
+      * [Errors and warnings](#errors-and-warnings)
+      * [Verbose INFO messages](#verbose-info-messages)
+      * [Battery Telemetry Issues](#battery-telemetry-issues)
+      * [Frequent Warning Messages when Scoop Carries Sample](#frequent-warning-messages-when-scoop-carries-sample)
+   * [Build issues](#build-issues)
+      * [irg_open](#irg_open)
 
-## ow_simulator
+## Caveats in ow_simulator
 
 ### Runtime issues
 
