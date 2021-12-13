@@ -95,17 +95,24 @@ There are three ways that PLEXIL plans can be selected for execution: the
 Terminal Plan Selection interface, the GUI Plan Selection interface, and launch
 file option.
 
-The Terminal Plan Selection interface is fairly straightforward. The terminal
+1. The Terminal Plan Selection interface is fairly straightforward. The terminal
 prompts for a valid `.plx` plan name and it will execute it before prompting you
-again.
+again.  
 
-The GUI Plan Selection interface provides a bit more control and information
+```
+[ INFO]: Starting PLEXIL executive node... 
+[ INFO]: Executive node started, ready for PLEXIL plans.
+
+Enter any additional plan to be run (or use the GUI):
+```
+
+2. The GUI Plan Selection interface provides a bit more control and information
 over what plans have been run and their current status. It is brought up in the
 `rqt` viewer as a plugin when the simulator side launch file is started (e.g.
 `europa_terminator_workspace.launch`) but will not be able to function until the
 `ow_exec.launch file` has begun.
 
-Finally, an optional `plan:=` paramater can be passed to the launch file to
+3. Finally, an optional `plan:=` paramater can be passed to the launch file to
 immediately begin running a given plan before the terminal prompt is shown, e.g.
 
 ```
