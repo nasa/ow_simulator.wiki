@@ -106,7 +106,11 @@ over what plans have been run and their current status. It is brought up in the
 `ow_exec.launch file` has begun.
 
 Finally, an optional `plan:=` paramater can be passed to the launch file to
-immediately begin running a given plan before the terminal prompt is shown.
+immediately begin running a given plan before the terminal prompt is shown, e.g.
+
+```
+roslaunch ow_plexil ow_exec.launch plan:="ReferenceMission1.plx"
+```
 
 A PLEXIL plan specified via the `plan` argument, or entered at the terminal
 prompt, must correspond to a file with the same base name but a `.plp` extension
@@ -119,16 +123,10 @@ cannot be run at the top level by any of these means.  They will return as
 
 ### Existing Plans
 
-The plans directory contains various test and demonstration plans (those
+The `plans` directory contains various test and demonstration plans (those
 containing “Test” or “Demo” in their filename), and a Europa reference mission
-plan, `ReferenceMission1.plp`. This plan, a substantive autonomy example, can be
-run as follows.
-
-```
-roslaunch ow_plexil ow_exec.launch plan:="ReferenceMission1.plx"
-```
-
-The `ReferenceMission1` plan is the root of a hierarchy of plans, all found in
+plan, `ReferenceMission1.plp`. This plan, a substantive autonomy example, is
+the root of a hierarchy of plans, all found in
 the same directory. It is a simplification of the Sol 0 activities as described
 in [JPL's Europa Lander
 study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/). It
