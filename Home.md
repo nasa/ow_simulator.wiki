@@ -117,6 +117,7 @@ OceanWATERS 9 is built on ROS Noetic.  (Earlier releases were built on ROS Melod
     - Prompts for new plan when no plan is executing.
     - Command-line specification of plan is optional.
     - No default plan (used to be `Demo.plx)`.
+- A set of PLEXIL plans that illustrate fault-handling patterns has been added.
 
 ## Upcoming Features
 
