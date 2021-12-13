@@ -112,6 +112,10 @@ over what plans have been run and their current status. It is brought up in the
 `europa_terminator_workspace.launch`) but will not be able to function until the
 `ow_exec.launch file` has begun.
 
+[[/images/plan-selection.png|Plan Selection GUI]]
+
+The _Plan List_ column contains all available plans.  A plan is staged for execution by selecting it and clicking "Add".  A staged plan may be removed by selecting it and clicking "Remove".  _Staged Plans_ are sent for execution in the order listed; this order may be changed by selecting plans and clicking "Move Up" or "Move Down".  The status of each plan is shown in the _Active Plans_ column, and this list may be cleared with the "Clear" button.
+
 3. Finally, an optional `plan:=` paramater can be passed to the launch file to
 immediately begin running a given plan before the terminal prompt is shown, e.g.
 
