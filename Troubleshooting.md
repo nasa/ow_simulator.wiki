@@ -37,14 +37,6 @@ export IGN_IP=127.0.0.1
 ```
 For convenience you can add this to your shell init file, e.g. `.profile` or `.bashrc`.
 
-## LCP errors
-
-These look like:
-```
-ODE Message 3: LCP internal error, s <= 0 (s=-0.0000e+00)
-```
-and generally indicate that a collision has occurred.  They will typically stop occurring if and when the collision is resolved. However, when using the **regolith node**, they will occur frequently as long as regolith is carried in scoop.
-
 ## Gazebo scaling problems
 
 If your Gazebo looks like the image at the top of [this page](https://github.com/osrf/gazebo/issues/2688), put the following in your shell init file (e.g. `.bashrc`):
