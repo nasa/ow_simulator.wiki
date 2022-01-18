@@ -110,6 +110,7 @@ currently available are:
 |--------------------------|-----------------------------------------------|
 | /arm/unstow              | Move the arm to the unstowed configuration    |
 | /arm/stow                | Move the arm to the stowed configuration      |
+| /arm/stop                | Brings any arm movement to immediate stop     |
 | /arm/grind               | Use the grinder to excavate a trench          |
 | /arm/dig\_circular       | Dig with the scoop using a circular motion    |
 | /arm/dig\_linear         | Dig with the scoop using a linear motion      |
