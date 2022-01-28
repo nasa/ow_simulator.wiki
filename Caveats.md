@@ -8,7 +8,7 @@ Table of Contents
   * [Gazebo](#gazebo)
   * [rqt](#rqt)
   * [Verbose INFO messages](#verbose-info-messages)
-  * [Battery Telemetry Issues](#battery-telemetry-issues)
+  * [Thermal Fault issues](#thermal-fault-issues)
   * [Frequent Warning Messages when Scoop Carries Sample](#frequent-warning-messages-when-scoop-carries-sample)
   * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
@@ -53,9 +53,9 @@ RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
 ```
 
-### Battery Telemetry Issues
+### Thermal Fault issues
 
-There are currently some known issues with reported telemetry of Battery State of Charge, Battery Remaining Useful and Battery Temperature which will addressed in a separate hotfix after Release 9.
+When a thermal fault is injected, erratic readings are sometimes observed in the `/power_system_node/battery_temperature` and `/power_system_node/remaining_useful_life` topics.  These are under investigation; a patch will be applied to Release 9 when available.
 
 ### Frequent Warning Messages when Scoop Carries Sample
 
