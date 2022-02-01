@@ -60,17 +60,20 @@ instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
 low_state_of_charge_power_failure: This fault is an indicator of low state-of-charge (SOC) in the battery. The SOC thresholds are based on operational requirements. The default SOC threshold value is set to 10%. This fault indicates that the battery is low in its capacity so that a decision can be made (by onboard autonomy) based on SOC level and any planned lander operations. The telemetry information transmitted is the SOC percentage value.  
-# Add Low_SOC_Fault.jpg here.
+
+[[/media/Low_SOC_Fault.jpg]]
 
 instantaneous_capacity_loss_power_failure: Operational limits of current drawn from the battery are known prior based on design documentation. This fault indicates a sudden high power drawn from the batteries by an unknown parasitic load.  
 
 At the cell level, this fault is instantiated due to a sudden parasitic load i.e. increased resistance which draws a high current which leads to a gradual drop in the battery capacity. The telemetry information transmitted is voltage and SOC percentage value. 
  
 A similar scenario may be observed at the battery intra-pack level, if one of the parallel banks of the battery pack is disconnected due to connection failures, an instantaneous capacity loss is observed. The scenario at pack-level is currently not being implemented in the release and will be updated for an upcoming release. 
-# Add Instantaneous_Capacity_Loss_Fault.jpg here
+
+[[/media/Instantaneous_Capacity_Loss_Fault.jpg]]
 
 thermal_power_failure: Thermal fault indicates a rise in the battery temperature above a preset safety temperature threshold. This is to avoid the battery operating in high temperatures which decrease the operational efficiency or may lead to thermal runaway conditions. The telemetry information transmitted is temperature and SOC percentage value. 
-# Add Thermal_Fault.jpg here.
+
+[[/media/Thermal_Fault.jpg]]
 
 ## Force Torque Sensor Faults
 The simulation currently models three types of faults that affect the behavior of the force torque sensor:
