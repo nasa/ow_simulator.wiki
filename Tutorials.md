@@ -46,24 +46,32 @@ Autonomy Demo
 Run a ROS launch script which demonstrates the PLEXIL-based autonomy node
 exercising common simulator functions.
 
-1. Launch OceanWATERS.
+1. Do the following setup if needed.  We suggest putting these lines (substituting the correct pathnames) in your shell init file, e.g. `.bashrc`, so that they never need repeating.  Note that these commands are part of the [installation instructions for GSAP and PLEXIL](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).
+
+   ```
+   export GSAP_HOME=/home/<username>/gsap
+   export PLEXIL_HOME=/home/<username>/plexil
+   source $PLEXIL_HOME/scripts/plexil-setup.sh
+   ```
+
+2. Launch OceanWATERS.
   ```
   cd oceanwaters_ws
   source devel/setup.bash
   roslaunch ow europa_terminator_workspace.launch
   ```
 
-2. Set up `rqt` to show images. In the `Image View` widget in `rqt` select
+3. Set up `rqt` to show images. In the `Image View` widget in `rqt` select
 `/StereoCamera/left/image_raw` from the pulldown menu.
 
-3. In a separate console, run the autonomy demo.
+4. In a separate console, run the autonomy demo.
   ```
   cd oceanwaters_ws
   source devel/setup.bash
   roslaunch ow_plexil ow_exec.launch plan:="Demo.plx"
   ```
 
-4. Watch `rqt`, `rviz`, and `gazebo` as the lander plans and executes this
+5. Watch `rqt`, `rviz`, and `gazebo` as the lander plans and executes this
    sequence of operations (it will take about 8 minutes):
    1. Brief landing site imaging: antenna tilts, pans in several iterations,
       taking pictures. The images should be visible in `rqt`.
