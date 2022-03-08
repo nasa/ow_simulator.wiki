@@ -50,30 +50,114 @@ ant_tilt_joint_locked_failure
 ```
 Unlike the arm failure, when a locked joint failure is injected on either of the two joints, this does not result in stopping all motion of the antenna.  Instead, only the affected joint will stop moving.  Once the specific failure is cleared the antenna will resume the last issued antenna command.
 
-## Power Faults 
+## Power Faults
 
-The following Power faults are injectable to observe their effects on the battery operation. The injected faults can be classified as gradual faults and instantaneous faults. Gradual faults change over several timesteps once they are injected, this predominantly is due to the operational constraints of the battery. Currently, all the power faults are injected individually and not as a combination of faults.  
+The following power system faults, described in detail below, can be
+injected to observe their effects on battery operation.
 
 ```
 low_state_of_charge_power_failure
 instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
-low_state_of_charge_power_failure: This fault is an indicator of low state-of-charge (SOC) in the battery. The SOC thresholds are based on operational requirements. The default low SOC threshold value is set to 10%. This fault indicates that the battery is low in its capacity so that a decision can be made (by onboard autonomy) based on SOC level and any planned lander operations. The telemetry information transmitted is the SOC percentage value.  
+
+IMPORTANT NOTE: Release 9 of OceanWATERS supports the injection of
+only _one_ of the above faults per simulator run (roslaunch); combinations
+or sequences of faults are not supported. However, _this contraint is
+not enforced by the user interface or simulator._ Unspecified behavior
+will result if more than one fault instance is injected.
+Specifically, only one of these faults may be injected, and then
+cleared later, with no further injections of the same or other power
+faults during the current simulator session.
+
+### Fault injection mechanism
+
+Fault injection works by artificially incrementing the battery's
+current power draw (in watts) by values that characterize the given
+fault and lead to corresponding changes to voltage and temperature.
+The increments used are taken from the respective fault profiles
+(`.csv` files) in `ow_simulator/ow_power_system/data`.
+
+In principle the user could edit these profiles to simulate different
+fault patterns, but note that the current profiles were validated in a
+standalone environment (using Matlab) against GSAP's battery and
+prognostic model.
+
+### Battery shutdown
+
+Any of the injected faults may lead to the battery shutting down (and
+the simulation effectively being complete) if the fault is not cleared in
+time.  Battery shutdown is indicated by any or all of the three
+battery telemetries having a value of 0.0:
+
+```
+/power_system_node/state_of_charge
+/power_system_node/remaining_useful_life
+/power_system_node/battery_temperature
+```
+
+### low_state_of_charge_power_failure
+
+This fault is an indicator of low state-of-charge (SOC) in the
+battery. The low SOC threshold is based on the lander's operational
+requirements and is currently set at 10%.  Injecting this fault
+accelerates the battery's discharge rate so that the low SOC threshold
+is reached much sooner than normal.  The accelerated discharge occurs
+in two phases.  For the first minute after the fault is injected, a
+relatively small incremental power value is drawn from the battery,
+and then a high power draw is induced.  (This one-minute delay in the
+actual fault injection simulates normal operation of the battery prior
+to the fault, and is for demonstration purposes.  The delay can be
+changed or removed by editing `low_state_of_charge_power_failure.csv`).
+
+This fault's effect on the `/power_system_node/state_of_charge`
+telemetry is characterized by the following diagram.
 
 [[/media/Low_SOC_Fault.jpg]]
 
-instantaneous_capacity_loss_power_failure: Operational limits of current drawn from the battery are known prior based on design documentation. This fault indicates a sudden high power drawn from the batteries by an unknown parasitic load.  
+### instantaneous_capacity_loss_power_failure
 
-At the cell level, this fault is instantiated due to a sudden parasitic load i.e. increased resistance which draws a high current leading to a gradual drop in the battery capacity. The telemetry information transmitted is voltage and SOC percentage value. 
- 
-A similar scenario may be observed at the battery intra-pack level, if one of the parallel banks of the battery pack is disconnected due to connection failures, an instantaneous capacity loss is observed. The scenario at pack-level is currently not being implemented in the release and will be updated for an upcoming release. 
+This fault simulates a sudden high power drawn from the batteries by
+an unknown parasitic load, which leads to a rapid drop in the battery
+capacity.  This drop is modeled in two phases.  For the first two
+minutes after the fault is injected, a relatively small incremental
+power value is drawn from the battery, and then a high power draw is
+induced.  (This two-minute delay in the actual fault injection
+simulates normal operation of the battery prior to the fault, and is
+for demonstration purposes.  The delay can be changed or removed by
+editing `instantaneous_capacity_loss_power_failure.csv`).
+
+Though not yet modeled in OceanWATERS, a similar situation could
+result in a multi-cell battery if one of the parallel banks of the
+battery pack were disconnected due to a connection failure.
+
+This fault's effect on the `/power_system_node/state_of_charge`
+telemetry is characterized by the following diagram.
 
 [[/media/Instantaneous_Capacity_Loss_Fault.jpg]]
 
-thermal_power_failure: Thermal fault indicates a rise in the battery temperature above a preset safety temperature threshold. This is to avoid the battery operating in high temperatures which decrease the operational efficiency or may lead to thermal runaway conditions. The telemetry information transmitted is temperature and SOC percentage value. 
+### thermal_power_failure
+
+A thermal fault indicates a rise in the battery temperature above a
+preset safety temperature threshold, which is 50 degrees Celsius in
+the presently modeled single-cell battery.  This threshold is such
+that _recovery_ is possible if the fault is cleared before the
+temperature is reached; the battery should gradually cool and continue
+performing.  This fault works by injecting a uniform high power load
+on the battery.
+
+Not presently modeled is _thermal runaway_, i.e. the battery
+temperature going so high that recovery is not possible.  In the
+present model, the battery will shut down if and when the
+aforementioned safety temperature threshold is reached.
+
+This fault's effect on the `/power_system_node/battery_temperature`
+telemetry is characterized by the following diagram.  Note that in
+practice, the battery may shut down before the safety limit is
+reached, because of the temperature's effect on state of charge.
 
 [[/media/Thermal_Fault.jpg]]
+
 
 ## Force Torque Sensor Faults
 The simulation currently models three types of faults that affect the behavior of the force torque sensor:
