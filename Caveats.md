@@ -8,7 +8,7 @@ Table of Contents
   * [Gazebo](#gazebo)
   * [rqt](#rqt)
   * [Verbose INFO messages](#verbose-info-messages)
-  * [Thermal Fault issues](#thermal-fault-issues)
+  * [Erroneous Power Fault behavior](#power-fault-issues)
   * [Frequent Warning Messages when Scoop Carries Sample](#frequent-warning-messages-when-scoop-carries-sample)
   * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
@@ -58,9 +58,17 @@ RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
 ```
 
-### Thermal Fault issues
+### Erroneous Power Fault behavior
 
-When a thermal fault is injected, erratic readings are sometimes observed in the `/power_system_node/battery_temperature` and `/power_system_node/remaining_useful_life` topics.  These are under investigation; a patch will be applied to Release 9 when available.
+When a power fault is injected, the resulting battery telemetry
+readings, while indicative of battery trouble, are not correct with
+respect to the model upon which the faults are based, due to bugs that
+were discovered in the power fault implementation after Release 9.  In
+particular, readings of the `/power_system_node/battery_temperature`
+and `/power_system_node/remaining_useful_life` topics may be erratic.
+A fix for these problems is in development (as of March 11, 2022) and
+will be released on the noetic-devel branch.
+
 
 ### Frequent Warning Messages when Scoop Carries Sample
 
