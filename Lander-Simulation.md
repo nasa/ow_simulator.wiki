@@ -85,10 +85,10 @@ while the OceanWATERS simulation is running. The motion planning services curren
 | /arm/unstow              | Move the arm to the unstowed configuration    |
 | /arm/stow                | Move the arm to the stowed configuration      |
 | /arm/grind               | Use the grinder to excavate a trench          |
-| /arm/dig\_circular       | Dig with the scoop using a circular motion    |
-| /arm/dig\_linear         | Dig with the scoop using a linear motion      |
-| /arm/guarded\_move       | Move the scoop or grinder to the surface      |
-| /arm/deliver\_sample     | Discard or deliver to dock collected material |
+| /arm/dig_circular        | Dig with the scoop using a circular motion    |
+| /arm/dig_linear          | Dig with the scoop using a linear motion      |
+| /arm/guarded_move        | Move the scoop or grinder to the surface      |
+| /arm/deliver_sample      | Discard or deliver to dock collected material |
 
 While MoveIt provides solution to the planning problem, the definition of the problem is done using the ROS Python API. Python scripts are written and stored in the ow_lander>config folder. Every time a service is called, the corresponding script runs and provides MoveIt with the motion planning problem to be solved.
 
@@ -131,8 +131,8 @@ direction in the sky using the pan and tilt position controller. An example to
 directly control the antenna pan and tilt is:
 
 ```
-rostopic pub /ant\_tilt\_position\_controller/command std\_msgs/Float64 "data: 0.5"
-rostopic pub /ant\_pan\_position\_controller/command std\_msgs/Float64 "data: 0.5"
+rostopic pub /ant_tilt_position_controller/command std_msgs/Float64 "data: 0.5"
+rostopic pub /ant_pan_position_controller/command std_msgs/Float64 "data: 0.5"
 ```
 
 ### Cameras
@@ -171,15 +171,17 @@ specific parameters (`energy_conversion`, `read_noise`, `shot_noise`, and
 tuned to capture a properly exposed image in daylight on Europa. Sensor gain and
 gamma default to having no effect.
 
-| ROS topic                                          | Default Value |
-|----------------------------------------------------|---------------|
-| /gazebo/plugins/camera\_sim/exposure <br> /gazebo/plugins/camera\_sim/gui/exposure                      | 0.05 sec      |
-| /gazebo/plugins/camera\_sim/energy\_conversion <br> /gazebo/plugins/camera\_sim/gui/energy\_conversion  | 0.005         |
-| /gazebo/plugins/camera\_sim/read\_noise <br> /gazebo/plugins/camera\_sim/gui/read\_noise                | 0.64          |
-| /gazebo/plugins/camera\_sim/shot\_noise <br> /gazebo/plugins/camera\_sim/gui/shot\_noise                | 0.091         |
-| /gazebo/plugins/camera\_sim/gain <br> /gazebo/plugins/camera\_sim/gui/gain                              | 1.0           |
-| /gazebo/plugins/camera\_sim/gamma <br> /gazebo/plugins/camera\_sim/gui/gamma                            | 1.0           |
-| /gazebo/plugins/camera\_sim/adc\_bits <br> /gazebo/plugins/camera\_sim/gui/adc\_bits                    | 12.0          |
+| ROS topic                                                                                     | Default Value | Units        |                
+|-------------------------------------------------------------------------------------------------------|-------|--------------|
+| /gazebo/plugins/camera_sim/exposure <br> /gazebo/plugins/camera_sim/gui/exposure                      | 0.05  | seconds      |
+| /gazebo/plugins/camera_sim/energy_conversion <br> /gazebo/plugins/camera_sim/gui/energy_conversion    | 0.005 | pixel value* per f-number lux second |
+| /gazebo/plugins/camera_sim/read_noise_std_dev <br> /gazebo/plugins/camera_sim/gui/read_noise_std_dev  | 0.8   | pixel value* |
+| /gazebo/plugins/camera_sim/shot_noise_coeff <br> /gazebo/plugins/camera_sim/gui/shot_noise_coeff      | 0.3   | n/a          |
+| /gazebo/plugins/camera_sim/gain <br> /gazebo/plugins/camera_sim/gui/gain                              | 1.0   | n/a          |
+| /gazebo/plugins/camera_sim/gamma <br> /gazebo/plugins/camera_sim/gui/gamma                            | 1.0   | n/a          |
+| /gazebo/plugins/camera_sim/adc_bits <br> /gazebo/plugins/camera_sim/gui/adc_bits                      | 12.0  | n/a          |
+
+\* pixel values are integers in the interval [0, 2<sup>adc_bits</sup> - 1]
 
 Converting light energy to sensor signal is a complex electronic process that
 will be slightly different in each camera model. Since the details of the energy
@@ -194,14 +196,14 @@ computer image algorithms.
 Any of these topics can be set while the simulation is running by issuing a
 command such as:
 
-`rostopic pub -1 /gazebo/plugins/camera\_sim/exposure std\_msgs/Float64 0.04`
+`rostopic pub -1 /gazebo/plugins/camera_sim/exposure std_msgs/Float64 0.04`
 
 Remember to insert gui/ into the topic name if you want to affect the gzclient
 camera instead of the lander camera.
 
 #### Further reading
 
-For additional usage details, see `irg\_open/irg\_gazebo\_plugins/src/IRGCameraSimPlugins/README.md`
+For additional usage details, see `irg_open/irg_gazebo_plugins/src/IRGCameraSimPlugins/README.md`
 
 ### Power System
 
