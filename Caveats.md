@@ -61,7 +61,7 @@ RRTstar: Initial k-nearest value of 310
 ### Erroneous Power Fault behavior
 
 When a power fault is injected, the resulting battery telemetry
-readings, while indicative of battery trouble, are not correct with
+readings, while indicative of abnormal battery operation, are not correct with
 respect to the model upon which the faults are based, due to bugs that
 were discovered in the power fault implementation after Release 9.  In
 particular, readings of the `/power_system_node/battery_temperature`
