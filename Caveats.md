@@ -8,7 +8,7 @@ Table of Contents
   * [Gazebo](#gazebo)
   * [rqt](#rqt)
   * [Verbose INFO messages](#verbose-info-messages)
-  * [Erroneous Power Fault behavior](#power-fault-issues)
+  * [Erroneous Power Fault behavior](#erroneous-power-fault-behavior)
   * [Frequent Warning Messages when Scoop Carries Sample](#frequent-warning-messages-when-scoop-carries-sample)
   * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
