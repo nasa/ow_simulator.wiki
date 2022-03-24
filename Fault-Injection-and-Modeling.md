@@ -11,7 +11,7 @@ Table of Contents
 * [Usage](#usage)
    * [rqt](#rqt)
    * [Python script](#python-script)
-   * [command line](#command-line)
+   * [Command line](#command-line)
 * [Fault Detection](#fault-detection)
 * [Altering and Remapping Telemetry](#altering-and-remapping-telemetry)
 * [Faults Architecture](#faults-architecture)
@@ -19,19 +19,36 @@ Table of Contents
 
 # Overview
 
-OceanWATERS has a fault injection facility to support the simulation of degraded lander systems.  Any _injectable_ fault that occurs during a simulation, whether injected by the user or the result of lander operations or lander/environment conditions, is detected by the lander in a fashion that represents realistic onboard fault detection.  More advanced and higher levels of fault detection would need to be implemented in the onboard autonomy; OceanWATERS comes with simple illustrative fault detection plans (written in PLEXIL) that recognize solely the injectable faults.
+OceanWATERS has a fault injection facility to support the simulation
+of degraded lander systems.  Any _injectable_ fault that occurs during
+a simulation, whether injected by the user or the result of lander
+operations or lander/environment conditions, is detected by the lander
+in a fashion that represents realistic onboard fault detection.  More
+advanced and higher levels of fault detection would need to be
+implemented in the onboard autonomy; OceanWATERS comes with simple
+illustrative fault detection plans (written in PLEXIL) that recognize
+solely the injectable faults.
 
 # Fault Injection
 
-Specific types of faults in the lander arm, antenna, power system, and force-torque sensor can be injected dynamically as a simulation scenario runs, or prior to its start.  Faults may be injected using the RQT GUI, the command line, or scripts.
+Specific types of faults in the lander arm, antenna, power system, and
+force-torque sensor can be injected dynamically as a simulation
+scenario runs, or prior to its start.  Faults may be injected using
+the RQT GUI, the command line, or scripts.
 
-The following sections describe the specific faults injectable in each lander system.  
+The following sections describe the specific faults injectable in each
+lander system.
        
-## Arm Faults 
-There are various types of arm faults that can take place in a real robotic arm. The list includes free-swinging joints, locked joints, incorrect measured joint position and incorrect measured joint velocity. OceanWATERS currently only supports locked joint failure.
+## Arm Faults
+There are various types of arm faults that can take place in a real
+robotic arm. The list includes free-swinging joints, locked joints,
+incorrect measured joint position and incorrect measured joint
+velocity. OceanWATERS currently only supports locked joint failure.
 
 ### Locked Joint Fault
-This fault can injected on each of the joints individually by setting any of the following flags:
+This fault can injected on each of the joints individually by setting
+any of the following flags:
+
 ```
 dist_pitch_joint_locked_failure
 hand_yaw_joint_locked_failure
@@ -40,15 +57,30 @@ scoop_yaw_joint_locked_failure
 shou_pitch_joint_locked_failure
 shou_yaw_joint_locked_failure
 ```
-Once injected the specific joint will stop moving immediately, and the state will immediately propagate to the arm firmware which will stop the arm from moving in case a motion was taking place.  The arm will stay in a stand-still position until the locked joint failure is cleared.
+
+Once injected the specific joint will stop moving immediately, and the
+state will immediately propagate to the arm firmware which will stop
+the arm from moving in case a motion was taking place.  The arm will
+stay in a stand-still position until the locked joint failure is
+cleared.
 
 ## Antenna Faults
-Similar to the arm faults, OceanWATERS currently only implements a locked joint type of failure for the antenna. The antenna has two joints and each of the joints can have the failure injected individually.
+
+Similar to the arm faults, OceanWATERS currently only implements a
+locked joint type of failure for the antenna. The antenna has two
+joints and each of the joints can have the failure injected
+individually.
+
 ```
 ant_pan_joint_locked_failure
 ant_tilt_joint_locked_failure
 ```
-Unlike the arm failure, when a locked joint failure is injected on either of the two joints, this does not result in stopping all motion of the antenna.  Instead, only the affected joint will stop moving.  Once the specific failure is cleared the antenna will resume the last issued antenna command.
+
+Unlike the arm failure, when a locked joint failure is injected on
+either of the two joints, this does not result in stopping all motion
+of the antenna.  Instead, only the affected joint will stop moving.
+Once the specific failure is cleared the antenna will resume the last
+issued antenna command.
 
 ## Power Faults
 
@@ -160,17 +192,26 @@ reached, because of the temperature's effect on state of charge.
 
 
 ## Force Torque Sensor Faults
-The simulation currently models three types of faults that affect the behavior of the force torque sensor:
+
+The simulation currently models three types of faults that affect the
+behavior of the force torque (f/t) sensor:
+
   - zero signal
   - signal bias
   - increase signal noise
 
-You can inject any combination of the three faults using the provided RQT faults interface:  
-![](./media/ft_sensor_faults_ui.png)  
-The **enable** checkbox needs to be checked first for any of the f/t sensor faults to take effect.    
+You can inject any combination of the three faults using the provided
+RQT faults interface (see more about RQT in the Usage section below):
+
+![](./media/ft_sensor_faults_ui.png)
+
+The **enable** checkbox needs to be checked for any of the f/t sensor
+faults to take effect.
 
 
-The following lists each individual fault along with the observed f/t sensor response: 
+The following table lists each individual fault along with the
+observed f/t sensor response:
+
 | Fault | Signal |
 | :----------- | :----------- |
 | Zero Signal | ![](./media/ft_sensor_zero_signal.png) |
@@ -184,12 +225,13 @@ Faults can be set in `rqt`, on the command line, or from a python script.
 
 ## rqt
 
-In `rqt`, look at the faults section in the `Dynamic Reconfigure` widget. There you
-can see and set all faults available in OceanWATERS. There, you can select any faults and check the box to inject that particular fault. 
+In the `rqt` application, look at the `faults` section in the `Dynamic
+Reconfigure` widget. There you can see and inject all faults available
+in OceanWATERS, by checking the boxes next to the desired faults.
 
-This is a good interface for becoming familiar with faults settings, but when
-running trials of new autonomy algorithms, scripted faults will probably be more
-useful.
+This interface is helpful for becoming familiar with faults settings,
+and for interactive simulation.  When running trials of new autonomy
+algorithms, scripted faults will probably be more useful.
 
 ## Python script
 
@@ -206,13 +248,13 @@ params = { 'ant\_pan_encoder_failure' : 'True',
 config = client.update_configuration(params)
 ```
 
-## command line
+## Command line
 
-To see all possible faults, do this:
+List all available faults with the following command:
 
 `rosparam list /faults`
 
-To set a particular fault:
+To inject a particular fault:
 
 `rosrun dynamic_reconfigure dynparam set /faults ant_pan_encoder_failure True`
 
@@ -223,12 +265,18 @@ Note: you cannot use `rosparam` to set faults:
 
 `rosparam set /faults/ant_pan_encoder_failure True`
 
-That will set the param on the faults node, but it will not propagate to the
-rest of the simulation.
+This will set the parameter on the faults node, but it will not
+propagate to the rest of the simulation.
 
 # Fault Detection
 
-Upon the triggering of faults, we have two additional topics that report on the status of the arm. We currently report general high-level system faults-arm execution errors and specific component errors: arm-hardware errors, power-hardware errors, and antenna hardware errors. These are published on the respective topics, called `/system_faults_status`, `/arm_faults_status`, `/power_faults_status`, and `/pt_faults_status`.  These topics are also called _fault flags_.
+Upon the triggering of faults, we have two additional topics that
+report on the status of the arm. We currently report general
+high-level system faults-arm execution errors and specific component
+errors: arm-hardware errors, power-hardware errors, and antenna
+hardware errors. These are published on the respective topics, called
+`/system_faults_status`, `/arm_faults_status`, `/power_faults_status`,
+and `/pt_faults_status`.  These topics are also called _fault flags_.
 
 1) `SystemFaults` Message
 System Faults messages are bitmasks having the values below. 
@@ -286,23 +334,39 @@ int32 Hardware = 1
 
 # Altering and remapping telemetry
 
-In essence, fault injection alters lander telemetry, giving it a _faulty_ value.  In some cases, telemetry is _remapped_ such that the original telemetry is preserved on a "hidden" topic (used by the simulator).  
+In essence, fault injection alters lander telemetry, giving it a
+_faulty_ value.  In some cases, telemetry is _remapped_ such that the
+original telemetry is preserved on a "hidden" topic (used by the
+simulator).
 
-For example, when an arm fault is injected, `/joint_states` is renamed to `/_original/joint_states`. This 'original' topic is routed first to the faults node, which injects any faults to the 'new' topic `/joint_states`. All other nodes that previously subscribed to the `/joint_states` topic are now receiving the version that the faults node outputs.  This is further illustrated as follows.
+For example, when an arm fault is injected, `/joint_states` is renamed
+to `/_original/joint_states`. This 'original' topic is routed first to
+the faults node, which injects any faults to the 'new' topic
+`/joint_states`. All other nodes that previously subscribed to the
+`/joint_states` topic are now receiving the version that the faults
+node outputs.  This is further illustrated as follows.
 
 Prior to fault injection:
 `Gazebo -> /joint_states (original) -> joint_state_publisher`
 
 With injected fault:
-`Gazebo -> /_original/joint_states (original) -> faults (where faults are injected) -> /joint_states (new) -> joint_state_publisher`
+
+```
+Gazebo -> /_original/joint_states (original)
+       -> faults (where faults are injected)
+       -> /joint_states (new)
+       -> joint_state_publisher
+```
 
 # Faults Architecture
 
-The basic design and mechanism of fault injection and handling in OceanWATERS, with an added view of the role of autonomy, is shown in the following diagram.
+The basic design and mechanism of fault injection and handling in
+OceanWATERS, with an added view of the role of autonomy, is shown in
+the following diagram.
 
 [[/images/ow-faults-architecture.jpg|Faults Architecture]]
 
 # Further reading
 
-For additional usage details, see https://github.com/nasa/ow_simulator/blob/master/ow_faults/README.md
-
+For additional usage details, see
+https://github.com/nasa/ow_simulator/blob/master/ow_faults/README.md
