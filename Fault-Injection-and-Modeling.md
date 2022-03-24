@@ -84,8 +84,8 @@ issued antenna command.
 
 ## Power Faults
 
-The following power system faults, described in detail below, can be
-injected to observe their effects on battery operation.
+The following power system fault flags can be
+set to observe their effects on battery operation.
 
 ```
 low_state_of_charge_power_failure
@@ -228,6 +228,8 @@ Faults can be set in `rqt`, on the command line, or from a python script.
 In the `rqt` application, look at the `faults` section in the `Dynamic
 Reconfigure` widget. There you can see and inject all faults available
 in OceanWATERS, by checking the boxes next to the desired faults.
+
+[[/images/rqt-faults.png|rqt faults interface]]
 
 This interface is helpful for becoming familiar with faults settings,
 and for interactive simulation.  When running trials of new autonomy
