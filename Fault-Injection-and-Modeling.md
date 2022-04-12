@@ -166,7 +166,7 @@ battery pack were disconnected due to a connection failure.
 This fault's effect on the `/power_system_node/state_of_charge`
 telemetry is characterized by the following diagram.
 
-[[/media/Instantaneous_Capacity_Loss_Fault.jpg]]
+[[/media/icpl-soc.png]]
 
 ### thermal_power_failure
 
@@ -190,6 +190,18 @@ reached, because of the temperature's effect on state of charge.
 
 [[/media/Thermal_Fault.jpg]]
 
+### Remaining Useful Life
+
+For all three of the above power faults, the estimated remaining useful life (RUL) of the battery,
+published on the topic /power_system_node/remaining_useful_life, should degrade linearly.  The
+following plot, produced by a standalone simulation using the prognostics engine (GSAP), shows its
+estimation of the inverse property, End of Discharge (EOD).
+
+[[/media/EOD.jpg]]
+
+_NOTE: At the time of this writing, there is a known problem with RUL values in Release 9, in particular
+when power faults are injected.  The RUL may have erratic patterns, such as becoming 0 for periods,
+or drop to 0 soon after the fault is injected.  These problems are being investigated as of 4/12/22._
 
 ## Force Torque Sensor Faults
 
