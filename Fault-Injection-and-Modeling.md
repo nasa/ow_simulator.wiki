@@ -166,7 +166,7 @@ battery pack were disconnected due to a connection failure.
 This fault's effect on the `/power_system_node/state_of_charge`
 telemetry is characterized by the following diagram.
 
-[[/media/icpl-soc.png]]
+[[/media/Instantaneous_Capacity_Loss_Fault.jpg]]
 
 ### thermal_power_failure
 
