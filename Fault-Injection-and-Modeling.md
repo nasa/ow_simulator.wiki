@@ -7,6 +7,13 @@ Table of Contents
       * [Locked Joint Fault](#locked-joint-fault)
    * [Antenna Faults](#antenna-faults)
    * [Power Faults](#power-faults)
+      * [Limitations](#limitations)
+      * [Fault injection mechanism](#fault-injection-mechanisms)
+      * [Battery shutdown](#battery-shutdown)
+      * [Behaviors common to all power faults](#behaviors-common-to-all-power-faults)
+      * [low_state_of_charge_power_failure](#low_state_of_charge_power_failure)
+      * [instantaneous_capacity_loss_power_failure](#instantaneous_capacity_loss_power_failure)
+      * [thermal_power_failure](#thermal_power_failure)
    * [Force Torque Sensor Faults](#force-torque-sensor-faults)
 * [Usage](#usage)
    * [rqt](#rqt)
@@ -38,7 +45,7 @@ the RQT GUI, the command line, or scripts.
 
 The following sections describe the specific faults injectable in each
 lander system.
-       
+
 ## Arm Faults
 There are various types of arm faults that can take place in a real
 robotic arm. The list includes free-swinging joints, locked joints,
@@ -93,14 +100,26 @@ instantaneous_capacity_loss_power_failure
 thermal_power_failure
 ```
 
-IMPORTANT NOTE: Release 9 of OceanWATERS supports the injection of
-only _one_ of the above faults per simulator run (roslaunch); combinations
-or sequences of faults are not supported. However, _this contraint is
-not enforced by the user interface or simulator._ Unspecified behavior
-will result if more than one fault instance is injected.
-Specifically, only one of these faults may be injected, and then
-cleared later, with no further injections of the same or other power
-faults during the current simulator session.
+Each of these faults is described in detail in sections below.
+
+### Limitations
+
+Release 9 of OceanWATERS has several restrictions and limitations in
+power fault modeling, _none of which are enforced by the simulator or
+its user interface_.
+
+1. Only _one_ power fault may be injected per simulator run
+(roslaunch); combinations or sequences of faults are not
+supported. Unspecified behavior will result if more than one power
+fault is injected, either concurrently or in sequence.
+
+2. OceanWATERS has not yet developed a model for the _clearing_ of
+power faults.  If a power fault is injected, and then cleared (its box
+unchecked or associated ROS parameter set to false), behavior is
+unspecified.  In practice, battery life is extended if a fault is
+cleared at some point before its low voltage or high temperature
+thresholds are reached, but at present there is no model for the
+expected behavior.
 
 ### Fault injection mechanism
 
@@ -117,16 +136,44 @@ prognostic model.
 
 ### Battery shutdown
 
-Any of the injected faults may lead to the battery shutting down (and
-the simulation effectively being complete) if the fault is not cleared in
-time.  Battery shutdown is indicated by any or all of the three
-battery telemetries having a value of 0.0:
+Any of the injected faults will eventually lead to the battery
+shutting down (and the simulation effectively being complete).
+Battery shutdown is indicated by any or all of the three battery
+telemetries having a value of 0.0:
 
 ```
 /power_system_node/state_of_charge
 /power_system_node/remaining_useful_life
 /power_system_node/battery_temperature
 ```
+
+Note that the zeroing of one of these telemetries will zero the other
+telemetries.
+
+### Behaviors common to all power faults
+
+In all three of the available power faults, the battery's temperature
+will rise, and state of charge (voltage) will drop, at an accelerated
+rate.  Due to the stochasticity in the prognostics module, _either_
+the high temperature or low voltage threshold may be crossed first.
+Either occurrence triggers battery shutdown, described in the previous
+section.
+
+Also, in all three of these faults, the estimated remaining useful
+life (RUL) of the battery, published on the topic
+/power_system_node/remaining_useful_life, should degrade linearly.
+The following plot, produced by a standalone simulation using the
+prognostics engine (GSAP), shows estimation of the inverse property,
+End of Discharge (EOD).
+
+[[/media/EOD.jpg]]
+
+_NOTE: At the time of this writing, there is a known problem with RUL
+values in Release 9, in particular when power faults are injected.
+The RUL may have erratic patterns, such as becoming 0 for periods, or
+drop to 0 soon after the fault is injected.  These problems are being
+investigated as of 4/13/22._
+
 
 ### low_state_of_charge_power_failure
 
@@ -190,19 +237,6 @@ reached, because of the temperature's effect on state of charge.
 
 [[/media/Thermal_Fault.jpg]]
 
-### Remaining Useful Life
-
-For all three of the above power faults, the estimated remaining useful life (RUL) of the battery,
-published on the topic /power_system_node/remaining_useful_life, should degrade linearly.  The
-following plot, produced by a standalone simulation using the prognostics engine (GSAP), shows its
-estimation of the inverse property, End of Discharge (EOD).
-
-[[/media/EOD.jpg]]
-
-_NOTE: At the time of this writing, there is a known problem with RUL values in Release 9, in particular
-when power faults are injected.  The RUL may have erratic patterns, such as becoming 0 for periods,
-or drop to 0 soon after the fault is injected.  These problems are being investigated as of 4/12/22._
-
 ## Force Torque Sensor Faults
 
 The simulation currently models three types of faults that affect the
@@ -228,7 +262,7 @@ observed f/t sensor response:
 | :----------- | :----------- |
 | Zero Signal | ![](./media/ft_sensor_zero_signal.png) |
 | Signal Bias | ![](./media/ft_sensor_signal_bias.png) |
-| Increased Signal Noise | ![](./media/ft_sensor_increased_signal_noise.png) |  
+| Increased Signal Noise | ![](./media/ft_sensor_increased_signal_noise.png) |
 
 
 # Usage
@@ -293,7 +327,7 @@ hardware errors. These are published on the respective topics, called
 and `/pt_faults_status`.  These topics are also called _fault flags_.
 
 1) `SystemFaults` Message
-System Faults messages are bitmasks having the values below. 
+System Faults messages are bitmasks having the values below.
 
 ```
 #System fault status mask
