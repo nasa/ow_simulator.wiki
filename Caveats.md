@@ -43,12 +43,6 @@ export QT_AUTO_SCREEN_SCALE_FACTOR=0
 export QT_SCREEN_SCALE_FACTORS=[1.0]
 ```
 
-4. If you see many instances of the warning "Exception sending a message", or see specks of light in terrain shadows, _and_ are connected to a VPN, the VPN is likely the cause.  The antidote is the following variable setting, which you may wish to place in your shell init file (e.g. `.bashrc`).
-
-```
-export IGN_IP=127.0.0.1
-```
-
 ### rqt
 
 When the simulator is started the arm services (`/arm/*`) are sometimes not in the Service Caller menu.  Refresh the list to see them.
