@@ -6,7 +6,7 @@ Table of Contents
 * [Build Problems](#build-problems)
    * [ow_simulator/ow_ephemeris](#ow_simulatorow_ephemeris)
 * [Runtime Problems](#runtime-problems)
-   * [Endless "Exception sending a message" messages in terminal.](#endless-exception-sending-a-message-messages-in-terminal)
+   * [Ignition Transport failure](#ignition-transport-failure-on-vpn)
    * [LCP errors](#lcp-errors)
    * [Gazebo scaling problems](#gazebo-scaling-problems)
 
@@ -29,9 +29,16 @@ and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
 # Runtime Problems
 
-## Endless "Exception sending a message" messages in terminal.
+## Ignition Transport failure on VPN
+`ignition transport` is used for Gazebo's internal messaging. Sometimes it doesn't work if you are connected on a VPN. Symptoms include console messages such as these:
+- `[gzclient --verbose  -2] Exception sending a message`
+- `[Err] [Scene.cc:227] Service call[/shadow_caster_material_name] timed out`
+- `[Err] [Scene.cc:249] Service call[/shadow_caster_render_back_faces] timed out`
+- `[Wrn] [Scene.cc:463] Ignition transport [/scene_info] service call failed, falling back to gazebo transport [scene_info] request.`
 
-This tends to happen when running Gazebo while on a VPN.  To prevent these messages, do the following:
+A visual symptom is bits of lit terrain appearing inside terrain shadows. This happens when the `shadow_caster_render_back_faces` service call fails.
+
+To prevent this problem, do the following:
 ```
 export IGN_IP=127.0.0.1
 ```
