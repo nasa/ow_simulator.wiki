@@ -33,15 +33,9 @@ __log:=/home/joe/.ros/log/b22d1d40-5c37-11ec-9e20-0b8a462e0a66/gazebo-2.log].
 log file: /home/joe/.ros/log/b22d1d40-5c37-11ec-9e20-0b8a462e0a66/gazebo-2*.log       
 
 ```
+This problem is being investigated as of 5/9/22.
 
 2. Pausing Gazebo during arm operations often causes a ROS action server to crash.  Thus, pause is not supported at this time.
-
-3. If your Gazebo window is partially filled with "garbage" (e.g. remnants of other windows that were open), try adding the following lines to your shell init file (e.g. `.bashrc`).  This problem might occur on laptops with high-resolution screens.
-
-```
-export QT_AUTO_SCREEN_SCALE_FACTOR=0 
-export QT_SCREEN_SCALE_FACTORS=[1.0]
-```
 
 ### rqt
 
