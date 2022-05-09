@@ -29,7 +29,9 @@ and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
 # Runtime Problems
 
-## Ignition Transport failure on VPN
+## Gazebo
+
+### Ignition Transport failure on VPN
 `ignition transport` is used for Gazebo's internal messaging. Sometimes it doesn't work if you are connected on a VPN. Symptoms include console messages such as these:
 - `[gzclient --verbose  -2] Exception sending a message`
 - `[Err] [Scene.cc:227] Service call[/shadow_caster_material_name] timed out`
@@ -44,12 +46,12 @@ export IGN_IP=127.0.0.1
 ```
 For convenience you can add this to your shell init file, e.g. `.profile` or `.bashrc`.
 
-## Gazebo scaling problems
+### Scaling, window corruption
 
-If your Gazebo looks like the image at the top of [this page](https://github.com/osrf/gazebo/issues/2688), put the following in your shell init file (e.g. `.bashrc`):
+If your Gazebo window is partially filled with "garbage" (e.g. remnants of other windows that were open, or like the image at the top of [this page](https://github.com/osrf/gazebo/issues/2688)), try adding the following lines to your shell init file (e.g. `.bashrc`).  This problem tends to occur on laptops with high-resolution screens.
+
 ```
 export QT_AUTO_SCREEN_SCALE_FACTOR=0
 export QT_SCREEN_SCALE_FACTORS=[1.0]
 ```
-This has worked in Ubuntu 18.04 with Gazebo 9.19.0.
-
+This has worked in Ubuntu 18.04 with Gazebo 9.19.0 and Ubuntu 20.04 with Gazebo 11.10.2.
