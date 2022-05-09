@@ -6,9 +6,10 @@ Table of Contents
 * [Build Problems](#build-problems)
    * [ow_simulator/ow_ephemeris](#ow_simulatorow_ephemeris)
 * [Runtime Problems](#runtime-problems)
-   * [Ignition Transport failure](#ignition-transport-failure-on-vpn)
-   * [LCP errors](#lcp-errors)
-   * [Gazebo scaling problems](#gazebo-scaling-problems)
+   * [Gazebo](#gazebo)
+     * [Ignition Transport failure](#ignition-transport-failure-on-vpn)
+     * [LCP errors](#lcp-errors)
+     * [Gazebo scaling problems](#gazebo-scaling-problems)
 
 
 # Build Problems
