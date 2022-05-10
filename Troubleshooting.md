@@ -10,6 +10,7 @@ Table of Contents
      * [Ignition Transport failure](#ignition-transport-failure-on-vpn)
      * [LCP errors](#lcp-errors)
      * [Gazebo scaling problems](#gazebo-scaling-problems)
+     * [Terrain display problems](#terrain-display-problems)
 
 
 # Build Problems
