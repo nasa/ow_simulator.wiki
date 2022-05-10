@@ -56,3 +56,7 @@ export QT_AUTO_SCREEN_SCALE_FACTOR=0
 export QT_SCREEN_SCALE_FACTORS=[1.0]
 ```
 This has worked in Ubuntu 18.04 with Gazebo 9.19.0 and Ubuntu 20.04 with Gazebo 11.10.2.
+
+### Terrain display problems
+
+If your terrain looks wrong in any way, especially after having edited it, try clearing the Gazebo cache.  Look in the directory `~/.gazebo/paging` and remove the directory for the terrain in question.
