@@ -1,27 +1,37 @@
 Table of Contents
 =================
 
+* [Introduction](#introduction)
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
+* [Lander Activities](#lander-activities)
+      * [Table of Arm Activities](#table-of-arm-activities)
+      * [Table of Mast Activities](#table-of-mast-activities)
+      * [Table of Sample Dock Activities](#table-of-sample-dock-activities)
 * [Robotic Arm](#robotic-arm)
-  * [ROS Services for Arm](#ros-services-for-arm)
-    * [ArmMoveJoint](#arm-move-joint)
-  * [ROS Actions for Arm](#ros-actions-for-arm)
-  * [Force Torque Sensor](#force-torque-sensor)
+      * [ROS Actions for Arm](#ros-actions-for-arm)
+          * [ArmMoveJoint](#arm-move-joint)
+      * [ROS Services for Arm](#ros-services-for-arm)
+      * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
-  * [Lights](#lights)
-    * [Further Reading](#further-reading)
-  * [Cameras](#cameras)
-    * [Further Reading](#further-reading-1)
+      * [Lights](#lights)
+      * [Cameras](#cameras)
 * [Power System](#power-system)
-  * [Power System Node](#power-system-node)
+      * [Power System Node](#power-system-node)
+
+# Introduction
+
+The OceanWATERS lander model features an antenna mast with a stereoscopic
+camera pair that can pivot up-down and left-right, a 6-degree-of-freedom (DOF)
+robotic arm that ends in a three-pronged end-effector selector, and a sample
+dock for collecting scooped material.
+
+The simulated lander is modeled after the design developed by JPL for the
+proposed [Europa Lander Mission \[SDT2016\]](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
+The lander model is simulated in Gazebo, with kinematic and dynamic properties
+specified in Gazebo’s URDF (Unified Robotic Description Format) representation.
+Lander URDF definition files are located in `ow_lander/urdf`.
 
 # Dynamics and Kinematic Modeling
-
-The OceanWATERS lander is modeled after the design developed by JPL for the
-proposed Europa Lander Mission \[SDT2016\]. The lander model is simulated in
-Gazebo, with kinematic and dynamic properties specified in Gazebo’s URDF
-(Unified Robotic Description Format) representation. Lander URDF definition
-files are located in ow\_lander/urdf.
 
 The underlying path-planning tool used in the simulator is
 [MoveIt](https://moveit.ros.org), a ROS package. MoveIt has
@@ -53,119 +63,95 @@ for execution.
 When planning an arm trajectory, MoveIt considers a simplified collision
 model to avoid interference with the lander body parts, as well as the masses
 and inertia of the rigid links. When executing a trajectory, Gazebo simulates
-both the kinematics and dynamics of the arm.
+both the kinematics and dynamics of the arm using Open Dynamics Engine (ODE).
+
+# Lander Activities
+
+The different subsystems on-board the OceanWATERS lander can be commanded via
+*ROS Actions* and *ROS Services*; however, support for the ROS Service lander
+activities has been discontinued, and their usage is deprecated. The activities
+are summarized in the following tables.
+
+## Table of Arm Activities
+| Arm Activities          | Description                                                                        | ROS Action Client Scripts(in `ow_lander/scripts`)  | ROS Service (deprecated) |
+| ---                     | ---                                                                                | ---                                                | ---                      |
+| Deliver Sample          | Deliver samples to the Sample Transfer Dock.                                       | `deliver_action_client.py`                         | `/arm/deliver_sample`    |
+| Dig Circular            | Dig out excavated or loose material with the scoop performing a circular motion.   | `dig_circular_action_client.py`                    | `/arm/dig_circular`      |
+| Dig Linear              | Dig out excavated or loose material with the scoop performing a linear motion.     | `dig_linear_action_client.py`                      | `/arm/dig_linear`        |
+| Discard Sample          | Discard tailing.                                                                   | `grind_action_client.py`                           | `/arm/grind`             |
+| Grind                   | Use excavation tool (grinder) to grind hard ice and create a trench.               | `guarded_move_action_client.py`                    | `/arm/guarded_move`      |
+| Guarded Move            | Motion to detect ground near the lander.                                           | `stop_action_client.py`                            | `/arm/stop`              |
+| Stow                    | Bring the arm to a stowed configuration that does not consume any power.           | `stow_action_client.py`                            | `/arm/stow`              |
+| Unstow                  | Bring the arm to a default ready/safe configuration.                               | `unstow_action_client.py`                          | `/arm/unstow`            |
+
+## Table of Mast Activities
+| Mast Activities         | Description                                                                        | ROS Action Client                   | ROS Service (deprecated) |
+| ---                     | ---                                                                                | ---                                 | ---                      |
+| Antenna Pan Tilt        | Pan and tilt the antenna mast to provided positions.                               | `antenna_pan_tilt_action_client.py` | N/A                      |
+| Mast Lights             | Change the intensity of each of the lander mast lights.                            | In Development                      | `/lander/light`          |
+
+## Table of Sample Dock Activities
+| Sample Dock Activities  | Description                                                                        | ROS Action Client                     | ROS Service (deprecated) |
+| ---                     | ---                                                                                | ---                                   | ---                      |
+| Sample Ingest           | Ingests sample contained inside the sample dock.                                   | `dock_ingest_sample_action_client.py` | N/A                      |
 
 # Robotic Arm
 
 The OceanWATERS lander arm is designed to acquire icy subsurface samples near
 the vicinity of the lander. The design of the lander arm consists of a
-6-degree-of-freedom (DOF) manipulator with multiple end effector tools related
-to subsurface sample acquisition. Currently, a notional sample excavation tool
-and sample collection end effector have been implemented in simulation. The
-trench excavation tool is modeled as a conventional grinder, which is capable of
-creating trenches in solid icy materials at depths greater than 10 cm. The
-sample collection end effector, modeled as the Phoenix Mars Lander Robotic Arm
-(PML RA) scoop, is responsible for removing unwanted excavated trench material
-or loose surface material, collecting samples at a target depth, and
-transferring the samples to the Sample Transfer Dock (see Figure 3).
+6-degree-of-freedom (DOF) manipulator with multiple end-effector tools for
+subsurface sample acquisition. Currently, a notional sample excavation tool and
+sample collection tool have been implemented. The trench excavation tool is
+modeled as a conventional grinder, which is capable of creating trenches in
+solid icy materials at depths greater than 10 cm. The sample collection
+tool, modeled after the Phoenix Mars Lander Robotic Arm (PML RA) scoop, is
+responsible for removing unwanted excavated trench material or loose surface
+material, collecting samples at a target depth, and transferring those samples
+to the Sample Transfer Dock (see Figure 3).
 
 <img src="media/lander_links.jpg"/>
 
-*A: Shoulder link, B: Proximal link, C: Distal link, D: Wrist link, E: Hand link
-F: Scoop link, G: Grinder link, a: Sample Transfer Dock*
+**Figure 1** *A: Shoulder link, B: Proximal link, C: Distal link, D: Wrist link,
+E: Hand link, F: Scoop link, G: Grinder link, a: Sample Transfer Dock*
 
-The figure shows the lander arm in detail. The lander arm is a 6 DOF arm with 7
-links and 6 revolute joints. The 7 links are shoulder, proximal, distal, wrist,
-hand, scoop and grinder (A: to G: in Figure 3). The 6 joints are shoulder pitch,
-shoulder yaw, proximal pitch, distal pitch, hand yaw and scoop yaw. The grinder
-link is fixed to the hand in the simulation, although it could be considered to
-rotate about its longitudinal axis.
+The lander arm is a 6 DOF arm with 7 links and 6 revolute joints. The 7 links
+are shoulder, proximal, distal, wrist, hand, scoop and grinder (A to G in
+**Figure 1**). The 6 joints are shoulder pitch, shoulder yaw, proximal pitch,
+distal pitch, hand yaw and scoop yaw. The grinder link is fixed to the hand in
+the simulation, although it could be considered to rotate about its longitudinal
+axis.
 
-The arm can be programmed to move the end effectors along particular directions
-and orientations to excavate and acquire samples. The main arm operations that
-have been designed with the initial release of the software are summarized as:
+The arm can be programmed to move the end-effectors along particular directions
+and orientations to excavate and acquire samples. All arm operations can be seen
+listed above in the [Table of Arm Activities](#table-of-arm-activities).
 
-1. Stow: bring the arm to a stowed configuration that does not consume any power.
-2. Un-stow: bring the arm to a default ready/safe configuration.
-3. Guarded move: motion to detect ground near the lander.
-4. Grind: use excavation tool (grinder) to grind hard ice and create a trench.
-5. Dig circular: dig out excavated or loose material with the scoop performing a circular motion.
-6. Dig linear: dig out excavated or loose material with the scoop performing a linear motion.
-7. Deliver sample: deliver samples to the Sample Transfer Dock.
-8. Discard sample: discard tailing.
-
-The arm motion planning for each of the above operations has two
-implementations, one using *ROS Services* and the using *ROS Actions*.
-
-## ROS Services for Arm
-
-The arm services can be listed with:
-
-`rosservice list /arm`
-
-while the OceanWATERS simulation is running. The motion planning services
-currently available are:
-
-| ROS service              | Description                                   |
-|--------------------------|-----------------------------------------------|
-| /arm/unstow              | Move the arm to the unstowed configuration    |
-| /arm/stow                | Move the arm to the stowed configuration      |
-| /arm/stop                | Brings any arm movement to immediate stop     |
-| /arm/grind               | Use the grinder to excavate a trench          |
-| /arm/dig_circular        | Dig with the scoop using a circular motion    |
-| /arm/dig_linear          | Dig with the scoop using a linear motion      |
-| /arm/guarded_move        | Move the scoop or grinder to the surface      |
-| /arm/deliver_sample      | Discard or deliver to dock collected material |
-
-While MoveIt provides solution to the planning problem, the definition of the
-problem is done using the ROS Python API. Python scripts are written and stored
-in the ow_lander>config folder. Every time a service is called, the
-corresponding script runs and provides MoveIt with the motion planning problem
-to be solved.
-
-The ROS services have specific parameters to be set in their message fields. The
-meaning of these message fields is specified in each of the .srv files, as line
-comments, in the ow_lander>srv folder.
-
-There are two ways to call the ROS services:
-
-* from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
-* from terminal, typing the proper ROS command. For instance, for dig_circular, a feasible command is:
-
-`rosservice call /arm/dig_circular True 0 0 0 0 0 False`
-
-These ROS Services are useful for interactively testing, observing, and
-demonstrating the arm operations, but because they are inherently synchronous
-and *blocking*, they do not support reactive autonomy.
+The arm motion planning for each arm activity currently has two implementations,
+one using _ROS Services_ and the using _ROS Actions_. However, Support for ROS
+arm services has been deprecated, and will no longer receive support, so using
+their _ROS Action_ counterparts is encouraged.
 
 ## ROS Actions for Arm
 
 With ROS actions one can dynamically interact with the arm while performing any
-of the above mentioned tasks and also receive real-time feedback about the end
-effector's position.  The [autonomy
-package](https://github.com/nasa/ow_autonomy) uses the ROS Action versions of
-arm operations exclusively.  These actions may be exercised at the command line
-using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
+of the above mentioned tasks and also receive real-time feedback about the
+end-effector's position. The
+[autonomy package](https://github.com/nasa/ow_autonomy) uses the ROS Action
+versions of arm operations exclusively. These actions may be exercised at the
+command line using the sample client scripts provided in `ow_lander/scripts`.
 
-```bash
-arm_move_joint_action_client.py
-unstow_action_client.py
-guarded_move_action_client.py
-grind_action_client.py
-dig_circular_action_client.py
-dig_linear_action_client.py
-deliver_action_client.py
-stow_action_client.py
+You can use `-h|--help` to see arguments and their defaults. For example:
 ```
-
-The action scripts will optionally accept arguments in the same format as the
-`rosservice` call above. For all arguments not specified their default value will
-be used. You can use `-h|--help` to see arguments and their defaults. Arguments
-must be specified in the order they are listed in the help message.  Example:
-
-`./dig_circular_action_client.py --help`
+./dig_circular_action_client.py --help
+```
+Arguments must be specified in the order they are listed in the help message.
+For all arguments not specified their default value will be used.
 
 ### ArmMoveJoint
+
+_**Important Note**: Use of this script/action can cause the arm to collide with
+the lander body and/or the terrain. Some, but not all, invalid motions will be
+denied by the motion planner (e.g. self-collision of the arm). Use this
+operation with extreme caution as it can break the simulation._
 
 The `ArmMoveJoint` action commands a specified arm joint.  Its action
 client script accepts three arguments: `relative`, `joint index`, and
@@ -187,49 +173,72 @@ joints as follows.
 
 Examples:
 
-List the available options:
-
-```bash
-./arm_move_joint_client.py -h or help
-```
-
-Default operation (predefined in the client script):
-
-```bash
-./arm_move_joint_client.py
-```
-
 Move the shoulder yaw joint to 0.5 radians:
 
 ```bash
 python3 arm_move_joint_client.py False 0 0.5
 ```
 
-Move the shoulder yaw joint 0.5 radians from its current position:
+Move the shoulder pitch joint 0.5 radians from its current position:
 
 ```bash
-python3 arm_move_joint_clienet.py True 0 0.5
+python3 arm_move_joint_clienet.py True 1 0.5
 ```
 
-**Important Note**: Use of this script/action can cause the arm to
-collide with the lander body and/or the terrain. Some, but not all,
-invalid motions will be denied by the motion planner
-(e.g. self-collision of the arm).  _Use this operation with extreme
-caution as it can break the simulation._
-
 **Note**: The remaining arm actions are to be documented.
+
+## ROS Services for Arm
+
+_**Note**: Control of the lander via ROS Services has been deprecated in favor
+of ROS Actions. The ROS Service versions still remain available to the user, but
+will no longer be supported. It is encouraged that the user switch their use
+case(s) to ROS Actions at their earliest convenience._
+
+While the OceanWATERS simulation is running, arm services can be listed with:
+
+`rosservice list /arm`
+
+and their arguments can be displayed using the `args` command. For example, to
+display the arguments for the service `/arm/grind` call
+
+`rosservice args /arm/grind`
+
+While MoveIt provides solution to the planning problem, the definition of the
+problem is done using the ROS Python API. Python scripts are written and stored
+in the ow_lander>config folder. Every time a service is called, the
+corresponding script runs and provides MoveIt with the motion planning problem
+to be solved.
+
+The ROS services have specific parameters to be set in their message fields.
+The meaning of these message fields is specified in each of the .srv files, as
+line comments, in the ow_lander>srv folder.
+
+There are two ways to call the ROS services:
+* from RQT>Service Caller by selecting the desired service from the menu and specifying the message fields value, or
+* from terminal by with the `rosservice call` command. For instance, for dig_circular, a feasible command is:
+
+`rosservice call /arm/dig_circular True 0 0 0 0 0 False`
+
+These ROS Services are useful for interactively testing, observing, and
+demonstrating the arm operations, but because they are inherently synchronous
+and _blocking_, they do not support reactive autonomy.
 
 ## Force Torque Sensor
 
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
 *distal pitch joint* (highlighted below in red):
+
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>
+
 The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 200Hz.
 To view these readings simply execute the following command:
 
 ```bash
 rostopic echo /ft_sensor_dist_pitch
 ```
+
+Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  All the values are expressed in reference to the child link of distal pitch joint which is _l_wrist_.
+The lander itself relies on readings of the F/T sensor when carrying some of its operations such as the guarded move activity.
 
 Each reading is represented as
 [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
@@ -252,9 +261,9 @@ rostopic pub /ant_pan_position_controller/command std_msgs/Float64 "data: 0.5"
 ## Lights
 
 The lander has two spotlights on the top two corners of the antenna. The light
-intensity can be individually adjustd for each spotlight using the rosservice
-`/lander/light`. The `name` argument must either be `left` or `right` and the
-`intensity` argument must be in the inclusive range of 0.0 and 1.0.
+intensity can be individually adjusted for each spotlight using the ROS Service
+`/lander/light`. The `name` argument accepts either `"left"` or `"right"` and
+the `intensity` argument must be in the inclusive range of 0.0 and 1.0.
 
 The following would set both spotlights to 50% intensity.
 
@@ -266,8 +275,8 @@ rosservice call /lander/light left 0.5
 ### Further Reading
 
 For a better understanding of the illumination model used for both environment
-ligths and lander lights, refer to the [Illumination
-section](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
+lights and lander lights, refer to the [Illumination section]
+(https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
 
 ## Cameras
 
@@ -285,8 +294,8 @@ Specifically, the lander cameras are modeled after the Mars Science Laboratory
 
 The camera simulation is implemented as a Gazebo plugin, which uses a GLSL
 shader to generate the final rendered image. The plugin is used to simulate each
-of the stereo cameras on the lander.  Specifically, they are Gazebo Multicameras and 
-simulate two monocular cameras that can be simultaneously triggered by either the 
+of the stereo cameras on the lander.  Specifically, they are Gazebo Multicameras and
+simulate two monocular cameras that can be simultaneously triggered by either the
 left or right camera.  The plugin is also utilized by the camera in
 `gzclient`, Gazebo’s GUI. Camera and image acquisition parameters are settable via
 a number of ROS topics. Adjusting the settings on the `gzclient` camera is an easy
@@ -307,15 +316,15 @@ specific parameters (`energy_conversion`, `read_noise`, `shot_noise`, and
 tuned to capture a properly exposed image in daylight on Europa. Sensor gain and
 gamma default to having no effect.
 
-| ROS topic                                                                                     | Default Value | Units        |
-|-------------------------------------------------------------------------------------------------------|-------|--------------|
-| /gazebo/plugins/camera_sim/exposure <br> /gazebo/plugins/camera_sim/gui/exposure                      | 0.05  | seconds      |
-| /gazebo/plugins/camera_sim/energy_conversion <br> /gazebo/plugins/camera_sim/gui/energy_conversion    | 0.005 | pixel value* per f-number lux second |
-| /gazebo/plugins/camera_sim/read_noise_std_dev <br> /gazebo/plugins/camera_sim/gui/read_noise_std_dev  | 0.8   | pixel value* |
-| /gazebo/plugins/camera_sim/shot_noise_coeff <br> /gazebo/plugins/camera_sim/gui/shot_noise_coeff      | 0.3   | n/a          |
-| /gazebo/plugins/camera_sim/gain <br> /gazebo/plugins/camera_sim/gui/gain                              | 1.0   | n/a          |
-| /gazebo/plugins/camera_sim/gamma <br> /gazebo/plugins/camera_sim/gui/gamma                            | 1.0   | n/a          |
-| /gazebo/plugins/camera_sim/adc_bits <br> /gazebo/plugins/camera_sim/gui/adc_bits                      | 12.0  | n/a          |
+| ROS topic                                                                                             | Default Value | Units        |
+| ---                                                                                                   | ---           | ---          |
+| /gazebo/plugins/camera_sim/exposure <br> /gazebo/plugins/camera_sim/gui/exposure                      | 0.05          | seconds      |
+| /gazebo/plugins/camera_sim/energy_conversion <br> /gazebo/plugins/camera_sim/gui/energy_conversion    | 0.005         | pixel value* per f-number lux second |
+| /gazebo/plugins/camera_sim/read_noise_std_dev <br> /gazebo/plugins/camera_sim/gui/read_noise_std_dev  | 0.8           | pixel value* |
+| /gazebo/plugins/camera_sim/shot_noise_coeff <br> /gazebo/plugins/camera_sim/gui/shot_noise_coeff      | 0.3           | n/a          |
+| /gazebo/plugins/camera_sim/gain <br> /gazebo/plugins/camera_sim/gui/gain                              | 1.0           | n/a          |
+| /gazebo/plugins/camera_sim/gamma <br> /gazebo/plugins/camera_sim/gui/gamma                            | 1.0           | n/a          |
+| /gazebo/plugins/camera_sim/adc_bits <br> /gazebo/plugins/camera_sim/gui/adc_bits                      | 12.0          | n/a          |
 
 \* pixel values are integers in the interval [0, 2<sup>adc_bits</sup> - 1]
 
