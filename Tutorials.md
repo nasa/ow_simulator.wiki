@@ -13,7 +13,7 @@ pass parameters to them, and how to interpret their console output.
   ```bash
   cd oceanwaters_ws
   source devel/setup.bash
-  roslaunch ow europa_terminator_workspace.launch
+  roslaunch ow europa_terminator_workspace.launch # Anjan: most of the tests were conducted in the atacama world
   ```
 
 2. An action client script enables the user to execute a ROS action from the
@@ -76,7 +76,11 @@ You should now see the OceanWATERS arm point its grinder end-effector downward,
 and grind out a rectangular trench directly in front of it.
 <p align="center"><img src="./media/gazebo_grind.png" width="40%" ></p>
 **NOTE** The terrain will not change in appearance following a grind, this is
-expect.
+expect. 
+
+```bash 
+#Anjan:expected
+``` 
 
 ## Calling Action Clients with Parameters
 
@@ -135,24 +139,24 @@ exercising common simulator functions.
 
 1. Do the following setup if needed.  We suggest putting these lines (substituting the correct pathnames) in your shell init file, e.g. `.bashrc`, so that they never need repeating.  Note that these commands are part of the [installation instructions for GSAP and PLEXIL](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).
 
-   ```
+   ```bash
    export GSAP_HOME=/home/<username>/gsap
    export PLEXIL_HOME=/home/<username>/plexil
    source $PLEXIL_HOME/scripts/plexil-setup.sh
    ```
 
 2. Launch OceanWATERS.
-  ```
+  ```bash
   cd oceanwaters_ws
   source devel/setup.bash
-  roslaunch ow europa_terminator_workspace.launch
+  roslaunch ow europa_terminator_workspace.launch # Anjan: Same comment from last release we have shifted to atacama world
   ```
 
 3. Set up `rqt` to show images. In the `Image View` widget in `rqt` select
 `/StereoCamera/left/image_raw` from the pulldown menu.
 
 4. In a separate console, run the autonomy demo.
-  ```
+  ```bash
   cd oceanwaters_ws
   source devel/setup.bash
   roslaunch ow_plexil ow_exec.launch plan:="Demo.plx"
