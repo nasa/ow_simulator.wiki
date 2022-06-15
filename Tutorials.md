@@ -75,7 +75,7 @@ the Grind action client.
     You should now see the OceanWATERS arm point its grinder end-effector downward,
     and grind out a rectangular trench directly in front of it.
     <p align="center"><img src="./media/gazebo_grind.png" width="40%" ></p>
-    **NOTE** The terrain will not change in appearance following a grind, this is
+    Note: The terrain will not change in appearance following a grind, this is
     expected.
 
 ## Calling Action Clients with Parameters
