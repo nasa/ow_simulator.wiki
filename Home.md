@@ -1,26 +1,31 @@
-Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guide for Release 8
+Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guide for Release 9
 ================================================================================================
-
-Authors:
-
-Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence Edwards, Jason Fugate, Chetan
-Kulkarni, Lanssie Ma, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh
-
-Custodian:
-
-K. Michael Dalal, Project Lead
-
-NASA Ames Research Center
-
---------------------------------------------------------------------------------
-
-**_Scroll down for New Features in Release 8._**
 
 The OceanWATERS User Guide describes the purpose, usage, and operating
 environment of the OceanWATERS software. It is intended to help new users become
 quickly familiar with and productive using OceanWATERS.
 
-# Overview
+**_Scroll down for New Features in Release 9, and Upcoming Features in Release 10._**
+
+Authors: Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence Edwards, Jason Fugate, Chetan
+Kulkarni, Lanssie Ma, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh, 
+
+Custodian: K. Michael Dalal, Project Lead, NASA Ames Research Center
+
+--------------------------------------------------------------------------------
+
+* [Overview](#overview)
+* [New Features](#new-features)
+  - [Simulator](#simulator)
+  - [Autonomy](#autonomy)
+* [Upcoming Features](#upcoming-features)
+* [Notices](#notices)
+  - [Copyright](#copyright)
+  - [Disclaimers](#disclaimers)
+
+## Overview
+
+[[/media/lander_europa.jpg|Caption]]
 
 The OceanWATERS software was developed at NASA Ames Research Center (ARC) to
 provide a virtual testbed for developing and maturing autonomy technologies
@@ -52,56 +57,85 @@ Propulsion Laboratory (JPL). The two testbeds are developed collaboratively with
 the intent that autonomy software developed for OceanWATERS should be readily
 portable to the physical testbed and vice versa.
 
-# New Features
+## New Features
 
-This guide (wiki) documents Release 8.0 of OceanWATERS.  New features in this release are listed below.  
+New features in OceanWATERS Release 9 (compared to Release 8) are as follows. 
 
-**Please note that this release requires you to update/install some software prerequisites.  The open-source GSAP is a new requirement, and your PLEXIL installation needs an update.  Instructions for both are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the GSAP and PLEXIL/Rebuilding Plexil sections, respectively.**
+**Please note that this release requires you to update your PLEXIL installation.  Instructions are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the PLEXIL/Rebuilding Plexil sections.**
 
-## Simulator
+### Platform
 
-### ROS Actions
-* Implemented all arm operations as ROS Actions (ROS Service implementation still exists).
-  * ROS Actions uses plan concatenation for stitching together several plans. 
-  * ROS Actions provides real-time feedback of the end effector position. 
-  * In the event of planning failure or faults the action server handle the failures accordingly. 
+OceanWATERS 9 is built on ROS Noetic.  (Earlier releases were built on ROS Melodic).
 
-### Fault Injection and Modeling
-* New faults for Arms, Antenna, and Power System.
-* Arm faults can be triggered during any arm operation.  Movement in Gazebo will stop immediately. 
-* Antenna faults can also be triggered at any time, for pan and tilt. The faults between pan and tilt are agnostic of each other.
-* Power system has 3 types of faults: low voltage, instantaneous capacity, and thermal fault. Effect on telemetry for each are defined in the power profiles.
-* Faults are categorized, with corresponding ROS topics: system level, arm component, antenna component, and power system. Autonomy monitors each topic.
+### Simulator ([ow_simulator](https://github.com/nasa/ow_simulator))
 
-### Power Model
-* Integrated power model for the battery, with prognostics provided by the open-source Generic Software Architecture for Prognostics (GSAP).  
-* Telemetry for battery's state of charge, estimated remaining useful life, and temperature are published on ROS topics.
+#### ROS Actions
 
-### Physical Lander Model
-* Added a Force/Torque (F/T) sensor, to the dist_pitch joint of the arm.  F/T sensor is used for ground detection.
+- ROS Action goal values can be specified on the command line in the action client scripts.
+- ROS Action support has been added to Antenna Pan and Tilt.
+- ROS Action code has been refactored to be more efficient and compact.
 
-### Miscellaneous
-* Researched and documented simulation speedup techniques.
+#### Fault Injection and Modeling
 
-## Autonomy
-* Support for ROS Action-based lander operations (all ROS Service support removed).
-* Revamped EuropaMission plan.
-  * Includes the same excavation process at ReferenceMission1
-  * Removes confusing steps, which were stubs
-  * Fixes bugs found in Release 7
-* New plan (ReferenceMisssion2) that illustrates basic power monitoring and power fault mitigation.
-* Miscellaneous code cleanups and refactoring, including removal of some extraneous classes/files.
-* Established stable PLEXIL open source version for OceanWATERS.
+- The System Fault Detection code now resides in a module (*ow_fault_detection*) that is distinct from the Simulator Fault Injection module (*ow_fault_injection*). 
+- The set of Arm Faults and Antenna mechanical faults are restricted to Joint Locking.
+  - This fault can be applied individually to each joint, however, the default system response is to halt the movement of the entire arm.
+
+#### Physical Lander Model
+
+- The Sample Bin has been redesigned to hold collected samples.
+- Scoop collision model was rebuilt to work around an issue where particles would fall through the bottom.
+- An interface was added for adjusting the intensity of the left and right antenna-mounted lights individually.  They can be set in the range 0.0 (off) to 1.0 (full intensity).
+
+#### Lander **Environment Interaction**
+
+- Modifications of the terrain with the scoop end-effector now result in particles filling the scoop.
+
+#### Miscellaneous
+
+- Sample Delivery Arm Movement was revised to ensure samples are successfully dropped into the Sample Bin (Applies to the ROS Service Interface).
+  - The `rosservice call /arm/sample_delivery` no longer takes arguments.
+- Introduced the first set of automated tests using ROS Test. There are 3 separate tests that can be found in ow_sim_tests, these are:
+  - arm_check.test: Performs rigorous checks of all arm movements on the arm using the ROS Service Interface.
+  - ft_sensor.test: Validates the behavior of the Force/Torque sensor.
+  - fps_monitor.test: Checks the frame rate of the simulator is above a certain threshold value (45 fps).
+
+### Autonomy ([ow_autonomy](https://github.com/nasa/ow_autonomy))
+
+- PLEXIL interface to JPL's OWLAT Simulator.
+  - NOTE: pending release of ROS Noetic version of OWLAT Simulator; tested only in ROS Melodic.
+  - All OWLAT commands and telemetry are supported.
+  - OceanWATERS and OWLAT have separate plans; the latter are in `ow_plexil/src/plans/owlat`.
+- Significant refactoring and renaming in the `ow_autonomy` repository.
+  - ow_autonomy package is now ow_plexil package.
+  - "autonomy node" is now the "executive node".
+  - autonomy_node.launch is now ow_exec.launch (with owlat_exec.launch for OWLAT).
+- PLEXIL plan selection interface.
+  - Executive node no longer needs restarting to run a new plan. 
+  - New GUI in RQT that allows plans to be staged and executed in sequence, with status feedback.
+  - New terminal interface.
+    - Prompts for new plan when no plan is executing.
+    - Command-line specification of plan is optional.
+    - No default plan (used to be `Demo.plx)`.
+- A set of PLEXIL plans that illustrate fault-handling patterns has been added.
+
+## Upcoming Features
+
+The following features are planned for Release 10.  They are currently available on the `noetic-devel` branches of the OceanWATERS repositories.  This branch should be stable but is not as rigorously tested as the Release 9 based `master` branch.
+
+- Fixed black image with lens flare.
 
 --------------------------------------------------------------------------------
 
-**Notices**
+## Notices
+
+### Copyright
 
 Copyright © 2020-2021 United States Government as represented by the
 Administrator of the National Aeronautics and Space
 Administration. All Rights Reserved.
 
-**Disclaimers**
+### Disclaimers
 
 *No Warranty*: THE SUBJECT SOFTWARE IS
 PROVIDED "AS IS" WITHOUT ANY WARRANTY OF ANY KIND, EITHER EXPRESSED, IMPLIED, OR

@@ -1,4 +1,20 @@
-### Dynamics and Kinematic Modeling
+Table of Contents
+=================
+
+* [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
+* [Robotic Arm](#robotic-arm)
+   * [ROS Services for Arm](#ros-services-for-arm)
+   * [ROS Actions for Arm](#ros-actions-for-arm)
+   * [Force Torque Sensor](#force-torque-sensor)
+* [Mast Pan/Tilt Head](#mast-pantilt-head)
+   * [Lights](#lights)
+      * [Further Reading](#further-reading)
+   * [Cameras](#cameras)
+      * [Further Reading](#further-reading-1)
+* [Power System](#power-system)
+   * [Power System Node](#power-system-node)
+
+# Dynamics and Kinematic Modeling
 
 The OceanWATERS lander is modeled after the design developed by JPL for the
 proposed Europa Lander Mission \[SDT2016\]. The lander model is simulated in
@@ -17,31 +33,35 @@ have a relatively low impact on the overall motion and forces. RRT\*, a
 variant of RRT achieves *asymptotic optimality*, which means that an *optimal*
 solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
-of states with an optimal trajectory. RRT\* is more computationally intensive and, 
-for this reason, it is used only for planning the sample delivery and grinding motion, in order to have
-consistent solutions among different service calls. For the other planning services, 
-RRTConnect is used. 
+of states with an optimal trajectory. RRT\* is more computationally intensive 
+and, for this reason, it is used only for planning the sample delivery and 
+grinding motion, in order to have consistent solutions among different service 
+calls. For the other planning services, RRTConnect is used. 
 
-The arm and the mast pan-tilt unit are actuated by controllers using a kinematic model. Arm joints are controlled by a 
-proportional-derivative-integral (PID) effort-based controller. For each arm activity, planning is performed using MoveIt
-with targets given in _joint space_, _Cartesian space_ or a combination of both. The select MoveIt planner generates a
-list of waypoints representing the trajectory that needs to be followed to get from the current state of the arm to the
-desired state. Each waypoint has a list of positions, velocities and accelerations for all joints involved in the current
-arm activity. The generated trajectory is then sent to the `effort_controller/JointTrajectoryController` for execution.
+The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
+model. Arm joints are controlled by a proportional-derivative-integral (PID) 
+effort-based controller. For each arm activity, planning is performed using 
+MoveIt with targets given in _joint space_, _Cartesian space_ or a combination 
+of both. The select MoveIt planner generates a list of waypoints representing 
+the trajectory that needs to be followed to get from the current state of the 
+arm to the desired state. Each waypoint has a list of positions, velocities and 
+accelerations for all joints involved in the current arm activity. The generated
+trajectory is then sent to the `effort_controller/JointTrajectoryController` 
+for execution.
 
 When planning an arm trajectory, MoveIt considers a simplified collision
 model to avoid interference with the lander body parts, as well as the masses
 and inertia of the rigid links. When executing a trajectory, Gazebo simulates
 both the kinematics and dynamics of the arm.
 
-### Robotic Arm
+# Robotic Arm
 
 The OceanWATERS lander arm is designed to acquire icy subsurface samples near
 the vicinity of the lander. The design of the lander arm consists of a
-6-degree-of-freedom (DOF) manipulator with multiple end effector tools related to
-subsurface sample acquisition. Currently, a notional sample excavation tool and
-sample collection end effector have been implemented in simulation. The trench
-excavation tool is modeled as a conventional grinder, which is capable of
+6-degree-of-freedom (DOF) manipulator with multiple end effector tools related 
+to subsurface sample acquisition. Currently, a notional sample excavation tool 
+and sample collection end effector have been implemented in simulation. The 
+trench excavation tool is modeled as a conventional grinder, which is capable of
 creating trenches in solid icy materials at depths greater than 10 cm. The
 sample collection end effector, modeled as the Phoenix Mars Lander Robotic Arm
 (PML RA) scoop, is responsible for removing unwanted excavated trench material
@@ -61,9 +81,9 @@ shoulder yaw, proximal pitch, distal pitch, hand yaw and scoop yaw. The grinder
 link is fixed to the hand in the simulation, although it could be considered to
 rotate about its longitudinal axis.
 
-The arm can be programmed to move the end effectors along particular directions and orientations to
-excavate and acquire samples. The main arm operations that have been designed
-with the initial release of the software are summarized as:
+The arm can be programmed to move the end effectors along particular directions 
+and orientations to excavate and acquire samples. The main arm operations that 
+have been designed with the initial release of the software are summarized as:
 
 1.  Stow: bring the arm to a stowed configuration that does not consume any power.
 2.  Un-stow: bring the arm to a default ready/safe configuration.
@@ -74,25 +94,38 @@ with the initial release of the software are summarized as:
 7.  Deliver sample: deliver samples to the Sample Transfer Dock.
 8.  Discard sample: discard tailing.
 
-The arm motion planning for each of the above operations has two implementations, one using _ROS Services_ and the using _ROS Actions_.  The arm services can be listed with:
+The arm motion planning for each of the above operations has two 
+implementations, one using _ROS Services_ and the using _ROS Actions_.  
+
+## ROS Services for Arm
+
+The arm services can be listed with:
 
 `rosservice list /arm`
 
-while the OceanWATERS simulation is running. The motion planning services currently available are:
+while the OceanWATERS simulation is running. The motion planning services
+currently available are:
 
 | ROS service              | Description                                   |
 |--------------------------|-----------------------------------------------|
 | /arm/unstow              | Move the arm to the unstowed configuration    |
 | /arm/stow                | Move the arm to the stowed configuration      |
+| /arm/stop                | Brings any arm movement to immediate stop     |
 | /arm/grind               | Use the grinder to excavate a trench          |
 | /arm/dig_circular        | Dig with the scoop using a circular motion    |
 | /arm/dig_linear          | Dig with the scoop using a linear motion      |
 | /arm/guarded_move        | Move the scoop or grinder to the surface      |
 | /arm/deliver_sample      | Discard or deliver to dock collected material |
 
-While MoveIt provides solution to the planning problem, the definition of the problem is done using the ROS Python API. Python scripts are written and stored in the ow_lander>config folder. Every time a service is called, the corresponding script runs and provides MoveIt with the motion planning problem to be solved.
+While MoveIt provides solution to the planning problem, the definition of the
+problem is done using the ROS Python API. Python scripts are written and stored
+in the ow_lander>config folder. Every time a service is called, the
+corresponding script runs and provides MoveIt with the motion planning problem
+to be solved.
 
-The ROS services have specific parameters to be set in their message fields. The meaning of these message fields is specified in each of the .srv files, as line comments, in the ow_lander>srv folder.
+The ROS services have specific parameters to be set in their message fields. The
+meaning of these message fields is specified in each of the .srv files, as line
+comments, in the ow_lander>srv folder.
 
 There are two ways to call the ROS services: 
 * from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
@@ -100,7 +133,19 @@ There are two ways to call the ROS services:
 
 `rosservice call /arm/dig_circular True 0 0 0 0 0 False`
 
-These ROS Services are useful for interactively testing, observing, and demonstrating the arm operations, but because they are inherently synchronous and _blocking_, they do not support reactive autonomy.  With ROS actions one can dynamically interact with the arm while performing any of the above mentioned tasks and also receive real-time feedback about the end effector's position.  The [autonomy package](https://github.com/nasa/ow_autonomy) uses the ROS Action versions of arm operations exclusively.  These actions may be exercised at the command line using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
+These ROS Services are useful for interactively testing, observing, and
+demonstrating the arm operations, but because they are inherently synchronous
+and _blocking_, they do not support reactive autonomy.
+
+## ROS Actions for Arm
+
+With ROS actions one can dynamically interact with the arm while performing any
+of the above mentioned tasks and also receive real-time feedback about the end
+effector's position.  The [autonomy
+package](https://github.com/nasa/ow_autonomy) uses the ROS Action versions of
+arm operations exclusively.  These actions may be exercised at the command line
+using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
+
 ```
 unstow_action_client.py
 guarded_move_action_client.py
@@ -111,7 +156,14 @@ deliver_action_client.py
 stow_action_client.py
 ```
 
-### Force Torque Sensor
+The action scripts will optionally accept arguments in the same format as the 
+rosservice call above. For all arguments not specified their default value will
+be used. You can use `-h|--help` to see arguments and their defaults. Arguments
+must be specified in the order they are listed in the help message.
+
+`./dig_circular_action_client.py --help`
+
+## Force Torque Sensor
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
 _distal pitch joint_ (highlighted below in red):  
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>  
@@ -120,10 +172,14 @@ To view these readings simply execute the following command:
 ```bash
 rostopic echo /ft_sensor_dist_pitch
 ```
-Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  All the values are expressed in reference to the child link of distal pitch joint which is _l_wrist_.  
-The lander itself relies on readings of the F/T sensor when carrying some of its operations such as the guarded move activity.
 
-### Mast Pan/Tilt Head
+Each reading is represented as
+[geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
+message.  All the values are expressed in newton-metre with reference to the child
+link of distal pitch joint which is _l_wrist_.  The lander itself relies on readings
+of the F/T sensor when carrying some of its operations such as the guarded move activity.
+
+# Mast Pan/Tilt Head
 
 A high gain antenna is mounted on a pan/tilt head. The antenna is designed to
 cover the full sky. It is possible to point the antenna at a particular
@@ -135,7 +191,27 @@ rostopic pub /ant_tilt_position_controller/command std_msgs/Float64 "data: 0.5"
 rostopic pub /ant_pan_position_controller/command std_msgs/Float64 "data: 0.5"
 ```
 
-### Cameras
+## Lights
+
+The lander has two spotlights on the top two corners of the antenna. The light
+intensity can be individually adjustd for each spotlight using the rosservice
+`/lander/light`. The `name` argument must either be `left` or `right` and the
+`intensity` argument must be in the inclusive range of 0.0 and 1.0.
+
+The following would set both spotlights to 50% intensity.
+
+```
+rosservice call /lander/light right 0.5
+rosservice call /lander/light left 0.5 
+```
+
+### Further Reading
+
+For a better understanding of the illumination model used for both environment
+ligths and lander lights, refer to the [Illumination
+section](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
+
+## Cameras
 
 The final step in the visual simulation pipeline is a camera simulation. Once
 images are rendered from the point of view of lander cameras, they are
@@ -201,26 +277,60 @@ command such as:
 Remember to insert gui/ into the topic name if you want to affect the gzclient
 camera instead of the lander camera.
 
-#### Further reading
+### Further Reading
 
 For additional usage details, see `irg_open/irg_gazebo_plugins/src/IRGCameraSimPlugins/README.md`
 
-### Power System
+# Power System
 
-The lander is powered by a set of non-rechargeable lithium-ion battery packs to perform all its operations.  Under the current operational requirements, the battery pack is discharged completely at the end of a mission.  To support these requirements, it is crucial to understand the behavior of the battery pack system under different loading conditions and to capture its operation in the form of a developed first-principles model. The model can then be used to estimate the current health of the battery packs and predict end of discharge and remaining useful life (RUL), i.e. time to reach the lowest usable voltage based on future loading conditions.  
+The lander is powered by a set of non-rechargeable lithium-ion battery packs to
+perform all its operations.  Under the current operational requirements, the
+battery pack is discharged completely at the end of a mission.  To support these
+requirements, it is crucial to understand the behavior of the battery pack
+system under different loading conditions and to capture its operation in the
+form of a developed first-principles model. The model can then be used to
+estimate the current health of the battery packs and predict end of discharge
+and remaining useful life (RUL), i.e. time to reach the lowest usable voltage
+based on future loading conditions.  _Note that the current integrated model
+simulates a single cell. A battery pack model comprising multiple cells is
+currently in development._
 
-The modular Generic Software Architecture for Prognostics (GSAP) tool integrates a battery model and a prognostics algorithm.  The prognostics algorithm employs a Monte Carlo framework to simulate the battery model open loop until a set lower threshold for state of charge is crossed.  State of charge (SOC) is defined as the ratio of the available capacity Q(t) and the maximum possible charge that can be stored in a battery.  The computationally efficient GSAP models capture electrochemical processes in the battery, estimate accurately its SOC, and predict battery voltage and temperature under different operating conditions of the lander.  The prognostics algorithm output provides information to the autonomy module based on which the lander can be commanded to perform desired actions, based on the time of operation, SOC, RUL, the temperature of the battery pack, etc.  Currently, there are limited reactionary measures taken by the autonomy node based on power system feedback. 
+The modular Generic Software Architecture for Prognostics (GSAP) tool integrates
+a battery model and a prognostics algorithm.  The prognostics algorithm employs
+a Monte Carlo framework to simulate the battery model open loop until a set
+lower threshold for state of charge is crossed.  State of charge (SOC) is
+defined as the ratio of the available capacity Q(t) and the maximum possible
+charge that can be stored in a battery.  The computationally efficient GSAP
+models capture electrochemical processes in the battery, estimate accurately its
+SOC, and predict battery voltage and temperature under different operating
+conditions of the lander.  The prognostics algorithm output provides information
+to the autonomy module based on which the lander can be commanded to perform
+desired actions, based on the time of operation, SOC, RUL, the temperature of
+the battery pack, etc.  Currently, there are limited reactionary measures taken
+by the autonomy node based on power system feedback.
 
-The current integrated model simulates a single cell. A battery pack comprising of multiple cells will be integrated into the OW simulator soon. The SOC, RUL, and temperature values are published on ROS topics each time a new average mechanical power output value is received from the lander.  The average computing power and average power consumption from other lander functions such as cameras and thermal systems are currently not included in the power consumption estimates, so the power consumption parameter may need to be adjusted by the user for more specific cases.  A mechanical to electrochemical power conversion model has been implemented to realistically represent the power requirements of the system.
+The SOC, RUL, and temperature values are published on ROS topics each time a new
+average mechanical power output value is received from the lander.  The average
+computing power and average power consumption from other lander functions such
+as cameras and thermal systems are currently not included in the power
+consumption estimates, so the power consumption parameter may need to be
+adjusted by the user for more specific cases.  A mechanical to electrochemical
+power conversion model has been implemented to realistically represent the power
+requirements of the system.
 
-Related faults may be injected to simulate power system failures or operations in battery-constrained situations.  The types of faults and specific descriptions of the scenarios they simulate can be found in the Fault Injection and Modeling section of this user guide.
+Related faults may be injected to simulate power system failures or operations
+in battery-constrained situations.  The types of faults and specific
+descriptions of the scenarios they simulate can be found in the Fault Injection
+and Modeling section of this user guide.
 
-See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and \[Daigle2013\] for additional details.
+See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
+\[Daigle2013\] for additional details.
 
-#### Power System Node
+## Power System Node
 
-Using the battery model described above, the ROS node implementing the power system takes into account the power used by joint actions, and it publishes three
-topics:
+Using the battery model described above, the ROS node implementing the power
+system takes into account the power used by joint actions, and it publishes
+three topics:
 
 | ROS topic                                  | Description                                                             |
 |--------------------------------------------|-------------------------------------------------------------------------|
@@ -228,21 +338,25 @@ topics:
 | `/power_system_node/remaining_useful_life` | The current median prediction for time left until the end of discharge. |
 | `/power_system_node/battery_temperature`   | The current best estimate of battery temperature.                       |
 
-The topics are published each time a new average mechanical power output value is received from the lander. 
-The average computing power and average power consumption from other lander functions such as cameras and
-thermal systems are currently not included in the power consumption estimates, so
-the power consumption parameter may need to be adjusted by the user for more specific cases. A mechanical to 
-electrochemical power conversion model has been implemented to realistically represent the power requirements of
-the system.
+The topics are published each time a new average mechanical power output value
+is received from the lander.  The average computing power and average power
+consumption from other lander functions such as cameras and thermal systems are
+currently not included in the power consumption estimates, so the power
+consumption parameter may need to be adjusted by the user for more specific
+cases. A mechanical to electrochemical power conversion model has been
+implemented to realistically represent the power requirements of the system.
 
-Faults may also be injected into the node described above to simulate power system failures or operations in battery-
-constrained situations. The types of faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of 
-the user guide.
+Faults may also be injected into the node described above to simulate power
+system failures or operations in battery- constrained situations. The types of
+faults and specific descriptions to the scenarios they simulate can be found in
+the [Fault Injection and
+Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling)
+section of the user guide.
 
 --------------------------------------------------------------------------------
 
-\[SDT2016\] [Europa Lander Science Definition Team Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
+\[SDT2016\] [Europa Lander Science Definition Team
+Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
 
 \[Daigle2013\] M. Daigle and C. Kulkarni, “Electrochemistry based Battery
 Modeling for Prognostics”, Annual Conference of the Prognostics and Health

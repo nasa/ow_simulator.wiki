@@ -1,5 +1,18 @@
 This chapter contains tips for troubleshooting common problems in building and running OceanWATERS.
 
+Table of Contents
+=================
+
+* [Build Problems](#build-problems)
+   * [ow_simulator/ow_ephemeris](#ow_simulatorow_ephemeris)
+* [Runtime Problems](#runtime-problems)
+   * [Gazebo](#gazebo)
+     * [Ignition Transport failure](#ignition-transport-failure-on-vpn)
+     * [LCP errors](#lcp-errors)
+     * [Gazebo scaling problems](#gazebo-scaling-problems)
+     * [Terrain display problems](#terrain-display-problems)
+
+
 # Build Problems
 ## ow_simulator/ow_ephemeris
 
@@ -18,28 +31,33 @@ and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
 # Runtime Problems
 
-## Endless "Exception sending a message" messages in terminal.
+## Gazebo
 
-This tends to happen when running Gazebo while on a VPN.  To prevent these messages, do the following:
+### Ignition Transport failure on VPN
+`ignition transport` is used for Gazebo's internal messaging. Sometimes it doesn't work if you are connected on a VPN. Symptoms include console messages such as these:
+- `[gzclient --verbose  -2] Exception sending a message`
+- `[Err] [Scene.cc:227] Service call[/shadow_caster_material_name] timed out`
+- `[Err] [Scene.cc:249] Service call[/shadow_caster_render_back_faces] timed out`
+- `[Wrn] [Scene.cc:463] Ignition transport [/scene_info] service call failed, falling back to gazebo transport [scene_info] request.`
+
+A visual symptom is bits of lit terrain appearing inside terrain shadows. This happens when the `shadow_caster_render_back_faces` service call fails.
+
+To prevent this problem, do the following:
 ```
 export IGN_IP=127.0.0.1
 ```
 For convenience you can add this to your shell init file, e.g. `.profile` or `.bashrc`.
 
-## LCP errors
+### Scaling, window corruption
 
-These look like:
-```
-ODE Message 3: LCP internal error, s <= 0 (s=-0.0000e+00)
-```
-and generally indicate that a collision has occurred.  They should stop occurring if and when the collision is resolved.
+If your Gazebo window is partially filled with "garbage" (e.g. remnants of other windows that were open, or like the image at the top of [this page](https://github.com/osrf/gazebo/issues/2688)), try adding the following lines to your shell init file (e.g. `.bashrc`).  This problem tends to occur on laptops with high-resolution screens.
 
-## Gazebo scaling problems
-
-If your Gazebo looks like the image at the top of [this page](https://github.com/osrf/gazebo/issues/2688), put the following in your shell init file (e.g. `.bashrc`):
 ```
 export QT_AUTO_SCREEN_SCALE_FACTOR=0
 export QT_SCREEN_SCALE_FACTORS=[1.0]
 ```
-This has worked in Ubuntu 18.04 with Gazebo 9.19.0.
+This has worked in Ubuntu 18.04 with Gazebo 9.19.0 and Ubuntu 20.04 with Gazebo 11.10.2.
 
+### Terrain display problems
+
+If your terrain looks wrong in any way, especially after having edited it, try clearing the Gazebo cache.  Look in the directory `~/.gazebo/paging` and remove the directory for the terrain in question.

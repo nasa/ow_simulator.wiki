@@ -1,7 +1,18 @@
-Appendix A
-----------
+Table of Contents
+=================
 
-### Prognostics Architecture
+* [Appendix A](#appendix-a)
+   * [Prognostics Architecture](#prognostics-architecture)
+* [Appendix B](#appendix-b)
+   * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
+* [Appendix C](#appendix-c)
+* [Appendix D](#appendix-d)
+   * [Lander Command and Telemetry Dictionary](#lander-command-and-telemetry-dictionary)
+
+Appendix A
+==========
+
+## Prognostics Architecture
 
 The goal for a prognostics implementation is to predict accurately the
 occurrence of a defined event E with respect to the states, parameters, and
@@ -47,9 +58,9 @@ prediction times k~P~. Full details of the model are available in
 
 
 Appendix B
-----------
+==========
 
-### Precomputed Robotic Arm Force/Torque Tables
+## Precomputed Robotic Arm Force/Torque Tables
 
 The force/torque lookup table is a .csv file. Columns 1 to 4 contain values of
 parameters that influence the terrain dynamic response. Columns 5 to 7 provide
@@ -101,14 +112,14 @@ characterization and scoop configuration.
 
 
 Appendix C
-----------
+==========
 
 Deleted.  Detailed PLEXIL installation instructions may be found in [oceanwaters/doc/setup_dev_env.md](oceanwaters/doc/setup_dev_env.md).
 
 Appendix D
-----------
+==========
 
-### Lander Command and Telemetry Dictionary
+## Lander Command and Telemetry Dictionary
 
 The following table lists the available lander operations and their associated
 PLEXIL command, ROS Service, and ROS Action.  Where no service or action exists, the ROS topic by which the operation is commanded is given.
@@ -134,7 +145,7 @@ PLEXIL lookups and/or ROS topics on which messages are published by the simulato
 | Antenna       | Pan Angle <br> Pan Velocity   | `PanDegrees` <br> `PanVelocity`   | `/ant_pan_position_controller/state joint_states`                  |
 | Antenna       | Tilt Angle <br> Tilt Velocity | TiltDegrees <br> TiltVelocity | `/ant_tilt_position_controller/state/joint_states`                          |
 | Arm           | *joint \* property*<sup>1</sup> (cartesian product) | N/A   | `/joint_states`    |
-| Camera        | Raw Image                | `ImageReceived` (boolean indicating receipt) | `/StereoCamera/left/image\_raw`          |
+| Camera        | Raw Image                | `ImageReceived` (boolean indicating receipt) | `/StereoCamera/left/image_raw`          |
 
 --------------------------------------------------------------------------------
 
