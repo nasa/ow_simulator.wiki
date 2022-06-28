@@ -3,16 +3,16 @@ Table of Contents
 
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
-   * [ROS Services for Arm](#ros-services-for-arm)
-   * [ROS Actions for Arm](#ros-actions-for-arm)
-   * [Force Torque Sensor](#force-torque-sensor)
+  * [ROS Services for Arm](#ros-services-for-arm)
+  * [ROS Actions for Arm](#ros-actions-for-arm)
+  * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
-   * [Lights](#lights)
-      * [Further Reading](#further-reading)
-   * [Cameras](#cameras)
-      * [Further Reading](#further-reading-1)
+  * [Lights](#lights)
+    * [Further Reading](#further-reading)
+  * [Cameras](#cameras)
+    * [Further Reading](#further-reading-1)
 * [Power System](#power-system)
-   * [Power System Node](#power-system-node)
+  * [Power System Node](#power-system-node)
 
 # Dynamics and Kinematic Modeling
 
@@ -25,28 +25,28 @@ files are located in ow\_lander/urdf.
 The underlying path-planning tool used in the simulator is
 [MoveIt](https://moveit.ros.org), a ROS package. MoveIt has
 several in-built motion planning algorithms. We have chosen the
-Rapidly-exploring Random Tree (RRT) algorithm for OceanWATERS. 
-RRT particularly suits our specific application because the motion 
+Rapidly-exploring Random Tree (RRT) algorithm for OceanWATERS.
+RRT particularly suits our specific application because the motion
 of the OceanWATERS lander arm is expected to be slow, and the
 expected component velocities are low. This means that dynamics effects would
-have a relatively low impact on the overall motion and forces. RRT\*, a 
+have a relatively low impact on the overall motion and forces. RRT\*, a
 variant of RRT achieves *asymptotic optimality*, which means that an *optimal*
 solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
-of states with an optimal trajectory. RRT\* is more computationally intensive 
-and, for this reason, it is used only for planning the sample delivery and 
-grinding motion, in order to have consistent solutions among different service 
-calls. For the other planning services, RRTConnect is used. 
+of states with an optimal trajectory. RRT\* is more computationally intensive
+and, for this reason, it is used only for planning the sample delivery and
+grinding motion, in order to have consistent solutions among different service
+calls. For the other planning services, RRTConnect is used.
 
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
-model. Arm joints are controlled by a proportional-derivative-integral (PID) 
-effort-based controller. For each arm activity, planning is performed using 
-MoveIt with targets given in _joint space_, _Cartesian space_ or a combination 
-of both. The select MoveIt planner generates a list of waypoints representing 
-the trajectory that needs to be followed to get from the current state of the 
-arm to the desired state. Each waypoint has a list of positions, velocities and 
+model. Arm joints are controlled by a proportional-derivative-integral (PID)
+effort-based controller. For each arm activity, planning is performed using
+MoveIt with targets given in *joint space*, *Cartesian space* or a combination
+of both. The select MoveIt planner generates a list of waypoints representing
+the trajectory that needs to be followed to get from the current state of the
+arm to the desired state. Each waypoint has a list of positions, velocities and
 accelerations for all joints involved in the current arm activity. The generated
-trajectory is then sent to the `effort_controller/JointTrajectoryController` 
+trajectory is then sent to the `effort_controller/JointTrajectoryController`
 for execution.
 
 When planning an arm trajectory, MoveIt considers a simplified collision
@@ -58,16 +58,15 @@ both the kinematics and dynamics of the arm.
 
 The OceanWATERS lander arm is designed to acquire icy subsurface samples near
 the vicinity of the lander. The design of the lander arm consists of a
-6-degree-of-freedom (DOF) manipulator with multiple end effector tools related 
-to subsurface sample acquisition. Currently, a notional sample excavation tool 
-and sample collection end effector have been implemented in simulation. The 
+6-degree-of-freedom (DOF) manipulator with multiple end effector tools related
+to subsurface sample acquisition. Currently, a notional sample excavation tool
+and sample collection end effector have been implemented in simulation. The
 trench excavation tool is modeled as a conventional grinder, which is capable of
 creating trenches in solid icy materials at depths greater than 10 cm. The
 sample collection end effector, modeled as the Phoenix Mars Lander Robotic Arm
 (PML RA) scoop, is responsible for removing unwanted excavated trench material
 or loose surface material, collecting samples at a target depth, and
 transferring the samples to the Sample Transfer Dock (see Figure 3).
-
 
 <img src="media/lander_links.jpg"/>
 
@@ -81,21 +80,21 @@ shoulder yaw, proximal pitch, distal pitch, hand yaw and scoop yaw. The grinder
 link is fixed to the hand in the simulation, although it could be considered to
 rotate about its longitudinal axis.
 
-The arm can be programmed to move the end effectors along particular directions 
-and orientations to excavate and acquire samples. The main arm operations that 
+The arm can be programmed to move the end effectors along particular directions
+and orientations to excavate and acquire samples. The main arm operations that
 have been designed with the initial release of the software are summarized as:
 
-1.  Stow: bring the arm to a stowed configuration that does not consume any power.
-2.  Un-stow: bring the arm to a default ready/safe configuration.
-3.  Guarded move: motion to detect ground near the lander.
-4.  Grind: use excavation tool (grinder) to grind hard ice and create a trench.
-5.  Dig circular: dig out excavated or loose material with the scoop performing a circular motion.
-6.  Dig linear: dig out excavated or loose material with the scoop performing a linear motion.
-7.  Deliver sample: deliver samples to the Sample Transfer Dock.
-8.  Discard sample: discard tailing.
+1. Stow: bring the arm to a stowed configuration that does not consume any power.
+2. Un-stow: bring the arm to a default ready/safe configuration.
+3. Guarded move: motion to detect ground near the lander.
+4. Grind: use excavation tool (grinder) to grind hard ice and create a trench.
+5. Dig circular: dig out excavated or loose material with the scoop performing a circular motion.
+6. Dig linear: dig out excavated or loose material with the scoop performing a linear motion.
+7. Deliver sample: deliver samples to the Sample Transfer Dock.
+8. Discard sample: discard tailing.
 
-The arm motion planning for each of the above operations has two 
-implementations, one using _ROS Services_ and the using _ROS Actions_.  
+The arm motion planning for each of the above operations has two
+implementations, one using *ROS Services* and the using *ROS Actions*.  
 
 ## ROS Services for Arm
 
@@ -127,7 +126,8 @@ The ROS services have specific parameters to be set in their message fields. The
 meaning of these message fields is specified in each of the .srv files, as line
 comments, in the ow_lander>srv folder.
 
-There are two ways to call the ROS services: 
+There are two ways to call the ROS services:
+
 * from RQT>Service Caller, selecting the desired service from the menu and specifying the message fields value
 * from terminal, typing the proper ROS command. For instance, for dig_circular, a feasible command is:
 
@@ -135,7 +135,7 @@ There are two ways to call the ROS services:
 
 These ROS Services are useful for interactively testing, observing, and
 demonstrating the arm operations, but because they are inherently synchronous
-and _blocking_, they do not support reactive autonomy.
+and *blocking*, they do not support reactive autonomy.
 
 ## ROS Actions for Arm
 
@@ -146,7 +146,7 @@ package](https://github.com/nasa/ow_autonomy) uses the ROS Action versions of
 arm operations exclusively.  These actions may be exercised at the command line
 using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
 
-```
+```bash
 unstow_action_client.py
 guarded_move_action_client.py
 grind_action_client.py
@@ -156,19 +156,46 @@ deliver_action_client.py
 stow_action_client.py
 ```
 
-The action scripts will optionally accept arguments in the same format as the 
+The action scripts will optionally accept arguments in the same format as the
 rosservice call above. For all arguments not specified their default value will
 be used. You can use `-h|--help` to see arguments and their defaults. Arguments
 must be specified in the order they are listed in the help message.
 
 `./dig_circular_action_client.py --help`
 
+### ROS Action for ARM Joint Movements
+
+In accordance to Command Unification document specifications with JPL testbed a new ROS action interface has been added. This is called ArmMoveJoint which allows an user to move any particular joint. The ROS action client accepts three arguments, Relative, Joint Index and Joint Angle. Relative is a bool argument which when set true move a particular joint from the current position to a relative position specified in Joint index and joint angle. Joint index is from 0 to 5 wiht tht the follwing Joints indices. 0:j_shou_yaw, 1:j_shou_pitch, 2:j_prox_pitch, 3:j_dist_pitch, 4:j_hand_yaw, 5:j_scoop_yaw. Joint angle is specified in Radians
+
+```bash
+./arm_move_joint_client.py -h or help
+```
+
+The ArmMoveJoint client can be called by the following command for default (pre-defined in the client). 
+```bash
+./arm_move_joint_client.py
+```
+To move a specific joint to a  particular angle (in radians) use  : 
+```bash
+python3 arm_move_joint_client.py False 0 0.5
+```
+
+To move a joint to a relative position from the current position use: 
+```bash
+python3 arm_move_joint_clienet.py True 0 0.5
+```
+
+Note: Commanding the arm using this command can cause collision with the lander body and/or terrain. Some motions will be denied by the motion planner (like self collision of the arm) but not all. Use this command with extreme caution as this may break the simulation. 
+
+
 ## Force Torque Sensor
+
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
-_distal pitch joint_ (highlighted below in red):  
+*distal pitch joint* (highlighted below in red):  
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>  
 The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 200Hz.
-To view these readings simply execute the following command: 
+To view these readings simply execute the following command:
+
 ```bash
 rostopic echo /ft_sensor_dist_pitch
 ```
@@ -176,7 +203,7 @@ rostopic echo /ft_sensor_dist_pitch
 Each reading is represented as
 [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
 message.  All the values are expressed in newton-metre with reference to the child
-link of distal pitch joint which is _l_wrist_.  The lander itself relies on readings
+link of distal pitch joint which is *l_wrist*.  The lander itself relies on readings
 of the F/T sensor when carrying some of its operations such as the guarded move activity.
 
 # Mast Pan/Tilt Head
@@ -219,11 +246,11 @@ post-processed to simulate the characteristics of a digital camera.
 Specifically, the lander cameras are modeled after the Mars Science Laboratory
 (MSL) Mastcam-34 camera and have the following specifications:
 
--   34 mm focal length (21° x 15° FOV)
+* 34 mm focal length (21° x 15° FOV)
 
--   f/8 lens
+* f/8 lens
 
--   ISO 130<sup>1</sup>
+* ISO 130<sup>1</sup>
 
 The camera simulation is implemented as a Gazebo plugin, which uses a GLSL
 shader to generate the final rendered image. The plugin is used to simulate each
@@ -247,7 +274,7 @@ specific parameters (`energy_conversion`, `read_noise`, `shot_noise`, and
 tuned to capture a properly exposed image in daylight on Europa. Sensor gain and
 gamma default to having no effect.
 
-| ROS topic                                                                                     | Default Value | Units        |                
+| ROS topic                                                                                     | Default Value | Units        |
 |-------------------------------------------------------------------------------------------------------|-------|--------------|
 | /gazebo/plugins/camera_sim/exposure <br> /gazebo/plugins/camera_sim/gui/exposure                      | 0.05  | seconds      |
 | /gazebo/plugins/camera_sim/energy_conversion <br> /gazebo/plugins/camera_sim/gui/energy_conversion    | 0.005 | pixel value* per f-number lux second |
