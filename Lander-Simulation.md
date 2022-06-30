@@ -227,9 +227,11 @@ Specifically, the lander cameras are modeled after the Mars Science Laboratory
 
 The camera simulation is implemented as a Gazebo plugin, which uses a GLSL
 shader to generate the final rendered image. The plugin is used to simulate each
-of the stereo cameras on the lander. It is also utilized by the camera in
+of the stereo cameras on the lander.  Specifically, they are Gazebo Multicameras and 
+simulate two monocular cameras that can be simultaneously triggered by either the 
+left or right camera.  The plugin is also utilized by the camera in
 `gzclient`, Gazebo’s GUI. Camera and image acquisition parameters are settable via
-a number of ROS topics. Adjusting the settings on the gzclient camera is an easy
+a number of ROS topics. Adjusting the settings on the `gzclient` camera is an easy
 way to preview what the lander will see if you make the same adjustments to its
 cameras.
 
