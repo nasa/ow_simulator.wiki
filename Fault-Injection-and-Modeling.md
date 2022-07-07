@@ -413,6 +413,55 @@ the following diagram.
 
 [[/images/ow-faults-architecture.jpg|Faults Architecture]]
 
+
+
+# Allow arm to move on Arm faults. 
+
+The default behavior of the arm is to stop moving when a arm-fault is detected. Some users might want to observe the behavior of the arm when a certain fault is injected. To facilitate this a new feature has been added which allows the arm to continue to move even when a fault is injected. Under Dynamic Reconfigure tab in the faults section there is a option to enable or disable this behavior. 
+
+## Test
+```bash
+roslaunch ow atacama_y1a.launch
+```
+In a separate terminal check rosparam get /faults/continue_arm_in_fault - it should be set to false. You can change it to true using  rqt check the following box.
+```bash
+rqt > Dynamic Reconfigure > faults > continue_arm_in_fault
+```
+Use ros action to command any motion example 
+```bash
+./unstow_action_client.py
+```
+Insert a fault using rqt
+```bash
+rqt > Dynamic Reconfigure > faults > shou_yaw_joint_locked_failure
+```
+Observe the difference in behavior with stopping the arm in fault or allowing the motion.
+
+
+## Observed Behavior
+
+With "arm_motion_continues_in_fault" is false (default):
+
+When arm fault(s) are injected while arm is in motion, the arm is stopped immediately, using the ArmStop ROS action.
+When all arm faults are cleared:
+Arm will continue and complete motion IFF action had not timed out, otherwise arm will remain where it was stopped, though there may be a slight movement when faults are cleared.
+Action server will end in Failed state, and client will receive ‘aborted’ result, even if arm motion completes.
+ 
+
+With "arm_motion_continues_in_fault" is true:
+
+When arm fault(s) are injected while arm is in motion, the arm is NOT stopped; it will continue its planned motion.
+The arm’s motion will be affected by the injected faults.  For example one or more joints may not move.
+The action server and client will end failed/aborted.
+If arm faults are cleared before the arm motion has finished, the action will end successfully.  (This needs much more testing).
+ 
+
+Regardless of "arm_motion_continues_in_fault" setting:
+
+When arm fault(s) are injected with arm at rest, arm actions will not start.  Furthermore:
+If the arm faults are not cleared, the action server and client end in a failed/aborted state.
+If the arm faults are cleared “soon enough” after initiating an action, the arm will NOT start moving, however the action server and client will end in a success state.  
+
 # Further reading
 
 For additional usage details, see
