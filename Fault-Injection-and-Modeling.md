@@ -160,7 +160,9 @@ telemetries having a value of 0.0:
 /power_system_node/battery_temperature
 ```
 
-Note that once the battery reaches a lower set voltage threshold value the model stops and this leads to all the telemetry values going to zero.
+Note that once the battery reaches a lower set voltage threshold value
+the model stops and this leads to all the telemetry values going to
+zero.
 
 ### Behaviors common to all power faults
 
