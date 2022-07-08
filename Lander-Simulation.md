@@ -94,7 +94,7 @@ have been designed with the initial release of the software are summarized as:
 8. Discard sample: discard tailing.
 
 The arm motion planning for each of the above operations has two
-implementations, one using *ROS Services* and the using *ROS Actions*.  
+implementations, one using *ROS Services* and the using *ROS Actions*.
 
 ## ROS Services for Arm
 
@@ -147,6 +147,7 @@ arm operations exclusively.  These actions may be exercised at the command line
 using the sample client scripts provided in `ow_simulator/ow_lander/scripts`:
 
 ```bash
+arm_move_joint_action_client.py
 unstow_action_client.py
 guarded_move_action_client.py
 grind_action_client.py
@@ -155,44 +156,52 @@ dig_linear_action_client.py
 deliver_action_client.py
 stow_action_client.py
 ```
-
+''
 The action scripts will optionally accept arguments in the same format as the
 rosservice call above. For all arguments not specified their default value will
 be used. You can use `-h|--help` to see arguments and their defaults. Arguments
-must be specified in the order they are listed in the help message.
+must be specified in the order they are listed in the help message.  Example:
 
 `./dig_circular_action_client.py --help`
 
-### ROS Action for ARM Joint Movements
+### ArmMoveJoint
 
-In accordance to Command Unification document specifications with JPL testbed a new ROS action interface has been added. This is called ArmMoveJoint which allows an user to move any particular joint. The ROS action client accepts three arguments, Relative, Joint Index and Joint Angle. Relative is a bool argument which when set true move a particular joint from the current position to a relative position specified in Joint index and joint angle. Joint index is from 0 to 5 wiht tht the follwing Joints indices. 0:j_shou_yaw, 1:j_shou_pitch, 2:j_prox_pitch, 3:j_dist_pitch, 4:j_hand_yaw, 5:j_scoop_yaw. Joint angle is specified in Radians
+The ArmMoveJoint action commands a specfied joint to a specified
+angle, either at an absolute position or relative to its current
+position. Its action client script accepts three arguments: `relative`,
+`joint index`, and `joint angle`. `relative` is a Boolean argument which when
+true moves a particular joint from the current position to a
+relative position specified in Joint index and joint angle. Joint
+index is from 0 to 5 wiht tht the follwing Joints
+indices. 0:j_shou_yaw, 1:j_shou_pitch, 2:j_prox_pitch, 3:j_dist_pitch,
+4:j_hand_yaw, 5:j_scoop_yaw. Joint angle is specified in Radians
 
 ```bash
 ./arm_move_joint_client.py -h or help
 ```
 
-The ArmMoveJoint client can be called by the following command for default (pre-defined in the client). 
+The ArmMoveJoint client can be called by the following command for default (pre-defined in the client).
 ```bash
 ./arm_move_joint_client.py
 ```
-To move a specific joint to a  particular angle (in radians) use  : 
+To move a specific joint to a  particular angle (in radians) use  :
 ```bash
 python3 arm_move_joint_client.py False 0 0.5
 ```
 
-To move a joint to a relative position from the current position use: 
+To move a joint to a relative position from the current position use:
 ```bash
 python3 arm_move_joint_clienet.py True 0 0.5
 ```
 
-Note: Commanding the arm using this command can cause collision with the lander body and/or terrain. Some motions will be denied by the motion planner (like self collision of the arm) but not all. Use this command with extreme caution as this may break the simulation. 
+Note: Commanding the arm using this command can cause collision with the lander body and/or terrain. Some motions will be denied by the motion planner (like self collision of the arm) but not all. Use this command with extreme caution as this may break the simulation.
 
 
 ## Force Torque Sensor
 
 The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
-*distal pitch joint* (highlighted below in red):  
-<img src="media/ft_sensor_dist_pitch.png" width="300px"/>  
+*distal pitch joint* (highlighted below in red):
+<img src="media/ft_sensor_dist_pitch.png" width="300px"/>
 The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 200Hz.
 To view these readings simply execute the following command:
 
@@ -229,7 +238,7 @@ The following would set both spotlights to 50% intensity.
 
 ```
 rosservice call /lander/light right 0.5
-rosservice call /lander/light left 0.5 
+rosservice call /lander/light left 0.5
 ```
 
 ### Further Reading
