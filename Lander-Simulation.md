@@ -4,6 +4,7 @@ Table of Contents
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
   * [ROS Services for Arm](#ros-services-for-arm)
+    * [ArmMoveJoint](#arm-move-joint)
   * [ROS Actions for Arm](#ros-actions-for-arm)
   * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
@@ -156,9 +157,9 @@ dig_linear_action_client.py
 deliver_action_client.py
 stow_action_client.py
 ```
-''
+
 The action scripts will optionally accept arguments in the same format as the
-rosservice call above. For all arguments not specified their default value will
+`rosservice` call above. For all arguments not specified their default value will
 be used. You can use `-h|--help` to see arguments and their defaults. Arguments
 must be specified in the order they are listed in the help message.  Example:
 
@@ -166,36 +167,57 @@ must be specified in the order they are listed in the help message.  Example:
 
 ### ArmMoveJoint
 
-The ArmMoveJoint action commands a specfied joint to a specified
-angle, either at an absolute position or relative to its current
-position. Its action client script accepts three arguments: `relative`,
-`joint index`, and `joint angle`. `relative` is a Boolean argument which when
-true moves a particular joint from the current position to a
-relative position specified in Joint index and joint angle. Joint
-index is from 0 to 5 wiht tht the follwing Joints
-indices. 0:j_shou_yaw, 1:j_shou_pitch, 2:j_prox_pitch, 3:j_dist_pitch,
-4:j_hand_yaw, 5:j_scoop_yaw. Joint angle is specified in Radians
+The `ArmMoveJoint` action commands a specified arm joint.  Its action
+client script accepts three arguments: `relative`, `joint index`, and
+`joint angle`. `relative` is a Boolean argument which when true moves
+the joint relative to its the current position rather than an absolute
+location.  `joint index` can take values from 0 to 5 which specify arm
+joints as follows.
+
+```
+  0:j_shou_yaw
+  1:j_shou_pitch
+  2:j_prox_pitch
+  3:j_dist_pitch
+  4:j_hand_yaw
+  5:j_scoop_yaw
+```
+
+`joint angle` is the desired position of the joint given in radians.
+
+Examples:
+
+List the available options:
 
 ```bash
 ./arm_move_joint_client.py -h or help
 ```
 
-The ArmMoveJoint client can be called by the following command for default (pre-defined in the client).
+Default operation (predefined in the client script):
+
 ```bash
 ./arm_move_joint_client.py
 ```
-To move a specific joint to a  particular angle (in radians) use  :
+
+Move the shoulder yaw joint to 0.5 radians:
+
 ```bash
 python3 arm_move_joint_client.py False 0 0.5
 ```
 
-To move a joint to a relative position from the current position use:
+Move the shoulder yaw joint 0.5 radians from its current position:
+
 ```bash
 python3 arm_move_joint_clienet.py True 0 0.5
 ```
 
-Note: Commanding the arm using this command can cause collision with the lander body and/or terrain. Some motions will be denied by the motion planner (like self collision of the arm) but not all. Use this command with extreme caution as this may break the simulation.
+**Important Note**: Use of this script/action can cause the arm to
+collide with the lander body and/or the terrain. Some, but not all,
+invalid motions will be denied by the motion planner
+(e.g. self-collision of the arm).  _Use this operation with extreme
+caution as it can break the simulation._
 
+**Note**: The remaining arm actions are to be documented.
 
 ## Force Torque Sensor
 
