@@ -153,6 +153,67 @@ PLEXIL lookups and/or ROS topics on which messages are published by the simulato
     hand yaw, scoop yaw, antenna pan, antenna tilt* }. property = { *position*,
     *velocity*, *effort* }.
 
+Appendix E
+==========
+
+## Design of ow_regolith
+
+<p>
+<b>ow_regolith</b> is responsible for spawning regolith particles into the scoop
+as it digs. To accomplish this, the package makes use of multiple ROS Topics and
+Gazebo-ROS services. The interactions between ROS topics, services, and the
+various subsystems of **ow_regolith** is described in the <b>Subsystem
+Diagram</b> section. An overall architecture of the package is provided in the
+<b>Class Diagram</b> section.
+</p>
+
+### Subsystem Diagram
+
+<img src="images/ow_regolith_subsystems.png" width=600 />
+
+<p>
+The <b>regolith_node</b> sets up the ROS interface and initializes the
+<b>RegolithSpawner</b>, which is responsible for
+</p>
+
+-  maintaining the ROS interface,
+-  implementing the ROS services `/ow_regolith/spawn_regolith` and `/ow_regolith/remove_regolith`,
+-  making the appropriate method calls whenever a modification to the terrain occurs, and
+-  removing regolith from the simulation when it contacts the terrain.
+
+<p>
+<b>ModelPool</b> is initialized by <b>RegolithSpawner</b>. It sets up the
+interface with ROS-Gazebo to spawn/delete models, and apply/remove wrenches, and
+manages all regolith models spawned by <b>ow_regolith</b>.
+</p>
+
+<p>
+<b>DigStateMachine</b> is initialized by <b>RegolithSpawner</b>. It monitors the
+status of terrain modification and the orientation of the scoop to estimate the
+phase of digging that is occurring. The phases of digging are
+</p>
+
+| Dig Phase   | Description                                                                  |
+| ---         | ---                                                                          |
+| NotDigging  | The scoop is neither contacting terrain nor in a digging orientation.        |
+| Sinking     | The scoop has made contact with the terrain and is pitched downward into it. |
+| Plowing     | The scoop is level with the terrain and moving horizontally through it.      |
+| Retracting  | The scoop is pitched upward and is exiting the terrain, concluding the dig.  |
+
+<p>
+The dig phase is used to apply/remove psuedo forces on regolith particles to
+keep them in the scoop during a dig. It is also used to reset the tracked volume
+to zero at the end of each dig, so that volume is not carried over between digs.
+</p>
+
+### Class Diagram
+<p>
+For a more detailed view of the architecture of <b>ow_regolith</b> the following
+class diagram is provided.
+</p>
+
+<img src="images/ow_regolith_class.png" width=800/>
+
 --------------------------------------------------------------------------------
 
 \[Daigle2013\] M. Daigle and C. Kulkarni, “Electrochemistry based Battery

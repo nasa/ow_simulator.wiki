@@ -12,8 +12,8 @@ Table of Contents
 
 # Celestial Sphere Appearance
 
-OceanWATERS models the appearance of the celestial sphere. The apparent position
-of Jupiter, and the Sun as a function of time are represented in the
+OceanWATERS models the appearance of the celestial sphere. The apparent
+position of Jupiter, and the Sun as a function of time are represented in the
 environment, taking into account lightspeed delays.
 
 ## Planetary Ephemerides
@@ -89,13 +89,29 @@ unrealistic changes in lighting when moved.
 
 # Surface Properties
 
-Terrain is currently assumed to be a homogeneous icy material that can be ground
-up by our lander's grinder tool. There is no visual feedback when
-terrain is ground into ice tailings, which is an area for future improvement.
-The grinder will, however, form a trench in the simulation's collision model
-allowing the scoop to follow where the grinder has been. The scoop will have a
-more obvious effect on the visuals and show where ice tailings have been removed.
+<p>
+For the purpose of poking, digging, and grinding; the terrain is assumed to
+be a homogeneous icy material that can be processed into tailings by the grinder
+end-effector. There is no visual feedback when a region of the terrain is
+processed by the grinder except when an especially deep grind is performed,
+which will cause the terrain to visibly collapse in one itself. Texturing the
+terrain to appear like ice tailings following a grind is a planned future
+improvement.
+</p>
 
+<p>
+The action of the grinder on the terrain is simulated by modifying the terrain's
+collision model, which will then allow the scoop to pass through where the
+grinder has been. The action of the scoop on the terrain has a more visible
+effect as it modifies the terrain's visual model, revealing a trench as it
+passes through.
+</p>
+
+<p>
+How these systems work and their available interfaces are explained in greater
+details in [Lander-Environment Interaction]
+(https://github.com/nasa/ow_simulator/wiki/Lander---Environment-Interaction).
+</p>
 
 # Example Worlds
 
