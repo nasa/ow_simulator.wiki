@@ -31,7 +31,7 @@ detection_.
 
 The fault injection facility supports the simulation of degraded
 lander systems.  A variety of faults are _injectable_ by the user, and
-any of these could occur naturaly if lander systems were sufficiently
+any of these could occur naturaly if lander systems are sufficiently
 stressed.
 
 The fault detection facility is representative of such a component on
@@ -119,7 +119,7 @@ issued antenna command.
 
 OceanWATERS supports the injection of one kind of power fault, a
 sudden high power draw.  It provides detection of three kinds of power
-(battery) faults: low state of charge, thermal failure, and
+(battery) faults: low state-of-charge (SOC), thermal fault, and
 instantaneous capacity loss; any of these may result from a high power
 draw.
 
@@ -146,14 +146,14 @@ Using either the command line or RQT, the wattage increment can be
 dynamically adjusted while the fault is active.
 
 _**Note:** At present, the prognostics engine GSAP has an upper limit
-on wattage it can hangle, and so its power input has been capped at 30
+on wattage it can handle, and so its power input has been capped at 30
 watts.  If the total power draw is greater than 30 watts, a warning to
 this effect will be printed in the simulator's terminal._
 
 High power draw, whether or not it occurs through fault injection,
 depletes the battery's charge and causes its temperature to rise, both
 at an accelerated rate. Unless the power draw is removed (e.g. fault
-cleared) in time, either the low state of charge threshold or high
+cleared) in time, either the low SOC threshold or high
 temperature threshold (both predefined) will be reached, the battery
 will shut down, and the OceanWATERS simulation will effectively be
 over.
@@ -233,12 +233,11 @@ power drop that differentiates this fault from the low SOC fault.
 #### Thermal Failure
 
 A thermal fault indicates a rise in the battery temperature above a
-preset safety temperature threshold, which is 50 degrees Celsius in
+preset safety temperature threshold, which is 70 degrees Celsius in
 the presently modeled single-cell battery.  This threshold is such
 that _recovery_ is possible if the fault is cleared before the
 temperature is reached; the battery should gradually cool and continue
-performing.  This fault works by injecting a uniform high power load
-on the battery.
+performing normal operation.
 
 Not presently modeled is _thermal runaway_, i.e. the battery
 temperature going so high that recovery is not possible.  In the
@@ -395,17 +394,14 @@ int32 Hardware = 1
 
 # Altering and remapping telemetry
 
-In essence, fault injection alters lander telemetry, giving it a
-_faulty_ value.  In some cases, telemetry is _remapped_ such that the
-original telemetry is preserved on a "hidden" topic (used by the
-simulator).
-
-For example, when an arm fault is injected, `/joint_states` is renamed
-to `/_original/joint_states`. This 'original' topic is routed first to
-the faults node, which injects any faults to the 'new' topic
-`/joint_states`. All other nodes that previously subscribed to the
-`/joint_states` topic are now receiving the version that the faults
-node outputs.  This is further illustrated as follows.
+In essence, fault injection alters lander telemetry, giving it a "faulty" value.
+In some cases, telemetry is _remapped_ such that the original telemetry is
+preserved on a "hidden" topic (used by the simulator).  For example, when an arm
+fault is injected, `/joint_states` is renamed to `/_original/joint_states`. This
+'original' topic is routed first to the faults node, which injects any faults to
+the 'new' topic `/joint_states`. All other nodes that previously subscribed to
+the `/joint_states` topic are now receiving the version that the faults node
+outputs.  This is further illustrated as follows.
 
 Prior to fault injection:
 `Gazebo -> /joint_states (original) -> joint_state_publisher`
