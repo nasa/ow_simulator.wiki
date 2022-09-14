@@ -73,8 +73,8 @@ activities has been discontinued, and their usage is deprecated. The activities
 are summarized in the following tables.
 
 ## Table of Arm Activities
-| Arm Activities          | Description                                                                        | ROS Action Client Scripts(in `ow_lander/scripts`)  | ROS Service (deprecated) |
-| ---                     | ---                                                                                | ---                                                | ---                      |
+| Arm Activities          | Description                                                                        | ROS Action Client Scripts<br />(in `ow_lander/scripts`)  | ROS Service<br />(deprecated) |
+| :--                     | :--                                                                                | :--                                                | :--                      |
 | Deliver Sample          | Deliver samples to the Sample Transfer Dock.                                       | `deliver_action_client.py`                         | `/arm/deliver_sample`    |
 | Dig Circular            | Dig out excavated or loose material with the scoop performing a circular motion.   | `dig_circular_action_client.py`                    | `/arm/dig_circular`      |
 | Dig Linear              | Dig out excavated or loose material with the scoop performing a linear motion.     | `dig_linear_action_client.py`                      | `/arm/dig_linear`        |
@@ -85,14 +85,14 @@ are summarized in the following tables.
 | Unstow                  | Bring the arm to a default ready/safe configuration.                               | `unstow_action_client.py`                          | `/arm/unstow`            |
 
 ## Table of Mast Activities
-| Mast Activities         | Description                                                                        | ROS Action Client                   | ROS Service (deprecated) |
-| ---                     | ---                                                                                | ---                                 | ---                      |
+| Mast Activities         | Description                                                                        | ROS Action Client                   | ROS Service<br />(deprecated) |
+| :--                     | :--                                                                                | :--                                 | :--                      |
 | Antenna Pan Tilt        | Pan and tilt the antenna mast to provided positions.                               | `antenna_pan_tilt_action_client.py` | N/A                      |
 | Mast Lights             | Change the intensity of each of the lander mast lights.                            | In Development                      | `/lander/light`          |
 
 ## Table of Sample Dock Activities
-| Sample Dock Activities  | Description                                                                        | ROS Action Client                     | ROS Service (deprecated) |
-| ---                     | ---                                                                                | ---                                   | ---                      |
+| Sample Dock Activities  | Description                                                                        | ROS Action Client                     | ROS Service<br />(deprecated) |
+| :--                     | :--                                                                                | :--                                   | :--                      |
 | Sample Ingest           | Ingests sample contained inside the sample dock.                                   | `dock_ingest_sample_action_client.py` | N/A                      |
 
 # Robotic Arm
