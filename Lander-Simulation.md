@@ -4,19 +4,19 @@ Table of Contents
 * [Introduction](#introduction)
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Lander Activities](#lander-activities)
-      * [Table of Arm Activities](#table-of-arm-activities)
-      * [Table of Mast Activities](#table-of-mast-activities)
-      * [Table of Sample Dock Activities](#table-of-sample-dock-activities)
+  * [Table of Arm Activities](#table-of-arm-activities)
+  * [Table of Mast Activities](#table-of-mast-activities)
+  * [Table of Sample Dock Activities](#table-of-sample-dock-activities)
 * [Robotic Arm](#robotic-arm)
-      * [ROS Actions for Arm](#ros-actions-for-arm)
-          * [ArmMoveJoint](#arm-move-joint)
-      * [ROS Services for Arm](#ros-services-for-arm)
-      * [Force Torque Sensor](#force-torque-sensor)
+  * [ROS Actions for Arm](#ros-actions-for-arm)
+    * [ArmMoveJoint](#arm-move-joint)
+  * [ROS Services for Arm](#ros-services-for-arm)
+  * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
-      * [Lights](#lights)
-      * [Cameras](#cameras)
+  * [Lights](#lights)
+  * [Cameras](#cameras)
 * [Power System](#power-system)
-      * [Power System Node](#power-system-node)
+  * [Power System Node](#power-system-node)
 
 # Introduction
 
@@ -34,11 +34,10 @@ Lander URDF definition files are located in `ow_lander/urdf`.
 # Dynamics and Kinematic Modeling
 
 The underlying path-planning tool used in the simulator is
-[MoveIt](https://moveit.ros.org), a ROS package. MoveIt has
-several in-built motion planning algorithms. We have chosen the
-Rapidly-exploring Random Tree (RRT) algorithm for OceanWATERS.
-RRT particularly suits our specific application because the motion
-of the OceanWATERS lander arm is expected to be slow, and the
+[MoveIt](https://moveit.ros.org), a ROS package. MoveIt has several in-built motion
+planning algorithms. We have chosen the Rapidly-exploring Random Tree (RRT)
+algorithm for OceanWATERS. RRT particularly suits our specific application
+because the motion of the OceanWATERS lander arm is expected to be slow, and the
 expected component velocities are low. This means that dynamics effects would
 have a relatively low impact on the overall motion and forces. RRT\*, a
 variant of RRT achieves *asymptotic optimality*, which means that an *optimal*
@@ -225,26 +224,28 @@ and _blocking_, they do not support reactive autonomy.
 
 ## Force Torque Sensor
 
-The arm has been equipped with an F/T sensor that measures forces and torques that is applied on the
-*distal pitch joint* (highlighted below in red):
+The arm has been equipped with an F/T sensor that measures forces and torques
+that is applied on the *distal pitch joint* (highlighted below in red):
 
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>
 
-The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a default rate of 200Hz.
-To view these readings simply execute the following command:
+The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a
+default rate of 200Hz. To view these readings simply execute the following command:
 
 ```bash
 rostopic echo /ft_sensor_dist_pitch
 ```
 
-Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html) message.  All the values are expressed in reference to the child link of distal pitch joint which is _l_wrist_.
-The lander itself relies on readings of the F/T sensor when carrying some of its operations such as the guarded move activity.
+Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
+message.  All the values are expressed in reference to the child link of distal
+pitch joint which is _l_wrist_. The lander itself relies on readings of the F/T
+sensor when carrying some of its operations such as the guarded move activity.
 
-Each reading is represented as
-[geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
-message.  All the values are expressed in newton-metre with reference to the child
-link of distal pitch joint which is *l_wrist*.  The lander itself relies on readings
-of the F/T sensor when carrying some of its operations such as the guarded move activity.
+Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
+message.  All the values are expressed in newton-metre with reference to the
+child link of distal pitch joint which is *l_wrist*.  The lander itself relies
+on readings of the F/T sensor when carrying some of its operations such as the
+guarded move activity.
 
 # Mast Pan/Tilt Head
 
@@ -275,8 +276,7 @@ rosservice call /lander/light left 0.5
 ### Further Reading
 
 For a better understanding of the illumination model used for both environment
-lights and lander lights, refer to the [Illumination section]
-(https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
+lights and lander lights, refer to the [Illumination section](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
 
 ## Cameras
 
@@ -294,13 +294,13 @@ Specifically, the lander cameras are modeled after the Mars Science Laboratory
 
 The camera simulation is implemented as a Gazebo plugin, which uses a GLSL
 shader to generate the final rendered image. The plugin is used to simulate each
-of the stereo cameras on the lander.  Specifically, they are Gazebo Multicameras and
-simulate two monocular cameras that can be simultaneously triggered by either the
-left or right camera.  The plugin is also utilized by the camera in
-`gzclient`, Gazebo’s GUI. Camera and image acquisition parameters are settable via
-a number of ROS topics. Adjusting the settings on the `gzclient` camera is an easy
-way to preview what the lander will see if you make the same adjustments to its
-cameras.
+of the stereo cameras on the lander.  Specifically, they are Gazebo Multicameras
+and simulate two monocular cameras that can be simultaneously triggered by
+either the left or right camera.  The plugin is also utilized by the camera in
+`gzclient`, Gazebo’s GUI. Camera and image acquisition parameters are settable
+via a number of ROS topics. Adjusting the settings on the `gzclient` camera is
+an easy way to preview what the lander will see if you make the same adjustments
+to its cameras.
 
 <img src="media/IRGCameraSimPlugins_render_pipeline.png" />
 
@@ -312,9 +312,9 @@ performed by our camera simulation.
 
 The following ROS topics can be used to customize camera behavior. Camera
 specific parameters (`energy_conversion`, `read_noise`, `shot_noise`, and
-`adc_bits`) default to emulate MSL Mastcam-34 properties. The default exposure is
-tuned to capture a properly exposed image in daylight on Europa. Sensor gain and
-gamma default to having no effect.
+`adc_bits`) default to emulate MSL Mastcam-34 properties. The default exposure
+is tuned to capture a properly exposed image in daylight on Europa. Sensor gain
+and gamma default to having no effect.
 
 | ROS topic                                                                                             | Default Value | Units        |
 | ---                                                                                                   | ---           | ---          |
@@ -392,8 +392,7 @@ in battery-constrained situations.  The types of faults and specific
 descriptions of the scenarios they simulate can be found in the Fault Injection
 and Modeling section of this user guide.
 
-See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
-\[Daigle2013\] for additional details.
+See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and \[Daigle2013\] for additional details.
 
 ## Power System Node
 
@@ -418,9 +417,7 @@ implemented to realistically represent the power requirements of the system.
 Faults may also be injected into the node described above to simulate power
 system failures or operations in battery- constrained situations. The types of
 faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and
-Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling)
-section of the user guide.
+the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
 
 --------------------------------------------------------------------------------
 
