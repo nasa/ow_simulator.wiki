@@ -2,15 +2,19 @@ Table of Contents
 =================
 
 * [End-effector Interaction](#end-effector-interaction)
-   * [Deforming Terrain](#deforming-terrain)
-      * [Grinder Deformation of Terrain Collision Model](#grinder-deformation-of-terrain-collision-model)
-      * [Scoop Deformation of Terrain Visual Model](#scoop-deformation-of-terrain-visual-model)
-      * [ow_dynamic_terrain](#ow_dynamic_terrain)
-   * [Collecting Regolith](#collecting-regolith)
-      * [Regolith Node](#regolith-node)
-   * [Digging Feedback Forces](#digging-feedback-forces)
-      * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
-      * [Run-time Force/Torque Computation (Potential future feature)](#run-time-forcetorque-computation-potential-future-feature)
+  * [Deformation of Terrain](#deformation-of-terrain)
+    * [Grinder Deformation of Terrain Collision Model](#grinder-deformation-of-terrain-collision-model)
+    * [Scoop Deformation of Terrain Visual Model](#scoop-deformation-of-terrain-visual-model)
+    * [ow_dynamic_terrain](#ow_dynamic_terrain)
+  * [Collection of Regolith from Terrain](#collection-of-regolith-from-terrain)
+    * [Regolith Node](#regolith-node)
+  * [Force/Torque Feedback](#forcetorque-feedback)
+    * [Force/Torque of Poking](#forcetorque-of-poking)
+    * [Force/Torque of Scooping](#forcetorque-of-scooping)
+      * [BalovnevModelPlugin](#balovnevmodelplugin)
+      * [LinkForcePlugin (not ready for use)](#linkforceplugin-not-ready-for-use)
+        * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
+      * [On-the-fly Discrete Element Method (DEM) Model (potential future feature)](#on---the---fly-discrete-element-method-dem-model-potential-future-feature)
 
 In OceanWATERS, lander-environment interactions limited to the arm's
 end-effectors interacting with the terrain. At present the lander legs are
@@ -79,7 +83,7 @@ OceanWATERS simulator.
 The only scenario not yet implemented in OceanWATERS is grinding. This is a
 potential future improvement to the simulation.
 
-### Force/Torque of Poking Implementation
+### Force/Torque of Poking
 
 Poking is handled well enough by Gazebo's own physics engine, so F/T feedback
 for this scenario is available right out of the box. However, there is work to
@@ -87,7 +91,7 @@ be done to improve it's accuracy, stability, and enable representation of
 multiple different material types--each one with its own hardness--in a single
 terrain model.
 
-### Force/Torque of Scooping Implementation
+### Force/Torque of Scooping
 
 Scooping F/T feedback required integration of a model into the simulation. There
 were several models explored for this, including: the Balovnev bucket force
@@ -117,30 +121,32 @@ either the user or other systems in within OceanWATERS.
 
 #### LinkForcePlugin (not ready for use)
 
-**NOTE**: The `LinkForcePlugin` and associated lookup tables described in the following paragraphs are implemented in the code but are not integrated or available for use in the current release of OceanWATERS.
+**NOTE**: The `LinkForcePlugin` and associated lookup tables described in the
+following paragraphs are implemented in the code but are not integrated or
+available for use in the current release of OceanWATERS.
 
-Digging feedback forces are dynamic feedback on
-the scoop end-effector during a dig operation. Dynamic feedback is implemented by the
-`LinkForcePlugin`, which is a Gazebo plugin that provides force and torque
-resulting from the scooping operation as the scoop moves through granular
-material produced by the grinding operation. The torque vector is calculated
-with respect to the center of mass. The force and torque vectors are applied to
-the center of mass of the scoop. The `LinkForcePlugin` subscribes to a ROS topic
-published by the autonomy node to receive information about: material type, the
-scoop targeted bite depth, and pass number. The exact meaning of these parameters
-will be explained in the following section.
+Digging feedback forces are dynamic feedback on the scoop end-effector during a
+dig operation. Dynamic feedback is implemented by the `LinkForcePlugin`, which
+is a Gazebo plugin that provides force and torque resulting from the scooping
+operation as the scoop moves through granular material produced by the grinding
+operation. The torque vector is calculated with respect to the center of mass.
+The force and torque vectors are applied to the center of mass of the scoop.
+The `LinkForcePlugin` subscribes to a ROS topic published by the autonomy node
+to receive information about: material type, the scoop targeted bite depth, and
+pass number. The exact meaning of these parameters will be explained in the
+following section.
 
-The `LinkForcePlugin` reads a lookup table which contains numerical data on force
-and torque applied to the scoop during a trenching motion through granular
+The `LinkForcePlugin` reads a lookup table which contains numerical data on
+force and torque applied to the scoop during a trenching motion through granular
 material simulated using a Discrete Element Method (DEM) model. DEM modeling has
 been chosen to provide terrain feedback because it takes into account the
-specific end effector geometry, granular material properties, and
-environmental conditions; providing a more realistic and customizable force
-feedback characterization. DEM software is based on the modeling of physical
-interactions at a particle level, taking into account elastic forces, normal and
-rolling friction, plastic deformation of the particles and cohesion. The lookup
-table currently implemented in OceanWATERS was generated through extensive
-simulations performed using the commercial DEM software EDEM.
+specific end effector geometry, granular material properties, and environmental
+conditions; providing a more realistic and customizable force feedback
+characterization. DEM software is based on the modeling of physical interactions
+ at a particle level, taking into account elastic forces, normal and rolling
+ friction, plastic deformation of the particles and cohesion. The lookup table
+ currently implemented in OceanWATERS was generated through extensive
+ simulations performed using the commercial DEM software EDEM.
 
 Future releases of OceanWATERS may allow the user to implement customized
 terrain interaction feedback for any end-effector configuration, particle shape,
@@ -165,9 +171,7 @@ pass is over, the scoop deposits its collected material in a safe dumping zone
 away from the trench, and the next pass starts. Between two consecutive bites,
 the excavated depth increases a fixed quantity, referred to as bite depth.
 During a single pass, the scoop follows a circular motion with a rotational
-velocity of 30 deg/s. See [Appendix B]
-(https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-b) and
-\[Catanoso2020\] for additional details.
+velocity of 30 deg/s. See [Appendix B](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-b) and \[Catanoso2020\] for additional details.
 
 #### On-the-fly Discrete Element Method (DEM) Model (potential future feature)
 
@@ -183,8 +187,8 @@ later software release. This planned feature would allow users to specify:
 -   Simulation parameters typical of DEM, such as: particle size and time step
     interval.
 
-This may be accomplished by integrating the open-source DEM software
-[Yade](https://yade-dem.org/doc/) into OceanWATERS.
+This may be accomplished by integrating the open-source DEM software [Yade](https://yade-dem.org/doc/)
+into OceanWATERS.
 
 Users interested in this potential feature should be aware that computations of
 this nature are much slower than real-time. Depending on the material,
