@@ -2,11 +2,11 @@ Table of Contents
 =================
 
 * [Celestial Sphere Appearance](#celestial-sphere-appearance)
-   * [Planetary Ephemerides](#planetary-ephemerides)
-      * [Planetary Ephemeris Node](#planetary-ephemeris-node)
+  * [Planetary Ephemerides](#planetary-ephemerides)
+  * [Planetary Ephemeris Node](#planetary-ephemeris-node)
 * [Illumination](#illumination)
-   * [Direct Illumination](#direct-illumination)
-   * [Indirect Illumination](#indirect-illumination)
+  * [Direct Illumination](#direct-illumination)
+  * [Indirect Illumination](#indirect-illumination)
 * [Surface Properties](#surface-properties)
 * [Example Worlds](#example-worlds)
 
@@ -89,7 +89,6 @@ unrealistic changes in lighting when moved.
 
 # Surface Properties
 
-<p>
 For the purpose of poking, digging, and grinding; the terrain is assumed to
 be a homogeneous icy material that can be processed into tailings by the grinder
 end-effector. There is no visual feedback when a region of the terrain is
@@ -97,31 +96,29 @@ processed by the grinder except when an especially deep grind is performed,
 which will cause the terrain to visibly collapse in one itself. Texturing the
 terrain to appear like ice tailings following a grind is a planned future
 improvement.
-</p>
 
-<p>
 The action of the grinder on the terrain is simulated by modifying the terrain's
 collision model, which will then allow the scoop to pass through where the
 grinder has been. The action of the scoop on the terrain has a more visible
 effect as it modifies the terrain's visual model, revealing a trench as it
 passes through.
-</p>
 
-<p>
 How these systems work and their available interfaces are explained in greater
 details in [Lander-Environment Interaction]
 (https://github.com/nasa/ow_simulator/wiki/Lander---Environment-Interaction).
-</p>
 
 # Example Worlds
 
-The software comes with a synthesized set of Gazebo worlds that the simulator can be run against:
+The software comes with a synthesized set of Gazebo worlds that the simulator
+can be run against:
 * atacama_y1a.world: This world currently provides the best approximation to the landing site for for the europa mission
 * terminator.world: A world file with terrain and surface aspects that matches lunar environment
 * terminator_workspace.world: Same environment as terminator.world but with a flat slightly tilted workspace
 * test_dem.world: Same environment as terminator.world but with a different landscape.
 
-These example worlds are located within the [ow_europa](https://github.com/nasa/ow_europa) repository.  Conveniently, a set of matching launch files are provided that launch the simulator along with the Europa Lander properly positioned:
+These example worlds are located within the [ow_europa](https://github.com/nasa/ow_europa)
+repository.  Conveniently, a set of matching launch files are provided that
+launch the simulator along with the Europa Lander properly positioned:
 * atacama_y1a.launch
 * europa_terminator.launch
 * europa_terminator_workspace.launch
