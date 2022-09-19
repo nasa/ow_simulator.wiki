@@ -9,6 +9,7 @@ Table of Contents
    * [Power Faults](#power-faults)
      * [Injectable Power Faults](#injectable-power-faults)
        * [High Power Draw](#high-power-draw)
+       * [Custom Power Faults](#custom-power-faults)
      * [Battery shutdown](#battery-shutdown)
      * [Remaining Useful Life](#remaining-useful-life)
      * [Detectable Power Faults](#detectable-power-faults)
@@ -157,6 +158,16 @@ cleared) in time, either the low SOC threshold or high
 temperature threshold (both predefined) will be reached, the battery
 will shut down, and the OceanWATERS simulation will effectively be
 over.
+
+#### Custom Power Faults
+
+A customized power fault can be injected by specifying a _fault profile_ that
+characterizes the fault.  A fault profile is an ordered list of timestamps
+(seconds from start of simulation) with any combination of an increment to power
+(wattage)....
+
+
+is a comma-separated-values (CSV) file that s
 
 ### Battery Shutdown
 
