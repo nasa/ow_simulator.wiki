@@ -93,7 +93,7 @@ For the purpose of poking, digging, and grinding; the terrain is assumed to
 be a homogeneous icy material that can be processed into tailings by the grinder
 end-effector. There is no visual feedback when a region of the terrain is
 processed by the grinder except when an especially deep grind is performed,
-which will cause the terrain to visibly collapse in one itself. Texturing the
+which will cause the terrain to visibly collapse in on itself. Texturing the
 terrain to appear like ice tailings following a grind is a planned future
 improvement.
 
@@ -104,8 +104,7 @@ effect as it modifies the terrain's visual model, revealing a trench as it
 passes through.
 
 How these systems work and their available interfaces are explained in greater
-details in [Lander-Environment Interaction]
-(https://github.com/nasa/ow_simulator/wiki/Lander---Environment-Interaction).
+details in [Lander-Environment Interaction](https://github.com/nasa/ow_simulator/wiki/Lander---Environment-Interaction).
 
 # Example Worlds
 
