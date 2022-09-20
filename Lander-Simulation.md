@@ -48,6 +48,8 @@ and, for this reason, it is used only for planning the sample delivery and
 grinding motion, in order to have consistent solutions among different service
 calls. For the other planning services, RRTConnect is used.
 
+TODO: guarded move uses it too
+
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
 model. Arm joints are controlled by a proportional-derivative-integral (PID)
 effort-based controller. For each arm activity, planning is performed using
@@ -70,6 +72,8 @@ The different subsystems on-board the OceanWATERS lander can be commanded via
 *ROS Actions* and *ROS Services*; however, support for the ROS Service lander
 activities has been discontinued, and their usage is deprecated. The activities
 are summarized in the following tables.
+
+TODO: move all tables below introduction of lander components, remove services collumn
 
 ## Table of Arm Activities
 | Arm Activities          | Description                                                                        | ROS Action Client Scripts<br />(in `ow_lander/scripts`)  | ROS Service<br />(deprecated) |
@@ -187,6 +191,8 @@ python3 arm_move_joint_clienet.py True 1 0.5
 **Note**: The remaining arm actions are to be documented.
 
 ## ROS Services for Arm
+
+TODO: remove services section, but keep mention of lander lights service
 
 _**Note**: Control of the lander via ROS Services has been deprecated in favor
 of ROS Actions. The ROS Service versions still remain available to the user, but
