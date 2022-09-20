@@ -184,13 +184,7 @@ guarded move activity.
 
 A high gain antenna is mounted on a pan/tilt head. The antenna is designed to
 cover the full sky. It is possible to point the antenna at a particular
-direction in the sky using the pan and tilt position controller. An example to
-directly control the antenna pan and tilt is:
-
-```
-rostopic pub /ant_tilt_position_controller/command std_msgs/Float64 "data: 0.5"
-rostopic pub /ant_pan_position_controller/command std_msgs/Float64 "data: 0.5"
-```
+direction in the sky using the Antenna Pan & Tilt activity.
 
 ## Lights
 
@@ -374,10 +368,10 @@ summarized in the following tables.
 | Stop                    | Stop movement in the arm and terminate whatever activity it is executing.             | `stop_action_client.py`                         |
 
 ## Table of Mast Activities
-| Mast Activities         | Description                                             | ROS Action Client<br />(in `ow_lander/scripts`) |
-| :--                     | :--                                                     | :--                                             |
-| Antenna Pan & Tilt      | Pan and/or tilt the antenna mast to specific positions. | `antenna_pan_tilt_action_client.py`             |
-| Mast Lights             | Change the intensity of each mast light, individually.  | `light_set_intensity_action_client.py`          |
+| Mast Activities     | Description                                             | ROS Action Client<br />(in `ow_lander/scripts`) |
+| :--                 | :--                                                     | :--                                             |
+| Antenna Pan & Tilt  | Pan and/or tilt the antenna mast to specific positions. | `antenna_pan_tilt_action_client.py`             |
+| Set Light Level     | Change the intensity of each mast light individually.   | Action not yet available, instead use <br /> `rosservice call /lander/light "name: 'left' intensity: 0.0"` <br /> where `name` is either "left" or "right" and `intensity` is a value between 0.0 and 1.0. |
 
 ## Table of Sample Transfer Dock Activities
 | Sample Dock Transfer Activities | Description                                       | ROS Action Client<br />(in `ow_lander/scripts`) |
