@@ -36,29 +36,54 @@ scoop deforms the terrain's visual model.
 
 ### Grinder Deformation of Terrain Collision Model
 
-When the grinder end-effector is submerged beneath the terrain, the `ow_dynamic_terrain` package will track its pose, and modify the terrain's collision model as it moves. The modification is approximated by a circular terrain brush that affects the area around the grinder.
+When the grinder end-effector is submerged beneath the terrain, the
+`ow_dynamic_terrain` package will track its pose, and modify the terrain's
+collision model as it moves. The modification is approximated by a circular
+terrain brush that affects the area around the grinder.
 
 ### Scoop Deformation of Terrain Visual Model
 
-When scoop end-effector moves into the terrain, the `ow_dynamic_terrain`  package will track its pose, and modify the terrain's visual model as it moves. The modification is approximated by an ellipsoidal terrain brush that affects the area around the scoop.
+When scoop end-effector moves into the terrain, the `ow_dynamic_terrain`
+package will track its pose, and modify the terrain's visual model as it moves.
+The modification is approximated by an ellipsoidal terrain brush that affects
+the area around the scoop.
 
 ### ow_dynamic_terrain
 
-More about how the `ow_dynamic_terrain` package works can be find in [Dynamic Terrain](https://github.com/nasa/ow_simulator/wiki/Dynamic-Terrain).
+More about how the `ow_dynamic_terrain` package works can be find in
+[Dynamic Terrain](https://github.com/nasa/ow_simulator/wiki/Dynamic-Terrain).
 
 ## Collection of Regolith from Terrain
 
-Regolith is what we will call the granular material produced by grinding of the solid ice surface. Following a grind operation, regolith should fill the scoop as it digs through the region of terrain that was ground. 
+Regolith is what we will call the granular material produced by grinding of the
+solid ice surface. Following a grind operation, regolith should fill the scoop
+as it digs through the region of terrain that was ground.
 
 ### Regolith Node
 
-The regolith node works by listening to the `/ow_dynamic_terrain/modification_differential/visual` topic, which publishes a differential image showing how terrain has been modified by the `ow_dynamic_terrain` package each time a modification takes place. This image is used to estimate the volume of material subtracted from the terrain as a result of the modification. Each time a volume threshold is reached, a regolith model is spawned just above the tip of the scoop, and is pushed into the rear of the scoop by a minimal force which is removed upon completion of a dig action. The regolith spawned by a dig operation will remain in the simulation world until it either collides with the terrain model or is ingested by the sample dock by calling **Dock Ingest Sample** ROS Action.
+The regolith node works by listening to the
+`/ow_dynamic_terrain/modification_differential/visual` topic, which publishes a
+differential image showing how terrain has been modified by the
+`ow_dynamic_terrain` package each time a modification takes place. This image is
+used to estimate the volume of material subtracted from the terrain as a result
+of the modification. Each time a volume threshold is reached, a regolith model
+is spawned just above the tip of the scoop, and is pushed into the rear of the
+scoop by a minimal force which is removed upon completion of a dig action. The
+regolith spawned by a dig operation will remain in the simulation world until
+it either collides with the terrain model or is ingested by the sample dock by
+calling **Sample Ingest** ROS Action.
 
-Regolith spawning can be disabled. To do so, set the `sim_regolith` argument to `false` when launching any of the supported launch files provided with the project. For example, the following command will launch the `atacama_y1a` world with the regolith node disabled.
+Regolith spawning can be disabled. To do so, set the `sim_regolith` argument to
+`false` when launching any of the supported launch files provided with the
+project. For example, the following command will launch the `atacama_y1a` world
+with the regolith node disabled.
 
 `roslaunch ow atacama_y1a.launch sim_regolith:=false`
 
-See the README.md located in the `ow_regolith` package for more information, including caveats and how to change the volume threshold and regolith model. Or for an in-depth explanation the node's architecture, refer to the [Appendix E](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-e).
+See the README.md located in the `ow_regolith` package for more information,
+including caveats and how to change the volume threshold and regolith model. Or
+for an in-depth explanation the node's architecture, refer to the
+[Appendix E](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-e).
 
 ## Force/Torque Feedback
 
@@ -112,7 +137,8 @@ is averaged to compute an average depth of the scoop, which acts as input to the
 Balovnev bucket force model to produce two orthogonal forces: the horizontal
 force which is oriented in the direction of scoop's motion, and the vertical
 force which is oriented up-and-down in the scoop reference frame. These two
-forces are applied to the scoop model using Gazebo's [Link API](https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1physics_1_1Link.html).
+forces are applied to the scoop model using Gazebo's
+[Link API](https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1physics_1_1Link.html).
 
 The Balovnev bucket force model takes into account material properties of what
 is being scooped, geometry of scoop, and gravity. Presently these parameters are
@@ -171,7 +197,9 @@ pass is over, the scoop deposits its collected material in a safe dumping zone
 away from the trench, and the next pass starts. Between two consecutive bites,
 the excavated depth increases a fixed quantity, referred to as bite depth.
 During a single pass, the scoop follows a circular motion with a rotational
-velocity of 30 deg/s. See [Appendix B](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-b) and \[Catanoso2020\] for additional details.
+velocity of 30 deg/s. See
+[Appendix B](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-b)
+and \[Catanoso2020\] for additional details.
 
 #### On-the-fly Discrete Element Method (DEM) Model (potential future feature)
 
@@ -187,8 +215,8 @@ later software release. This planned feature would allow users to specify:
 -   Simulation parameters typical of DEM, such as: particle size and time step
     interval.
 
-This may be accomplished by integrating the open-source DEM software [Yade](https://yade-dem.org/doc/)
-into OceanWATERS.
+This may be accomplished by integrating the open-source DEM software
+[Yade](https://yade-dem.org/doc/) into OceanWATERS.
 
 Users interested in this potential feature should be aware that computations of
 this nature are much slower than real-time. Depending on the material,
@@ -209,7 +237,6 @@ This provides the user with a high level of flexibility in catering the
 simulation to their specific use case. The parameters would be utilized to
 create a wrapper for the use case that interacts with the Yade API to generate
 simulation results.
-
 
 --------------------------------------------------------------------------------
 
