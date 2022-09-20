@@ -2,12 +2,14 @@ Table of Contents
 =================
 
 * [Appendix A](#appendix-a)
-   * [Prognostics Architecture](#prognostics-architecture)
+  * [Prognostics Architecture](#prognostics-architecture)
 * [Appendix B](#appendix-b)
-   * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
+  * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
 * [Appendix C](#appendix-c)
 * [Appendix D](#appendix-d)
-   * [Lander Command and Telemetry Dictionary](#lander-command-and-telemetry-dictionary)
+  * [Lander Command and Telemetry Dictionary](#lander-command-and-telemetry-dictionary)
+
+TODO: Put appendix title in section title
 
 Appendix A
 ==========
@@ -113,6 +115,7 @@ characterization and scoop configuration.
 
 Appendix C
 ==========
+TODO: remove this section and renumber other appendices
 
 Deleted.  Detailed PLEXIL installation instructions may be found in
 [oceanwaters/doc/setup_dev_env.md](oceanwaters/doc/setup_dev_env.md).
