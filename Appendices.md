@@ -1,20 +1,13 @@
 Table of Contents
 =================
 
-* [Appendix A](#appendix-a)
-  * [Prognostics Architecture](#prognostics-architecture)
-* [Appendix B](#appendix-b)
-  * [Precomputed Robotic Arm Force/Torque Tables](#precomputed-robotic-arm-forcetorque-tables)
-* [Appendix C](#appendix-c)
-* [Appendix D](#appendix-d)
-  * [Lander Command and Telemetry Dictionary](#lander-command-and-telemetry-dictionary)
+* [Appendix A - Prognostics Architecture](#appendix-a---prognostics-architecture)
+* [Appendix B - Precomputed Robotic Arm Force/Torque Tables](#appendix-b---precomputed-robotic-arm-forcetorque-tables)
+* [Appendix C - Design of ow_regolith](#appendix-d-design-of-ow_regolith)
+* [Appendix D - Lander Telemetry Dictionary](#appendix-d---lander-telemetry-dictionary)
 
-TODO: Put appendix title in section title
-
-Appendix A
+Appendix A - Prognostics Architecture
 ==========
-
-## Prognostics Architecture
 
 The goal for a prognostics implementation is to predict accurately the
 occurrence of a defined event E with respect to the states, parameters, and
@@ -59,10 +52,8 @@ prediction times k~P~. Full details of the model are available in
 *Prognostics Architecture*
 
 
-Appendix B
+Appendix B - Precomputed Robotic Arm Force/Torque Tables
 ==========
-
-## Precomputed Robotic Arm Force/Torque Tables
 
 The force/torque lookup table is a .csv file. Columns 1 to 4 contain values of
 parameters that influence the terrain dynamic response. Columns 5 to 7 provide
@@ -112,57 +103,8 @@ The provided lookup table allows for a very accurate simulation of the
 interaction between scoop and terrain when the given environment
 characterization and scoop configuration.
 
-
-Appendix C
+Appendix C - Design of ow_regolith
 ==========
-TODO: remove this section and renumber other appendices
-
-Deleted.  Detailed PLEXIL installation instructions may be found in
-[oceanwaters/doc/setup_dev_env.md](oceanwaters/doc/setup_dev_env.md).
-
-Appendix D
-==========
-
-## Lander Command and Telemetry Dictionary
-
-The following table lists the available lander operations and their associated
-PLEXIL command, ROS Service, and ROS Action.  Where no service or action exists,
-the ROS topic by which the operation is commanded is given.
-
-| **Component** | **Operation**   | **PLEXIL Command** | **ROS Service**              | **ROS Action** | **ROS Topic**                           |
-|---------------|-----------------|--------------------|------------------------------|----------------|-----------------------------------------|
-| Antenna       | Pan             | `pan_antenna`       | N/A                         | N/A            | `/ant_pan_position_controller/command`  |
-| Antenna       | Tilt            | `tilt_antenna`      | N/A                         | N/A            | `/ant_tilt_position_controller/command` |
-| Arm           | Guarded Move    | `guarded_move`      | `ow_lander::GuardedMove`    | `ow_lander::GuardedMoveAction` | N/A                                     |
-| Arm           | Linear Trench   | `dig_linear`        | `ow_lander::DigLinear`      | `ow_lander::DigLinearAction` | N/A                                     |
-| Arm           | Circular Trench | `dig_circular`      | `ow_lander::DigCircular`    | `ow_lander::DigCircularAction` | N/A                                     |
-| Arm           | Stow            | `stow`              | `ow_lander::Stow`           | `ow_lander::StowAction`    | N/A                                     |
-| Arm           | Unstow          | `unstow`            | `ow_lander::Unstow`         | `ow_lander::UnstowAction` | N/A                                     |
-| Arm           | Grind           | `grind`             | `ow_lander::Grind`          | `ow_lander::GrindAction` | N/A                                     |
-| Arm           | Deliver Sample  | `deliver_sample`    | `ow_lander::Deliver` | `ow_lander::DeliverAction`| N/A                                     |
-| Camera        | Take Picture    | `take_picture`      | N/A                         | N/A | `/StereoCamera/left/image_trigger`      |
-
-The following table lists the available lander telemetries and their associated
-PLEXIL lookups and/or ROS topics on which messages are published by the
-simulator.
-
-| **Component** | **Telemetry**                 | **PLEXIL Lookup**             | **ROS Topics**                         |
-|---------------|-------------------------------|-------------------------------|----------------------------------------|
-| Antenna       | Pan Angle <br> Pan Velocity   | `PanDegrees` <br> `PanVelocity`   | `/ant_pan_position_controller/state joint_states`                  |
-| Antenna       | Tilt Angle <br> Tilt Velocity | TiltDegrees <br> TiltVelocity | `/ant_tilt_position_controller/state/joint_states`                          |
-| Arm           | *joint \* property*<sup>1</sup> (cartesian product) | N/A   | `/joint_states`    |
-| Camera        | Raw Image                | `ImageReceived` (boolean indicating receipt) | `/StereoCamera/left/image_raw`          |
-
---------------------------------------------------------------------------------
-
-1. joint = { *shoulder yaw, shoulder pitch, proximal pitch, distal pitch,
-    hand yaw, scoop yaw, antenna pan, antenna tilt* }. property = { *position*,
-    *velocity*, *effort* }.
-
-Appendix E
-==========
-
-## Design of ow_regolith
 
 **ow_regolith** is responsible for spawning regolith particles into the scoop
 as it digs. To accomplish this, the package makes use of multiple ROS Topics and
@@ -171,7 +113,7 @@ various subsystems of **ow_regolith** is described in the **Subsystem
 Diagram** section. An overall architecture of the package is provided in the
 **Class Diagram** section.
 
-### Subsystem Diagram
+## Subsystem Diagram
 
 <img src="images/ow_regolith_subsystems.png" width=600 />
 
@@ -202,13 +144,26 @@ The dig phase is used to apply/remove psuedo forces on regolith particles to
 keep them in the scoop during a dig. It is also used to reset the tracked volume
 to zero at the end of each dig, so that volume is not carried over between digs.
 
-### Class Diagram
+## Class Diagram
 
 For a more detailed view of the architecture of **ow_regolith** the following
 class diagram is provided.
 
-
 <img src="images/ow_regolith_class.png" width=800/>
+
+Appendix D - Lander Telemetry Dictionary
+==========
+
+The following table lists the available lander telemetries and their associated
+PLEXIL lookups and/or ROS topics on which messages are published by the
+simulator.
+
+| **Component** | **Telemetry**                 | **PLEXIL Lookup**             | **ROS Topics**                         |
+|---------------|-------------------------------|-------------------------------|----------------------------------------|
+| Antenna       | Pan Angle <br> Pan Velocity   | `PanDegrees` <br> `PanVelocity`   | `/ant_pan_position_controller/state joint_states`                  |
+| Antenna       | Tilt Angle <br> Tilt Velocity | TiltDegrees <br> TiltVelocity | `/ant_tilt_position_controller/state/joint_states`                          |
+| Arm           | *joint \* property*<sup>1</sup> (cartesian product) | N/A   | `/joint_states`    |
+| Camera        | Raw Image                | `ImageReceived` (boolean indicating receipt) | `/StereoCamera/left/image_raw`          |
 
 --------------------------------------------------------------------------------
 
