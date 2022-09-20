@@ -31,7 +31,7 @@ detection_.
 
 The fault injection facility supports the simulation of degraded
 lander systems.  A variety of faults are _injectable_ by the user, and
-any of these could occur naturaly if lander systems are sufficiently
+any of these could occur naturally if lander systems are sufficiently
 stressed.
 
 The fault detection facility is representative of such a component on
@@ -89,7 +89,7 @@ cleared.
 
 There is an option applicable to all joint lock failure faults that
 allows the arm to continue moving even when a joint is locked.
-Specificaly, all joints except for the locked joint(s) will continue
+Specifically, all joints except for the locked joint(s) will continue
 moving if the arm is already in motion when the fault(s) are injected.
 The flag to set this behavior is:
 
@@ -225,7 +225,7 @@ result in a multi-cell battery if one of the parallel banks of the
 battery pack were disconnected due to a connection failure.
 
 This fault's effect on the `/power_system_node/state_of_charge`
-telemetry is examplified by the following plot.  It is the sudden
+telemetry is exemplified by the following plot.  It is the sudden
 power drop that differentiates this fault from the low SOC fault.
 
 ![](./media/Instantaneous_Capacity_Loss_Fault.jpg)
