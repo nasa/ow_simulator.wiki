@@ -45,8 +45,8 @@ to systems with simple dynamics, as it relies on the ability to connect any pair
 of states with an optimal trajectory. RRT\* is more computationally intensive
 and, for this reason, it is used only for planning the sample delivery,
 grinding, and guarded move trajectories in order to have consistent solutions
-among different service calls. For the other planning services, RRTConnect is
-used.
+among different action calls. For all other motion planning activities,
+RRTConnect is used.
 
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
 model. Arm joints are controlled by a proportional-derivative-integral (PID)
