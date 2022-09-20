@@ -3,20 +3,19 @@ Table of Contents
 
 * [Introduction](#introduction)
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
-* [Lander Activities](#lander-activities)
-  * [Table of Arm Activities](#table-of-arm-activities)
-  * [Table of Mast Activities](#table-of-mast-activities)
-  * [Table of Sample Dock Activities](#table-of-sample-dock-activities)
 * [Robotic Arm](#robotic-arm)
   * [ROS Actions for Arm](#ros-actions-for-arm)
     * [ArmMoveJoint](#arm-move-joint)
-  * [ROS Services for Arm](#ros-services-for-arm)
   * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
   * [Lights](#lights)
   * [Cameras](#cameras)
 * [Power System](#power-system)
   * [Power System Node](#power-system-node)
+* [Tables of Lander Activities](#tables-of-lander-activities)
+  * [Table of Arm Activities](#table-of-arm-activities)
+  * [Table of Mast Activities](#table-of-mast-activities)
+  * [Table of Sample Dock Activities](#table-of-sample-dock-activities)
 
 # Introduction
 
@@ -34,9 +33,9 @@ Lander URDF definition files are located in `ow_lander/urdf`.
 # Dynamics and Kinematic Modeling
 
 The underlying path-planning tool used in the simulator is
-[MoveIt](https://moveit.ros.org), a ROS package. MoveIt has several in-built motion
-planning algorithms. We have chosen the Rapidly-exploring Random Tree (RRT)
-algorithm for OceanWATERS. RRT particularly suits our specific application
+[MoveIt](https://moveit.ros.org), a ROS package. MoveIt has several in-built
+motion planning algorithms. We have chosen the Rapidly-exploring Random Tree
+(RRT) algorithm for OceanWATERS. RRT particularly suits our specific application
 because the motion of the OceanWATERS lander arm is expected to be slow, and the
 expected component velocities are low. This means that dynamics effects would
 have a relatively low impact on the overall motion and forces. RRT\*, a
@@ -44,11 +43,10 @@ variant of RRT achieves *asymptotic optimality*, which means that an *optimal*
 solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
 of states with an optimal trajectory. RRT\* is more computationally intensive
-and, for this reason, it is used only for planning the sample delivery and
-grinding motion, in order to have consistent solutions among different service
-calls. For the other planning services, RRTConnect is used.
-
-TODO: guarded move uses it too
+and, for this reason, it is used only for planning the sample delivery,
+grinding, and guarded move trajectories in order to have consistent solutions
+among different service calls. For the other planning services, RRTConnect is
+used.
 
 The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
 model. Arm joints are controlled by a proportional-derivative-integral (PID)
@@ -66,38 +64,6 @@ model to avoid interference with the lander body parts, as well as the masses
 and inertia of the rigid links. When executing a trajectory, Gazebo simulates
 both the kinematics and dynamics of the arm using Open Dynamics Engine (ODE).
 
-# Lander Activities
-
-The different subsystems on-board the OceanWATERS lander can be commanded via
-*ROS Actions* and *ROS Services*; however, support for the ROS Service lander
-activities has been discontinued, and their usage is deprecated. The activities
-are summarized in the following tables.
-
-TODO: move all tables below introduction of lander components, remove services collumn
-
-## Table of Arm Activities
-| Arm Activities          | Description                                                                        | ROS Action Client Scripts<br />(in `ow_lander/scripts`)  | ROS Service<br />(deprecated) |
-| :--                     | :--                                                                                | :--                                                | :--                      |
-| Deliver Sample          | Deliver samples to the Sample Transfer Dock.                                       | `deliver_action_client.py`                         | `/arm/deliver_sample`    |
-| Dig Circular            | Dig out excavated or loose material with the scoop performing a circular motion.   | `dig_circular_action_client.py`                    | `/arm/dig_circular`      |
-| Dig Linear              | Dig out excavated or loose material with the scoop performing a linear motion.     | `dig_linear_action_client.py`                      | `/arm/dig_linear`        |
-| Discard Sample          | Discard tailing.                                                                   | `grind_action_client.py`                           | `/arm/grind`             |
-| Grind                   | Use excavation tool (grinder) to grind hard ice and create a trench.               | `guarded_move_action_client.py`                    | `/arm/guarded_move`      |
-| Guarded Move            | Motion to detect ground near the lander.                                           | `stop_action_client.py`                            | `/arm/stop`              |
-| Stow                    | Bring the arm to a stowed configuration that does not consume any power.           | `stow_action_client.py`                            | `/arm/stow`              |
-| Unstow                  | Bring the arm to a default ready/safe configuration.                               | `unstow_action_client.py`                          | `/arm/unstow`            |
-
-## Table of Mast Activities
-| Mast Activities         | Description                                                                        | ROS Action Client                   | ROS Service<br />(deprecated) |
-| :--                     | :--                                                                                | :--                                 | :--                      |
-| Antenna Pan Tilt        | Pan and tilt the antenna mast to provided positions.                               | `antenna_pan_tilt_action_client.py` | N/A                      |
-| Mast Lights             | Change the intensity of each of the lander mast lights.                            | In Development                      | `/lander/light`          |
-
-## Table of Sample Dock Activities
-| Sample Dock Activities  | Description                                                                        | ROS Action Client                     | ROS Service<br />(deprecated) |
-| :--                     | :--                                                                                | :--                                   | :--                      |
-| Sample Ingest           | Ingests sample contained inside the sample dock.                                   | `dock_ingest_sample_action_client.py` | N/A                      |
-
 # Robotic Arm
 
 The OceanWATERS lander arm is designed to acquire icy subsurface samples near
@@ -110,7 +76,7 @@ solid icy materials at depths greater than 10 cm. The sample collection
 tool, modeled after the Phoenix Mars Lander Robotic Arm (PML RA) scoop, is
 responsible for removing unwanted excavated trench material or loose surface
 material, collecting samples at a target depth, and transferring those samples
-to the Sample Transfer Dock (see Figure 3).
+to the Sample Transfer Dock (see Figure 1).
 
 <img src="media/lander_links.jpg"/>
 
@@ -125,24 +91,21 @@ the simulation, although it could be considered to rotate about its longitudinal
 axis.
 
 The arm can be programmed to move the end-effectors along particular directions
-and orientations to excavate and acquire samples. All arm operations can be seen
-listed above in the [Table of Arm Activities](#table-of-arm-activities).
-
-The arm motion planning for each arm activity currently has two implementations,
-one using _ROS Services_ and the using _ROS Actions_. However, Support for ROS
-arm services has been deprecated, and will no longer receive support, so using
-their _ROS Action_ counterparts is encouraged.
+and orientations to excavate and acquire samples. All arm activities are listed
+in [Table of Arm Activities](#table-of-arm-activities).
 
 ## ROS Actions for Arm
 
-With ROS actions one can dynamically interact with the arm while performing any
-of the above mentioned tasks and also receive real-time feedback about the
-end-effector's position. The
-[autonomy package](https://github.com/nasa/ow_autonomy) uses the ROS Action
-versions of arm operations exclusively. These actions may be exercised at the
-command line using the sample client scripts provided in `ow_lander/scripts`.
+Arm activities are called via their _ROS Actions_ interface. With ROS actions
+one can command the arm without blocking and receive real-time feedback about
+the end-effector's position. The
+[autonomy package](https://github.com/nasa/ow_autonomy) implements its PLEXIL
+commands using the very same ROS Action interface, and third-party autonomy
+modules may do the same.
 
-You can use `-h|--help` to see arguments and their defaults. For example:
+ROS actions may be called from the command line using the action client scripts
+provided in `ow_lander/scripts`. The flags `-h|--help` will reveal their
+arguments and associated default values. For example:
 ```
 ./dig_circular_action_client.py --help
 ```
@@ -190,53 +153,17 @@ python3 arm_move_joint_clienet.py True 1 0.5
 
 **Note**: The remaining arm actions are to be documented.
 
-## ROS Services for Arm
-
-TODO: remove services section, but keep mention of lander lights service
-
-_**Note**: Control of the lander via ROS Services has been deprecated in favor
-of ROS Actions. The ROS Service versions still remain available to the user, but
-will no longer be supported. It is encouraged that the user switch their use
-case(s) to ROS Actions at their earliest convenience._
-
-While the OceanWATERS simulation is running, arm services can be listed with:
-
-`rosservice list /arm`
-
-and their arguments can be displayed using the `args` command. For example, to
-display the arguments for the service `/arm/grind` call
-
-`rosservice args /arm/grind`
-
-While MoveIt provides solution to the planning problem, the definition of the
-problem is done using the ROS Python API. Python scripts are written and stored
-in the ow_lander>config folder. Every time a service is called, the
-corresponding script runs and provides MoveIt with the motion planning problem
-to be solved.
-
-The ROS services have specific parameters to be set in their message fields.
-The meaning of these message fields is specified in each of the .srv files, as
-line comments, in the ow_lander>srv folder.
-
-There are two ways to call the ROS services:
-* from RQT>Service Caller by selecting the desired service from the menu and specifying the message fields value, or
-* from terminal by with the `rosservice call` command. For instance, for dig_circular, a feasible command is:
-
-`rosservice call /arm/dig_circular True 0 0 0 0 0 False`
-
-These ROS Services are useful for interactively testing, observing, and
-demonstrating the arm operations, but because they are inherently synchronous
-and _blocking_, they do not support reactive autonomy.
-
 ## Force Torque Sensor
-
-The arm has been equipped with an F/T sensor that measures forces and torques
-that is applied on the *distal pitch joint* (highlighted below in red):
 
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>
 
-The F/T sensor publishes its readings on the `/ft_sensor_dist_pitch` topic at a
-default rate of 200Hz. To view these readings simply execute the following command:
+**Figure 2**. *The lander model with the distal pitch joint highlighted in red.*
+
+The arm has been equipped with an F/T sensor that measures forces and torques
+that are applied on the *distal pitch joint*. The location of this joint can
+be seen in **Figure 2**. The F/T sensor publishes its readings on the
+`/ft_sensor_dist_pitch` topic at a default rate of 200Hz. To view these readings
+simply execute the following command:
 
 ```bash
 rostopic echo /ft_sensor_dist_pitch
@@ -310,7 +237,7 @@ to its cameras.
 
 <img src="media/IRGCameraSimPlugins_render_pipeline.png" />
 
-*Camera image acquisition pipeline model.*
+**Figure 3**. *Camera image acquisition pipeline model.*
 
 The various steps involved in producing the final rendered camera image are
 illustrated in Figure 3. The circles between the rectangles represent the steps
@@ -424,6 +351,38 @@ Faults may also be injected into the node described above to simulate power
 system failures or operations in battery- constrained situations. The types of
 faults and specific descriptions to the scenarios they simulate can be found in
 the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
+
+# Tables of Lander Activities
+
+The different subsystems on-board the OceanWATERS lander can be commanded via
+*ROS Actions*. The activities and their associated action client scripts are
+summarized in the following tables.
+
+## Table of Arm Activities
+| Arm Activities          | Description                                                                           | ROS Action Client<br />(in `ow_lander/scripts`) |
+| :--                     | :--                                                                                   | :--                                             |
+| Stow                    | Bring the arm to a stowed configuration that consumes minimal power to maintain.      | `stow_action_client.py`                         |
+| Unstow                  | Bring the arm to a safe configuration from which it is ready to perform any activity. | `unstow_action_client.py`                       |
+| Guarded Move            | Poke the ground to determine surface positions.                                       | `guarded_move_action_client.py`                 |
+| Grind                   | Use the excavation tool (grinder) to grind a trench out of hard material.             | `grind_action_client.py`                        |
+| Dig Circular            | Dig out excavated or loose material with the scoop performing a circular motion.      | `dig_circular_action_client.py`                 |
+| Dig Linear              | Dig out excavated or loose material with the scoop performing a linear motion.        | `dig_linear_action_client.py`                   |
+| Deliver                 | Deliver contents of the scoop to the Sample Transfer Dock.                            | `deliver_action_client.py`                      |
+| Discard                 | Discard contents of the scoop somewhere above the terrain.                            | `discard_action_client.py`                      |
+| Move Joint              | Move a single joint of the arm to a specified position or by a relative amount.       | `arm_move_joint_client.py`                      |
+| Move Joints             | Move all joints of the arm to specified positions or by relative amounts.             | `arm_move_joints_client.py`                     |
+| Stop                    | Stop movement in the arm and terminate whatever activity it is executing.             | `stop_action_client.py`                         |
+
+## Table of Mast Activities
+| Mast Activities         | Description                                             | ROS Action Client<br />(in `ow_lander/scripts`) |
+| :--                     | :--                                                     | :--                                             |
+| Antenna Pan & Tilt      | Pan and/or tilt the antenna mast to specific positions. | `antenna_pan_tilt_action_client.py`             |
+| Mast Lights             | Change the intensity of each mast light, individually.  | `light_set_intensity_action_client.py`          |
+
+## Table of Sample Transfer Dock Activities
+| Sample Dock Transfer Activities | Description                                       | ROS Action Client<br />(in `ow_lander/scripts`) |
+| :--                             | :--                                               | :--                                             |
+| Sample Ingest                   | Ingests sample contained inside the sample dock.  | `dock_ingest_sample_action_client.py`           |
 
 --------------------------------------------------------------------------------
 
