@@ -8,7 +8,7 @@ Table of Contents
   * [Battery Remaining Useful Life](#battery-remaining-useful-life)
   * [No motion plan found](#no-motion-plan-found)
   * [Guarded Move failures](#guarded-move-failures)
-  * [Scoop yaw fault during `DigLinear`](#dig-linear-arm-faults)
+  * [Scoop yaw fault during `DigLinear`](#scoop-yaw-fault-during-diglinear)
   * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
   * [Startup errors and warnings](#startup-errors-and-warnings)
@@ -23,8 +23,7 @@ Table of Contents
 Whenever a sufficiently high current draw is induced, typically through
 injecting a power fault, the value of the telemetry
 `/power_system_node/remaining_useful_life` will drop to 0 within a few readings.
-This is a long-standing bug that is being investigated at the time of Release
-10.
+A fix for this problem is in the works at the time of this writing.
 
 ### No motion plan found
 
