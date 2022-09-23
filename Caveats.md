@@ -8,7 +8,7 @@ Table of Contents
   * [Battery Remaining Useful Life](#battery-remaining-useful-life)
   * [No motion plan found](#no-motion-plan-found)
   * [Guarded Move failures](#guarded-move-failures)
-	* [Scoop yaw fault during `DigLinear`](#dig-linear-arm-faults)
+  * [Scoop yaw fault during `DigLinear`](#dig-linear-arm-faults)
   * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
   * [Startup errors and warnings](#startup-errors-and-warnings)
