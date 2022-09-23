@@ -9,7 +9,6 @@ Table of Contents
   * [No motion plan found](#no-motion-plan-found)
   * [Guarded Move failures](#guarded-move-failures)
 	* [Scoop yaw fault during `DigLinear`](#dig-linear-arm-faults)
-  * [Warning Messages when Scoop Carries Sample](#warning-messages-when-scoop-carries-sample)
   * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
   * [Startup errors and warnings](#startup-errors-and-warnings)
@@ -68,12 +67,6 @@ the arm may not stop, and the scoop will plow into the terrain sideways.  A
 solution is being sought at the time of this writing.
 
 
-### Warning Messages when Scoop Carries Sample
-
-When particles are carried in the scoop, the console will be flooded with the following message.
-
-```ODE Message 3: LCP internal error, s <= 0```
-
 ### Antenna errors
 
 The following kind of error occasionally appears in the executive terminal
@@ -96,7 +89,7 @@ started.  They are spurious and have to do with initialization order.
 
 ### Startup errors and warnings
 
-The following errors and warnings (listed in arbitrary order) sometimes occur
+The following errors and warnings (listed in arbitrary order) typically occur
 when the simulator is starting.  They may be safely ignored unless they occur
 excessively.
 
@@ -119,6 +112,10 @@ Error [Element.cc:702] Missing element description for [param]
 [ERROR] [1600978213.763400607, 1916524801.987499952]: CelestialBodyPlugin::OnUpdate - "jupiter" passed to lookupTransform argument source_frame does not exist.
 
 ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
+
+```ODE Message 3: LCP internal error, s <= 0```
+(This one is henceforth suppressed because it can occur throughout the
+simulation whenever there is a collision).
 ```
 
 ### Misc errors and warnings
