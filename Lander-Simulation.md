@@ -110,13 +110,14 @@ arguments and associated default values. For example:
 ./dig_circular_action_client.py --help
 ```
 Arguments must be specified in the order they are listed in the help message.
-For all arguments not specified their default value will be used.
+For all arguments not specified their default value will be used. The following ROS actions have 
+been implemented in our simulation. 
 
 
 ### Stow
 
-The lander starts in the default Stowed position. This is the  configuration that consumes minimal power to maintain
-the arm. To bring the arm to a stowed position from any postion use: 
+The lander starts in the default "Stowed" position. This is the  configuration that consumes minimal power to maintain
+the arm in that position. To bring the arm to a stowed position from any other position use: 
 ```
 ./stow_action_client.py
 ```
@@ -124,8 +125,8 @@ the arm. To bring the arm to a stowed position from any postion use:
 
 ### Unstow
 
-The Unstow command brings the arm to a safe configuration from which it is ready to perform any activity fro the stowed position.
-Use the following command to use this feature.  
+The Unstow command brings the arm to a safe configuration from which it is ready to perform any activity from any position.
+Typically use this command before using the arm for any other operation. Use the following command to use this feature.  
 ```
 ./unstow_action_client.py`
 ```
@@ -133,17 +134,17 @@ Use the following command to use this feature.
 ### Guarded Move
 
 Guarded move operation is used to detect the ground through arm motions. The arm is moved slowly near the ground and the the force torque 
-sensor readings are used to detect the ground postion. The default postion can be used by the following command. 
+sensor readings are used to detect the ground position. Ground detection at the default position can be used by the following command. 
 
 ```
 ./guarded_move_action_client.py
 ```
-The Guarded move command outputs the postion of the ground.
+The Guarded move command outputs the position of the ground. The Guarded move can be used at different location to 
 
 ### Grind
 
 A grinder is used as an excavation tool to trench hard materials before scoop can sample from the ground. 
-The default grind peration can be run using: 
+The default grind operation can be run using: 
 
 ```
 ./grind_action_client.py
@@ -152,26 +153,29 @@ The default grind peration can be run using:
 ### Dig Circular
 
 After a grinding motion the scoop end effector can be used  to dig out excavated or loose material. The scoop 
-can perform circular motion at a particular postion using the dig circular client. 
+can perform circular motion at a particular position using the dig circular client. 
 ```
 ./dig_circular_action_client.py
 ```
 
 ### Dig Linear
-Dig out excavated or loose material with the scoop performing a linear motion.
+Dig out excavated or loose material with the scoop performing a circular motion to dig in the ground followed by a linear motion.
+This motion should also be performed after a Grind operation at the site. Default usage:
 ```
 ./dig_linear_action_client.py
 ```
 
 ### Deliver
 
-Deliver contents of the scoop to the Sample Transfer Dock. 
+After scoop has collected samples either through Dig Linear or Dig Circular operations, Deliver 
+actions transfers the contents of the scoop to the Sample Transfer Dock. Use: 
 ```
 deliver_action_client.py
 ```
 
 ### Discard
-Discard contents of the scoop somewhere above the terrain.
+Instead of Delivering the samples, some samples can be discarded as dell. Discard action moves the 
+contents of the scoop somewhere above the terrain. Use:
 ```
 ./discard_action_client.py
 ```
@@ -215,14 +219,12 @@ Move the shoulder pitch joint 0.5 radians from its current position:
 ```
 ### ArmMoveJoints 
 
-
-
 The `ArmMoveJoints` action commands all arm joints together.  Its action
 client script accepts two arguments: `relative` and
 `joint angles`. `relative` is a Boolean argument which when true moves
 the joints relative to its the current positions rather than an absolute
 location.  `joint angles`  is the desired position of the joints given in radians
-and the index corresponds to  to 5 in the follwing order.
+and the index corresponds to 1 to 5 in the following order.
 
 ```
   0:j_shou_yaw
@@ -231,6 +233,21 @@ and the index corresponds to  to 5 in the follwing order.
   3:j_dist_pitch
   4:j_hand_yaw
   5:j_scoop_yaw
+```
+
+Example usage:
+
+```bash
+./arm_move_joints_client.py false 0.1 0.1 0.1 0.1 0.1 0.1
+```
+
+### Stop
+
+At any stage of arm movement or planning the arm motion can be stopped by the Stop client, 
+Use:
+
+```
+./stop_action_client.py
 ```
 
 ## Force Torque Sensor
