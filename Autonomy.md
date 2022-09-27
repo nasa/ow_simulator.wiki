@@ -57,8 +57,9 @@ testbed, found in different packages. It sends commands to, and reads telemetry
 from, the simulated lander.
 
 The following sections provide the essential instructions for the `ow_plexil`
-package and executive node. Additional details are found in the `README.md` files in
-this package.
+package and executive node. Additional details are found in the
+[`README.md`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/README.md)
+files in this package.
 
 # PLEXIL Plans
 
@@ -100,9 +101,10 @@ file summarizes all of the commands and lookups available.
 ## Provided Plans
 
 The `ow_autonomy/ow_plexil/src/plans` directory contains a variety of PLEXIL
-plans that are described in its `README.md` file.  They include test and
-demonstration plans, Europa reference mission plans that simplify Sol 0
-activities as described in [JPL's Europa Lander
+plans that are described in its
+[`README.md`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/README.md)
+file.  They include test and demonstration plans, Europa reference mission plans
+that simplify Sol 0 activities as described in [JPL's Europa Lander
 study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/),
 fault handling examples, and library plans for the operations of both
 OceanWATERS' and JPL's OWLAT simulator's landers.
