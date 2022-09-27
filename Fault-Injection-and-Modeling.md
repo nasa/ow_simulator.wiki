@@ -10,6 +10,7 @@ Table of Contents
      * [Injectable Power Faults](#injectable-power-faults)
        * [High Power Draw](#high-power-draw)
        * [Custom Power Faults](#custom-power-faults)
+       * [Combining Power Faults](#combining-power-faults)
      * [Battery shutdown](#battery-shutdown)
      * [Remaining Useful Life](#remaining-useful-life)
      * [Detectable Power Faults](#detectable-power-faults)
@@ -141,7 +142,12 @@ rosrun dynamic_reconfigure dynparam set /faults activate_high_power_draw True
 
 RQT provides a graphical user interface for the same:
 
-[Insert screenshot here]
+![RQT faults interface](./images/rqt-power-faults.png)
+
+The `high_power_draw` selection has a slider bar that can be adjusted between
+1.0W and 30W, and the exact wattage desired can also be typed into the box to
+its right.  The fault is injected by checking the `activate_high_power_draw`
+box.
 
 Using either the command line or RQT, the wattage increment can be
 dynamically adjusted while the fault is active.
@@ -161,13 +167,42 @@ over.
 
 #### Custom Power Faults
 
-A customized power fault can be injected by specifying a _fault profile_ that
+A customized power fault can be modeled using a _fault profile_ that
 characterizes the fault.  A fault profile is an ordered list of timestamps
-(seconds from start of simulation) with any combination of an increment to power
-(wattage)....
+(seconds from the point of injection), each of which can prescribe an increment to
+the lander's power draw (wattage)<sup>1</sup>.
+
+Fault profiles are specified in comma-separated-values (CSV) files, and must be
+filed in `ow_simulator/ow_power_system/profiles`.  A custom
+fault is injected by specifying its profile's filename and then activating the
+custom fault flag.  The commands for these, respectively, are the following.
+
+```
+rosrun dynamic_reconfigure dynparam set /faults custom_fault_name [file_name]
+rosrun dynamic_reconfigure dynparam set /faults activate_custom_fault True
+```
+
+RQT provides a graphical user interface for the same -- see the image in the
+previous section.  Type the desired profile's filename into
+`custom_fault_profile`<sup>2</sup> and then check `activate_custom_fault` to inject the
+fault.
+
+When a fault profile is exhausted, i.e. simulation time passes its last time
+index, the custom fault will be deactivated.  It may be reactivated, and the
+profile will start from the beginning.
+
+If a custom fault is deactivated before it is exhausted, i.e. by setting its
+fault flag to false, and then reactivated later, the profile will start from the
+beginning.
 
 
-is a comma-separated-values (CSV) file that s
+#### Combining Power Faults
+
+High power draw and custom faults can be combined, in any order, and each can be
+deactivated and reactivated as desired.  The total wattage increment at each
+timepoint will be that of the high power draw added to that of the custom fault
+for that timepoint.
+
 
 ### Battery Shutdown
 
@@ -298,14 +333,14 @@ Faults can be set in `rqt`, on the command line, or from a python script.
 ## rqt
 
 In the `rqt` application, look at the `faults` section in the `Dynamic
-Reconfigure` widget. There you can see and inject all faults available
+Reconfigure` tab. There you can see and inject all faults available
 in OceanWATERS, by checking the boxes next to the desired faults.
 
 ![RQT faults interface](./images/rqt-faults.png)
 
-This interface is helpful for becoming familiar with faults settings,
-and for interactive simulation.  When running trials of new autonomy
-algorithms, scripted faults will probably be more useful.
+The `rqt` interface is helpful for becoming familiar with faults settings, and
+for interactive simulation.  The following sections describe how to inject
+faults using scripts and on the command line.
 
 ## Python script
 
@@ -335,7 +370,7 @@ To inject a particular fault:
 Here is more information about
 [dynparam](http://wiki.ros.org/dynamic_reconfigure#dynamic_reconfigure.2BAC8-groovy.dynparam_command-line_tool).
 
-Note: you cannot use `rosparam` to set faults:
+NOTE: you cannot use `rosparam` to set faults:
 
 `rosparam set /faults/ant_pan_encoder_failure True`
 
@@ -430,3 +465,13 @@ Gazebo -> /_original/joint_states (original)
 
 For additional usage details, see
 https://github.com/nasa/ow_simulator/blob/master/ow_faults/README.md
+
+---------------------------------------------------------------------------------
+
+1. The example fault profiles included in Release 10 also specify voltage and
+battery temperature incements, but these are unused.
+
+2. A file selection dialog would be convenient and less-error prone than
+type-in, but no mechanism by which to do this in `rqt` was easily found at the
+time of development.
+
