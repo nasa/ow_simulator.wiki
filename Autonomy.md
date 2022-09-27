@@ -104,7 +104,7 @@ plans that are described in its `README.md` file.  They include test and
 demonstration plans, Europa reference mission plans that simplify Sol 0
 activities as described in [JPL's Europa Lander
 study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/),
-fault handing examples, and library plans for the operations of both
+fault handling examples, and library plans for the operations of both
 OceanWATERS' and JPL's OWLAT simulator's landers.
 
 
