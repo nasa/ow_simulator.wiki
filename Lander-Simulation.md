@@ -44,7 +44,7 @@ solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
 of states with an optimal trajectory. RRT\* is more computationally intensive
 and, for this reason, it is used only for planning the sample delivery,
-grinding, and guarded move trajectories in order to have consistent solutions
+and guarded move trajectories in order to have consistent solutions
 among different action calls. For all other motion planning activities,
 RRTConnect is used.
 
@@ -110,14 +110,15 @@ arguments and associated default values. For example:
 ./dig_circular_action_client.py --help
 ```
 Arguments must be specified in the order they are listed in the help message.
-For all arguments not specified their default value will be used. The following ROS actions have 
-been implemented in our simulation. 
+For all arguments not specified their default value will be used. The following 
+ROS actions have been implemented in our simulation. 
 
 
 ### Stow
 
-The lander starts in the default "Stowed" position. This is the  configuration that consumes minimal power to maintain
-the arm in that position. To bring the arm to a stowed position from any other position use: 
+The lander starts in the default "Stowed" position. This is the  configuration that
+consumes minimal power to maintain the arm in that position. To bring the arm to a 
+stowed position from any other position use: 
 ```
 ./stow_action_client.py
 ```
@@ -125,25 +126,31 @@ the arm in that position. To bring the arm to a stowed position from any other p
 
 ### Unstow
 
-The Unstow command brings the arm to a safe configuration from which it is ready to perform any activity from any position.
-Typically use this command before using the arm for any other operation. Use the following command to use this feature.  
+The Unstow command brings the arm to a safe configuration from which it is ready to
+perform any activity from any position. Typically use this command before using the
+arm for any other operation. Use the following command to use this feature.  
 ```
 ./unstow_action_client.py`
 ```
 
 ### Guarded Move
 
-Guarded move operation is used to detect the ground through arm motions. The arm is moved slowly near the ground and the the force torque 
-sensor readings are used to detect the ground position. Ground detection at the default position can be used by the following command. 
+Guarded move operation is used to detect the ground through arm motions. The arm is
+moved slowly near the ground and the the force torque sensor readings are used to
+detect the ground position. Ground detection at the default position can be used by
+the following command.
 
 ```
 ./guarded_move_action_client.py
 ```
-The Guarded move command outputs the position of the ground. The Guarded move can be used at different location to 
+The Guarded move command outputs the position of the ground. The Guarded move can be
+used at different location to generate a terrain profile. This can be used for grinding
+and digging activities. 
 
 ### Grind
 
-A grinder is used as an excavation tool to trench hard materials before scoop can sample from the ground. 
+A grinder is used as an excavation tool to trench hard materials before scoop can sample 
+from the ground. The grinding start location and length of trench can be specified.
 The default grind operation can be run using: 
 
 ```
