@@ -110,14 +110,15 @@ arguments and associated default values. For example:
 ./dig_circular_action_client.py --help
 ```
 Arguments must be specified in the order they are listed in the help message.
-For all arguments not specified their default value will be used. The following ROS actions have 
-been implemented in our simulation. 
+For all arguments not specified their default value will be used. The following
+ROS actions have been implemented in our simulation.
 
 
 ### Stow
 
-The lander starts in the default "Stowed" position. This is the  configuration that consumes minimal power to maintain
-the arm in that position. To bring the arm to a stowed position from any other position use: 
+The lander starts in the default "Stowed" position. This is the  configuration
+that consumes minimal power to maintain the arm in that position. To bring the
+arm to a stowed position from any other position use:
 ```
 ./stow_action_client.py
 ```
@@ -125,26 +126,30 @@ the arm in that position. To bring the arm to a stowed position from any other p
 
 ### Unstow
 
-The Unstow command brings the arm to a safe configuration from which it is ready to perform any activity from any position.
-Typically use this command before using the arm for any other operation. Use the following command to use this feature.  
+The Unstow command brings the arm to a safe configuration from which it is ready
+to perform any activity. Typically use this command before using the arm for any
+other operation. Use the following command to use this feature.
 ```
 ./unstow_action_client.py`
 ```
 
 ### Guarded Move
 
-Guarded move operation is used to detect the ground through arm motions. The arm is moved slowly near the ground and the the force torque 
-sensor readings are used to detect the ground position. Ground detection at the default position can be used by the following command. 
+Guarded move operation is used to detect the ground through arm motions. The arm
+is moved slowly near the ground and the the force torque sensor readings are
+used to detect the ground position. Ground detection at the default position can
+be used by the following command.
 
 ```
 ./guarded_move_action_client.py
 ```
-The Guarded move command outputs the position of the ground. The Guarded move can be used at different location to 
+The Guarded move command outputs the position of the ground. The Guarded move
+can be used at different locations too.
 
 ### Grind
 
-A grinder is used as an excavation tool to trench hard materials before scoop can sample from the ground. 
-The default grind operation can be run using: 
+A grinder is used as an excavation tool to trench hard materials before scoop
+can sample from the ground. The default grind operation can be run using:
 
 ```
 ./grind_action_client.py
@@ -152,33 +157,40 @@ The default grind operation can be run using:
 
 ### Dig Circular
 
-After a grinding motion the scoop end effector can be used  to dig out excavated or loose material. The scoop 
-can perform circular motion at a particular position using the dig circular client. 
+After a grinding motion the scoop end effector can be used  to dig out excavated
+or loose material. The scoop can perform circular motion at a particular
+position using the dig circular client.
 ```
 ./dig_circular_action_client.py
 ```
 
 ### Dig Linear
-Dig out excavated or loose material with the scoop performing a circular motion to dig in the ground followed by a linear motion.
-This motion should also be performed after a Grind operation at the site. Default usage:
+
+Dig out excavated or loose material with the scoop by performing a circular
+motion, followed by a linear motion, and finally followed by a one more circular
+motion. This motion should also be performed after a Grind operation at the
+site. Default usage:
 ```
 ./dig_linear_action_client.py
 ```
 
 ### Deliver
 
-After scoop has collected samples either through Dig Linear or Dig Circular operations, Deliver 
-actions transfers the contents of the scoop to the Sample Transfer Dock. Use: 
+After scoop has collected samples either through Dig Linear or Dig Circular
+operations, the Deliver action transfers the contents of the scoop to the Sample
+Transfer Dock. Use:
 ```
 deliver_action_client.py
 ```
 
 ### Discard
-Instead of Delivering the samples, some samples can be discarded as dell. Discard action moves the 
-contents of the scoop somewhere above the terrain. Use:
+
+Instead of Delivering the samples, they can be discarded as well. The Discard
+action dumps the contents of the scoop somewhere above the terrain. Use:
 ```
 ./discard_action_client.py
 ```
+
 ### ArmMoveJoint
 
 _**Important Note**: Use of this script/action can cause the arm to collide with
@@ -219,12 +231,12 @@ Move the shoulder pitch joint 0.5 radians from its current position:
 ```
 ### ArmMoveJoints 
 
-The `ArmMoveJoints` action commands all arm joints together.  Its action
-client script accepts two arguments: `relative` and
-`joint angles`. `relative` is a Boolean argument which when true moves
-the joints relative to its the current positions rather than an absolute
-location.  `joint angles`  is the desired position of the joints given in radians
-and the index corresponds to 1 to 5 in the following order.
+The `ArmMoveJoints` action commands all arm joints together.  Its action client
+script accepts two arguments: `relative` and `joint angles`. `relative` is a
+Boolean argument which when true moves the joints relative to its the current
+positions rather than an absolute location.  `joint angles`  is the desired
+position of the joints given in radians and the index corresponds to 1 to 5 in
+the following order.
 
 ```
   0:j_shou_yaw
@@ -243,8 +255,8 @@ Example usage:
 
 ### Stop
 
-At any stage of arm movement or planning the arm motion can be stopped by the Stop client, 
-Use:
+At any stage of arm movement or planning the arm motion can be stopped by the
+Stop client, use:
 
 ```
 ./stop_action_client.py
