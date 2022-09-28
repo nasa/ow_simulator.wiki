@@ -1,75 +1,68 @@
 Table of Contents
 =================
 
-* [Overview](#overview)
-* [Injectable Faults](#injectable-faults)
-   * [Arm Faults](#arm-faults)
-      * [Locked Joint Fault](#locked-joint-fault)
-   * [Antenna Faults](#antenna-faults)
-   * [Power Faults](#power-faults)
-     * [Injectable Power Faults](#injectable-power-faults)
-       * [High Power Draw](#high-power-draw)
-       * [Custom Power Faults](#custom-power-faults)
-       * [Combining Power Faults](#combining-power-faults)
-     * [Battery shutdown](#battery-shutdown)
-     * [Remaining Useful Life](#remaining-useful-life)
-     * [Detectable Power Faults](#detectable-power-faults)
-       * [Low State of Charge](#low-state-of-charge)
-       * [Instantaneous Capacity Loss](#instantaneous-capacity-loss)
-       * [Thermal Failure](#thermal-failure)
-   * [Force Torque Sensor Faults](#force-torque-sensor-faults)
+* [Fault Injection and Detection](#fault-injection-and-detection)
+* [Arm Faults](#arm-faults)
+   * [Locked Joint Fault](#locked-joint-fault)
+     * [Inhibit arm stop](#inhibit-arm-stop)
+* [Antenna Faults](#antenna-faults)
+* [Power Faults](#power-faults)
+  * [Injectable Power Faults](#injectable-power-faults)
+    * [High Power Draw](#high-power-draw)
+    * [Custom Power Faults](#custom-power-faults)
+    * [Combining Power Faults](#combining-power-faults)
+  * [Detectable Power Faults](#detectable-power-faults)
+    * [Low State of Charge](#low-state-of-charge)
+    * [Instantaneous Capacity Loss](#instantaneous-capacity-loss)
+    * [Thermal Failure](#thermal-failure)
+  * [Remaining Useful Life](#remaining-useful-life)
+  * [Battery shutdown](#battery-shutdown)
+* [Force Torque Sensor Faults](#force-torque-sensor-faults)
 * [Usage](#usage)
    * [rqt](#rqt)
    * [Python script](#python-script)
    * [Command line](#command-line)
 * [Fault Flags](#fault-flags)
 * [Altering and Remapping Telemetry](#altering-and-remapping-telemetry)
-* [Further reading](#further-reading)
 
-# Overview
+# Fault Injection and Detection
 
-OceanWATERS has components for _fault injection_ and for _fault
-detection_.
+OceanWATERS has components for _fault injection_ and for _fault detection_.
 
-The fault injection facility supports the simulation of degraded
-lander systems.  A variety of faults are _injectable_ by the user, and
-any of these could occur naturaly if lander systems are sufficiently
-stressed.
+The _fault injection_ facility allows simulation of degraded lander systems.  A
+variety of faults are _injectable_ by the user, and any of these could occur
+naturaly if lander systems are sufficiently stressed.
 
-The fault detection facility is representative of such a component on
-a real lander.  This module monitors lander telemetry and reports
-faults that would be detectable at the hardware level.  Any injectable
-fault that occurs during a simulation, whether injected by the user or
-as the result of lander operations or lander/environment conditions,
-is detected by this module.  More advanced and higher levels of fault
-detection would need to be implemented in the onboard autonomy;
-OceanWATERS comes with simple illustrative fault detection plans
-(written in PLEXIL) that recognize solely the injectable faults.
+Specific kinds of faults in the lander arm, antenna, power system, camera, and
+force-torque sensor can be injected dynamically anytime after the simulator is
+started.  Faults may be injected using the RQT GUI, the command line, or
+scripts.
 
-The basic design and mechanism of fault injection and detection in
-OceanWATERS, with an added view of the role of autonomy, is shown in
-the following diagram.
+The _fault detection_ facility is representative of such a component on a real
+lander.  This module monitors lander telemetry and reports faults that would be
+detectable at the hardware level.  Most injectable faults that occur during a
+simulation, whether injected by the user or as the result of lander operations
+or lander/environment conditions, are detected by this module.  An exception is
+in the power model system, where the injected and detected faults are different:
+the latter are the result of the former.
+
+OceanWATERS comes with simple illustrative fault detection plans (written in
+PLEXIL) that recognize solely the detectable faults.  More advanced and higher
+levels of fault detection would need to be realized in the onboard autonomy;
+
+The high-level design of fault injection and detection and its mechanisms in
+OceanWATERS, along with the role of autonomy, is shown in the following diagram.
 
 ![Faults Architecture](./images/ow-faults-architecture.jpg)
 
-# Injectable Faults
+# Arm Faults
 
-Specific kinds of faults in the lander arm, antenna, power system, and
-force-torque sensor can be injected dynamically as a simulation
-scenario runs, or prior to its start.  Faults may be injected using
-the RQT GUI, the command line, or scripts.
+There are various types of arm faults that can take place in a real robotic
+arm. The list includes free-swinging joints, locked joints, incorrect measured
+joint position, and incorrect measured joint velocity. OceanWATERS only supports
+locked joint failure at this time.
 
-The following sections describe the specific faults injectable in each
-lander system.
-
-## Arm Faults
-
-There are various types of arm faults that can take place in a real
-robotic arm. The list includes free-swinging joints, locked joints,
-incorrect measured joint position and incorrect measured joint
-velocity. OceanWATERS currently only supports locked joint failure.
-
-### Locked Joint Fault
+## Locked Joint Fault
 
 This fault can be injected on each of the joints individually by
 setting any of the following flags:
@@ -83,23 +76,29 @@ shou_pitch_joint_locked_failure
 shou_yaw_joint_locked_failure
 ```
 
-Once injected the specific joint will stop moving immediately, and the
-state will immediately propagate to the arm firmware which will stop
-the arm from moving in case a motion was taking place.  The arm will
-stay in a stand-still position until the locked joint failure is
-cleared.
+Once injected the specific joint will stop moving immediately and the state will
+immediately propagate to the arm firmware which will stop the arm from moving
+altogether in case a motion was taking place.  The arm will stay in a
+stand-still position until any locked joint failures are cleared.
 
-There is an option applicable to all joint lock failure faults that
-allows the arm to continue moving even when a joint is locked.
-Specificaly, all joints except for the locked joint(s) will continue
-moving if the arm is already in motion when the fault(s) are injected.
+### Inhibit arm stop
+
+There is an option applicable to all joint lock failure faults that allows the
+arm to continue moving even when a joint is locked.  Specificaly, all joints
+except for the locked joint(s) will continue moving if the arm is already in
+motion when the fault(s) are injected.  Note that this may result in erroneous
+and unexpected arm motion.
+
+This option was added to allow autonomy to handle joint locked failures in any
+desired fashion, rather than stopping the arm entirely in the simulator.
+
 The flag to set this behavior is:
 
 ```
 arm_motion_continues_in_fault
 ```
 
-## Antenna Faults
+# Antenna Faults
 
 Similar to the arm faults, OceanWATERS currently only implements a
 locked joint type of failure for the antenna. The antenna has two
@@ -117,17 +116,19 @@ of the antenna.  Instead, only the affected joint will stop moving.
 Once the specific failure is cleared the antenna will resume the last
 issued antenna command.
 
-## Power Faults
+# Power Faults
 
-OceanWATERS supports the injection of one kind of power fault, a
-sudden high power draw.  It provides detection of three kinds of power
-(battery) faults: low state-of-charge (SOC), thermal fault, and
-instantaneous capacity loss; any of these may result from a high power
-draw.
+OceanWATERS supports the injection of two kinds of power faults, a sudden higher
+power draw, and a custom fault that specifies a profile of varying voltage,
+wattage, and temperature increments over a time period.
 
-### Injectable Power Faults
+OceanWATERS provides detection of three kinds of power (battery) faults: low
+state-of-charge (SOC), thermal fault, and instantaneous capacity loss.  Note
+that any of these may result from a sufficiently high power draw.
 
-#### High Power Draw
+## Injectable Power Faults
+
+### High Power Draw
 
 A sudden high power draw can be injected by specifying a wattage to be
 added to the lander's current power draw, and setting the
@@ -144,38 +145,41 @@ RQT provides a graphical user interface for the same:
 
 ![RQT faults interface](./images/rqt-power-faults.png)
 
-The `high_power_draw` selection has a slider bar that can be adjusted between
-1.0W and 30W, and the exact wattage desired can also be typed into the box to
-its right.  The fault is injected by checking the `activate_high_power_draw`
-box.
+The `high_power_draw` selection has a slider bar that can be adjusted between 1W
+and 30W, and the exact wattage desired can also be typed into the box to its
+right.  The fault is injected by checking the `activate_high_power_draw` box.
 
-Using either the command line or RQT, the wattage increment can be
-dynamically adjusted while the fault is active.
+Using either the command line or RQT, the wattage increment can be dynamically
+adjusted while the fault is active.
 
 _**Note:** At present, the prognostics engine GSAP has an upper limit
 on wattage it can handle, and so its power input has been capped at 30
 watts.  If the total power draw is greater than 30 watts, a warning to
 this effect will be printed in the simulator's terminal._
 
-High power draw, whether or not it occurs through fault injection,
-depletes the battery's charge and causes its temperature to rise, both
-at an accelerated rate. Unless the power draw is removed (e.g. fault
-cleared) in time, either the low SOC threshold or high
-temperature threshold (both predefined) will be reached, the battery
-will shut down, and the OceanWATERS simulation will effectively be
-over.
+High power draw, whether or not it occurs through fault injection, depletes the
+battery's charge and causes its temperature to rise, both at an accelerated
+rate. Unless the power draw is removed (e.g. fault cleared) in time, one or more
+of the three detectable power faults (described below) will be triggered.
 
-#### Custom Power Faults
+### Custom Power Faults
 
 A customized power fault can be modeled using a _fault profile_ that
-characterizes the fault.  A fault profile is an ordered list of timestamps
-(seconds from the point of injection), each of which can prescribe an increment to
-the lander's power draw (wattage)<sup>1</sup>.
+characterizes the fault.  A fault profile is an ordered list of triples, each
+specifying a wattage, voltage, and battery temperature (which can be zero or
+negative) that is added to the prognoser's current values for these inputs.
 
-Fault profiles are specified in comma-separated-values (CSV) files, and must be
-filed in `ow_simulator/ow_power_system/profiles`.  A custom
-fault is injected by specifying its profile's filename and then activating the
-custom fault flag.  The commands for these, respectively, are the following.
+Fault profiles are specified in comma-separated-values (CSV) files, which must be
+placed in `ow_simulator/ow_power_system/profiles`.  The file has four columns:
+an index, wattage, temperature, and voltage.  The index value is unused but as a
+convention it is an integer starting with 0 that represents seconds since the
+fault injection.  Each line of the file in fact represents a second.  In order
+to synchronize fault profiles with the prognoser's processing rate of 0.5 Hz,
+every other line of the file is used.
+
+A custom fault is injected by specifying its profile's filename and then
+activating the custom fault flag.  The commands for these, respectively, are the
+following.
 
 ```
 rosrun dynamic_reconfigure dynparam set /faults custom_fault_name [file_name]
@@ -184,83 +188,48 @@ rosrun dynamic_reconfigure dynparam set /faults activate_custom_fault True
 
 RQT provides a graphical user interface for the same -- see the image in the
 previous section.  Type the desired profile's filename into
-`custom_fault_profile`<sup>2</sup> and then check `activate_custom_fault` to inject the
+`custom_fault_profile`<sup>1</sup> and then check `activate_custom_fault` to inject the
 fault.
 
-When a fault profile is exhausted, i.e. simulation time passes its last time
-index, the custom fault will be deactivated.  It may be reactivated, and the
-profile will start from the beginning.
+When a fault profile is exhausted, i.e. all its lines have been processed, the
+custom fault will be deactivated.  It may be reactivated, and the profile will
+start from the beginning.
 
 If a custom fault is deactivated before it is exhausted, i.e. by setting its
 fault flag to false, and then reactivated later, the profile will start from the
 beginning.
 
 
-#### Combining Power Faults
+### Combining Power Faults
 
 High power draw and custom faults can be combined, in any order, and each can be
 deactivated and reactivated as desired.  The total wattage increment at each
 timepoint will be that of the high power draw added to that of the custom fault
 for that timepoint.
 
+## Detectable Power Faults
 
-### Battery Shutdown
+Three kinds of battery failures are detected by the OceanWATERS simulator.  Each
+of them, when detected, will set the value of the `PowerFaults` message
+(described below) to 1, indicating a hardware failure.
 
-Battery shutdown is indicated by all of the three battery telemetries
-having a value of 0.0:
+### Low State of Charge
 
-```
-/power_system_node/state_of_charge
-/power_system_node/remaining_useful_life
-/power_system_node/battery_temperature
-```
-
-Specifically, when the either the state of charge or battery
-temperature read 0.0, all three telemetries will become 0.0,
-indicating battery failure.  Due to the stochasticity in the GSAP
-prognostics module, _either_ the high temperature or low voltage
-threshold may be crossed first.
-
-### Remaining Useful Life
-
-The estimated remaining useful life (RUL) of the battery, published on
-the topic `/power_system_node/remaining_useful_life`, should degrade
-linearly, at a rate that depends on the lander's power draw.  The
-following plot, produced by a standalone simulation using the
-prognostics engine, shows estimation of the inverse property, End of
-Discharge (EOD), during a constant power draw of approximately 25
-watts.
-
-![](./media/EOD.jpg)
-
-_**Note**: At the time of this writing, there is a known bug with the
-RUL reading when a sufficiently high power draw is injected.  It may
-drop to 0.0 quickly, or display erratic patterns.  This issue is being
-investigated as of 7/18/22._
-
-### Detectable Power Faults
-
-OceanWATERS models three kinds of battery failure that can all result
-from a high power draw.
-
-#### Low State of Charge
-
-A _low state of charge power failure_ is an indicator that the state
-of charge (SOC) of the battery, which is the percentage of its charge
-remaining, has fallen below a predefined threshold.  This threshold is
-based on the lander's operational requirements and is currently set at
-0.10 (10%).
+A _low state-of-charge power failure_ is an indicator that the state-of-charge
+(SOC) of the battery, which is the percentage of its charge remaining, has
+fallen below a predefined threshold.  This threshold is based on the lander's
+operational requirements and is currently set at 0.10 (10%).
 
 The following plot illustrates the typical effect of a sustained ~25
 watt power draw on the `/power_system_node/state_of_charge` telemetry.
 
 ![](./media/Low_SOC_Fault.jpg)
 
-#### Instantaneous Capacity Loss
+### Instantaneous Capacity Loss
 
-An _instantaneous capacity loss power failure_ is related to state of
-charge (SOC) and results when two consecutive SOC readings exceed a
-predefined delta, currently set at 0.05 (5%).
+An _instantaneous capacity loss power failure_ is related SOC and results when
+two consecutive SOC readings exceed a predefined delta, currently set at 0.05
+(5%).
 
 This fault typically represents a sudden high power drawn from the
 battery by an unknown parasitic load, which leads to a rapid drop in
@@ -276,7 +245,7 @@ power drop that differentiates this fault from the low SOC fault.
 
 ![](./media/Instantaneous_Capacity_Loss_Fault.jpg)
 
-#### Thermal Failure
+### Thermal Failure
 
 A thermal fault indicates a rise in the battery temperature above a
 preset safety temperature threshold, which is 70 degrees Celsius in
@@ -293,12 +262,49 @@ aforementioned safety temperature threshold is reached.
 This fault's effect on the `/power_system_node/battery_temperature`
 telemetry under a ~25 watt load is characterized by the following
 plot.  Note that in practice, the battery may shut down before the
-safety limit is reached, because of the temperature's effect on state
-of charge.
+safety limit is reached, because of the temperature's effect on SOC.
 
 ![](./media/Thermal_Fault.jpg)
 
-## Force Torque Sensor Faults
+# Remaining Useful Life
+
+The estimated remaining useful life (RUL) of the battery, published on
+the topic `/power_system_node/remaining_useful_life`, should degrade
+linearly, at a rate that depends on the lander's power draw.  The
+following plot, produced by a standalone simulation using the
+prognostics engine, shows estimation of the inverse property, End of
+Discharge (EOD), during a constant power draw of approximately 25
+watts.
+
+![](./media/EOD.jpg)
+
+_**Note**: At the time of this writing, there is a known bug with the RUL
+reading when a sufficiently high power draw is injected.  It may drop to 0.0
+quickly, or display erratic patterns.  A fix for this bug is in the works as of
+9/26/22._
+
+## Battery Shutdown
+
+If either a low SOC or thermal fault occurs, and is not cleared in time (either
+by deactivating an injected fault or reducing the load on the battery), the
+battery's condition will continue to worsen.  Eventually the battery will shut
+down, and the OceanWATERS simulation will effectively be over.<sup>2</sup>
+
+Battery shutdown is indicated by all of the three battery telemetries
+having a value of 0.0:
+
+```
+/power_system_node/state_of_charge
+/power_system_node/remaining_useful_life
+/power_system_node/battery_temperature
+```
+
+Specifically, when the either the SOC or battery temperature read 0.0, all three
+telemetries will become 0.0, indicating battery failure.  Due to the
+stochasticity in the GSAP prognostics module, _either_ the high temperature or
+low voltage threshold may be crossed first.
+
+# Force Torque Sensor Faults
 
 The simulation currently models three types of faults that affect the
 behavior of the force torque (f/t) sensor:
@@ -461,17 +467,14 @@ Gazebo -> /_original/joint_states (original)
        -> joint_state_publisher
 ```
 
-# Further reading
-
-For additional usage details, see
-https://github.com/nasa/ow_simulator/blob/master/ow_faults/README.md
-
 ---------------------------------------------------------------------------------
 
-1. The example fault profiles included in Release 10 also specify voltage and
-battery temperature incements, but these are unused.
-
-2. A file selection dialog would be convenient and less-error prone than
+1. A file selection dialog would be convenient and less-error prone than
 type-in, but no mechanism by which to do this in `rqt` was easily found at the
 time of development.
 
+2. Unfortunately, lander operations are power-agnostic at this time.  They will
+continue to operate as commanded, regardless of the state of the battery.  Logic
+to terminate lander operations under low power conditions is up to autonomy,
+e.g. PLEXIL.  Exemplary power mitigation PLEXIL plans are under development at
+the time of this writing.
