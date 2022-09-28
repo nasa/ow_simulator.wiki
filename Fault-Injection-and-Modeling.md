@@ -92,11 +92,17 @@ and unexpected arm motion.
 This option was added to allow autonomy to handle joint locked failures in any
 desired fashion, rather than stopping the arm entirely in the simulator.
 
-The flag to set this behavior is:
+There is an option applicable to all joint lock failure faults that allows the
+arm to continue moving even when a joint is locked.  Specifically, all joints
+except for the locked joint(s) will continue moving if the arm is already in
+motion when the fault(s) are injected.  The flag to set this behavior is:
 
 ```
 arm_motion_continues_in_fault
 ```
+
+_**NOTE**: This feature has not yet been fully characterized or extensively
+tested._
 
 # Antenna Faults
 
@@ -240,7 +246,7 @@ result in a multi-cell battery if one of the parallel banks of the
 battery pack were disconnected due to a connection failure.
 
 This fault's effect on the `/power_system_node/state_of_charge`
-telemetry is examplified by the following plot.  It is the sudden
+telemetry is exemplified by the following plot.  It is the sudden
 power drop that differentiates this fault from the low SOC fault.
 
 ![](./media/Instantaneous_Capacity_Loss_Fault.jpg)
