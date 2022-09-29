@@ -84,7 +84,7 @@ stand-still position until any locked joint failures are cleared.
 ### Inhibit arm stop
 
 There is an option applicable to all joint lock failure faults that allows the
-arm to continue moving even when a joint is locked.  Specificaly, all joints
+arm to continue moving even when a joint is locked.  Specifically, all joints
 except for the locked joint(s) will continue moving if the arm is already in
 motion when the fault(s) are injected.  Note that this may result in erroneous
 and unexpected arm motion.
@@ -92,10 +92,7 @@ and unexpected arm motion.
 This option was added to allow autonomy to handle joint locked failures in any
 desired fashion, rather than stopping the arm entirely in the simulator.
 
-There is an option applicable to all joint lock failure faults that allows the
-arm to continue moving even when a joint is locked.  Specifically, all joints
-except for the locked joint(s) will continue moving if the arm is already in
-motion when the fault(s) are injected.  The flag to set this behavior is:
+The flag to set this behavior is:
 
 ```
 arm_motion_continues_in_fault
@@ -172,8 +169,8 @@ of the three detectable power faults (described below) will be triggered.
 
 A customized power fault can be modeled using a _fault profile_ that
 characterizes the fault.  A fault profile is an ordered list of triples, each
-specifying a wattage, voltage, and battery temperature (which can be zero or
-negative) that is added to the prognoser's current values for these inputs.
+specifying a wattage, voltage, and battery temperature that is added to the
+prognoser's current values for these inputs.
 
 Fault profiles are specified in comma-separated-values (CSV) files, which must be
 placed in `ow_simulator/ow_power_system/profiles`.  The file has four columns:
@@ -245,9 +242,9 @@ Though not yet modeled in OceanWATERS, a similar situation could
 result in a multi-cell battery if one of the parallel banks of the
 battery pack were disconnected due to a connection failure.
 
-This fault's effect on the `/power_system_node/state_of_charge`
-telemetry is exemplified by the following plot.  It is the sudden
-power drop that differentiates this fault from the low SOC fault.
+The following plot illustrates the typical effect of a sudden ~25 watt power
+draw on the `/power_system_node/state_of_charge` telemetry.  It is the sudden
+drop in charge that differentiates this fault from the low SOC fault.
 
 ![](./media/Instantaneous_Capacity_Loss_Fault.jpg)
 
@@ -265,10 +262,10 @@ temperature going so high that recovery is not possible.  In the
 present model, the battery will shut down if and when the
 aforementioned safety temperature threshold is reached.
 
-This fault's effect on the `/power_system_node/battery_temperature`
-telemetry under a ~25 watt load is characterized by the following
-plot.  Note that in practice, the battery may shut down before the
-safety limit is reached, because of the temperature's effect on SOC.
+The following plot illustrates the typical effect of a sustained ~25 watt power
+draw on the `/power_system_node/battery_temperature` telemetry.  Note that in
+practice, the battery may shut down before the safety limit is reached, because
+of the temperature's effect on SOC.
 
 ![](./media/Thermal_Fault.jpg)
 
