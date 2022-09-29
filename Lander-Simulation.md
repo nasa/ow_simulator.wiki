@@ -5,7 +5,17 @@ Table of Contents
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
   * [ROS Actions for Arm](#ros-actions-for-arm)
+    * [Stow](#stow)
+    * [Unstow](#unstow)
+    * [Guarded Move](#guarded-move)
+    * [Grind](#grind)
+    * [Dig Circular](#dig-circular)
+    * [Dig Linear](#dig-linear)
+    * [Deliver](#deliver)
+    * [Discard](#discard)
     * [ArmMoveJoint](#arm-move-joint)
+    * [ArmMoveJoints](#armmovejoints)
+    * [Stop](#stop)
   * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
   * [Lights](#lights)
@@ -159,39 +169,36 @@ The default grind operation can be run using:
 
 ### Dig Circular
 
-After a grinding motion the scoop end effector can be used  to dig out excavated or loose material. The scoop 
-can perform circular motion at a particular position using the dig circular client. 
+After a grinding motion the scoop end effector can be used  to dig out excavated or loose
+material. The scoop can perform circular motion at a particular position using the dig 
+circular client.
 ```
 ./dig_circular_action_client.py
 ```
 
 ### Dig Linear
-Dig out excavated or loose material with the scoop performing a circular motion to dig in the ground followed by a linear motion.
-This motion should also be performed after a Grind operation at the site. Default usage:
+Dig out excavated or loose material with the scoop performing a linear trenching of the
+ground. This motion should also be performed after a Grind operation at the site. 
+Default usage:
 ```
 ./dig_linear_action_client.py
 ```
 
 ### Deliver
 
-After scoop has collected samples either through Dig Linear or Dig Circular operations, Deliver 
-actions transfers the contents of the scoop to the Sample Transfer Dock. Use: 
+After scoop has collected samples either through Dig Linear or Dig Circular operations, Deliver
+actions transfers the contents of the scoop to the Sample Transfer Dock. Use:
 ```
 deliver_action_client.py
 ```
 
 ### Discard
-Instead of Delivering the samples, some samples can be discarded as dell. Discard action moves the 
-contents of the scoop somewhere above the terrain. Use:
+The purpose of this operation is to disregards tailings or unwanted samples. Discard 
+action moves the contents of the scoop somewhere above the terrain. Use:
 ```
 ./discard_action_client.py
 ```
 ### ArmMoveJoint
-
-_**Important Note**: Use of this script/action can cause the arm to collide with
-the lander body and/or the terrain. Some, but not all, invalid motions will be
-denied by the motion planner (e.g. self-collision of the arm). Use this
-operation with extreme caution as it can break the simulation._
 
 The `ArmMoveJoint` action commands a specified arm joint.  Its action
 client script accepts three arguments: `relative`, `joint index`, and
@@ -247,6 +254,11 @@ Example usage:
 ```bash
 ./arm_move_joints_client.py false 0.1 0.1 0.1 0.1 0.1 0.1
 ```
+
+_**Important Note**: Use of ArmMoveJoint/ArmMoveJoints can cause the arm to collide with
+the lander body and/or the terrain. Some, but not all, invalid motions will be
+denied by the motion planner (e.g. self-collision of the arm). Use this
+operation with extreme caution as it can break the simulation._
 
 ### Stop
 
