@@ -1,14 +1,16 @@
-Ocean Worlds Autonomy Testbed for Exploration Research and Simulation (OceanWATERS) - User Guide for Release 9
+Ocean Worlds Autonomy Testbed for Exploration Research and Simulation
+(OceanWATERS) - User Guide for Release 10
 ================================================================================================
 
 The OceanWATERS User Guide describes the purpose, usage, and operating
 environment of the OceanWATERS software. It is intended to help new users become
 quickly familiar with and productive using OceanWATERS.
 
-**_Scroll down for New Features in Release 9, and Upcoming Features in Release 10._**
+**_Scroll down for New Features in Release 10, and Upcoming Features in Release 11._**
 
-Authors: Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence Edwards, Jason Fugate, Chetan
-Kulkarni, Lanssie Ma, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh, 
+Authors: Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence Edwards,
+Jason Fugate, Chetan Kulkarni, Lanssie Ma, Ussama Naal, Molly O’Connor, Thomas
+Stucky, Terence Welsh.
 
 Custodian: K. Michael Dalal, Project Lead, NASA Ames Research Center
 
@@ -34,17 +36,15 @@ support development of autonomy that enables “fail-active” operations: conti
 operations without ground control intervention in the presence of sub-system
 failures.
 
-This virtual testbed simulator provides both environment (e.g.,
-lighting and surface material properties) and lander (hardware and
-software) simulation capabilities. In addition, the virtual testbed
-provides a basic fault injection framework, and state logging
-capabilities to provide system introspection. A portion of the
-proposed Europa Lander mission is implemented as a concrete example of
-a possible ocean worlds mission, but the testbed is architected to be
-readily adaptable to other ocean worlds and lander
-configurations. While surface conditions on ocean worlds are not known
-in great detail, the Europa environment simulation is intended to
-embody the best current information available.
+This virtual testbed simulator provides both environment (e.g., lighting and
+surface material properties) and lander (hardware and software) simulation
+capabilities. In addition, the virtual testbed provides a basic fault injection
+framework, and state logging capabilities to provide system introspection. A
+portion of the proposed Europa Lander mission is implemented as a concrete
+example of a possible ocean worlds mission, but the testbed is architected to be
+readily adaptable to other ocean worlds and lander configurations. While surface
+conditions on ocean worlds are not known in great detail, the Europa environment
+simulation is intended to embody the best current information available.
 
 OceanWATERS is an open-source, cross-platform, modular, multi-process simulator.
 It leverages the Robotic Operating System (ROS) for inter-process communication
@@ -59,71 +59,81 @@ portable to the physical testbed and vice versa.
 
 ## New Features
 
-New features in OceanWATERS Release 9 (compared to Release 8) are as follows. 
+New features in OceanWATERS Release 10 (compared to Release 9) are as follows.
 
 **Please note that this release requires you to update your PLEXIL installation.  Instructions are found [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md), in the PLEXIL/Rebuilding Plexil sections.**
-
-### Platform
-
-OceanWATERS 9 is built on ROS Noetic.  (Earlier releases were built on ROS Melodic).
 
 ### Simulator ([ow_simulator](https://github.com/nasa/ow_simulator))
 
 #### ROS Actions
 
-- ROS Action goal values can be specified on the command line in the action client scripts.
-- ROS Action support has been added to Antenna Pan and Tilt.
-- ROS Action code has been refactored to be more efficient and compact.
+- New action DockIngestSample to "ingest" sample delivered to the dock.
+- New actions ArmMoveJoint and ArmMoveJoints for joint-level arm commanding.
+- New action Stop to stop the arm during any phase of its planning or motion.
+- Refactored old Deliver action into separate Deliver and Discard actions.
 
 #### Fault Injection and Modeling
 
-- The System Fault Detection code now resides in a module (*ow_fault_detection*) that is distinct from the Simulator Fault Injection module (*ow_fault_injection*). 
-- The set of Arm Faults and Antenna mechanical faults are restricted to Joint Locking.
-  - This fault can be applied individually to each joint, however, the default system response is to halt the movement of the entire arm.
+- The previous three power fault injection types (low state-of-charge, thermal
+  fault, instantaneous capacity loss) have been replaced by two, more general,
+  kinds of injectable power faults:
+  - An instant high power draw can be injected and adjusted dynamically.
+  - A custom fault option allows users to create their own fault profiles and
+    inject them as desired.
+- Option to allow arm motion with locked joint after fault is injected.  (Note:
+  not fully characterized or thoroughly tested).
 
 #### Physical Lander Model
 
-- The Sample Bin has been redesigned to hold collected samples.
-- Scoop collision model was rebuilt to work around an issue where particles would fall through the bottom.
-- An interface was added for adjusting the intensity of the left and right antenna-mounted lights individually.  They can be set in the range 0.0 (off) to 1.0 (full intensity).
+- Joint limits were specified and added to each of the 6 arm joints and two
+  antenna joints.
 
-#### Lander **Environment Interaction**
+#### Lander-Environment Interaction
 
-- Modifications of the terrain with the scoop end-effector now result in particles filling the scoop.
+- Regolith that contacts the terrain is automatically removed. 
+- Regolith can be removed by the DockIngestSample action to simulate sample
+  ingestion. 
+- ow_regolith services reworked: both are now named /ow_regolith/spawn_regolith 
+  and /ow_regolith/remove_regolith .
+- A Balovnev-based force model was added as a Gazebo plugin to simulate forces
+  on the scoop during digging.
+- Improvements to the GuardedMove operation.
+- The ow_dynamic_terrain package now correctly modifies normal maps upon
+  digging.
+
+#### Automated Testing ####
+
+- terrain_interaction.test  added to test sample acquisition, dumping, and
+  delivery.
+- arm_check.test  is now arm_check_service.test , and support for it has been
+  discontinued just as it has been for arm ROS services. 
+- arm_check_action.test  to test the action versions of the same arm operation
+  covered in arm_check_service.test .
 
 #### Miscellaneous
 
-- Sample Delivery Arm Movement was revised to ensure samples are successfully dropped into the Sample Bin (Applies to the ROS Service Interface).
-  - The `rosservice call /arm/sample_delivery` no longer takes arguments.
-- Introduced the first set of automated tests using ROS Test. There are 3 separate tests that can be found in ow_sim_tests, these are:
-  - arm_check.test: Performs rigorous checks of all arm movements on the arm using the ROS Service Interface.
-  - ft_sensor.test: Validates the behavior of the Force/Torque sensor.
-  - fps_monitor.test: Checks the frame rate of the simulator is above a certain threshold value (45 fps).
+- Fixed black image with lens flare.
+- Updated camera noise formula.
+- Many miscellaneous fixes throughout code base.
 
 ### Autonomy ([ow_autonomy](https://github.com/nasa/ow_autonomy))
 
-- PLEXIL interface to JPL's OWLAT Simulator.
-  - NOTE: pending release of ROS Noetic version of OWLAT Simulator; tested only in ROS Melodic.
-  - All OWLAT commands and telemetry are supported.
-  - OceanWATERS and OWLAT have separate plans; the latter are in `ow_plexil/src/plans/owlat`.
-- Significant refactoring and renaming in the `ow_autonomy` repository.
-  - ow_autonomy package is now ow_plexil package.
-  - "autonomy node" is now the "executive node".
-  - autonomy_node.launch is now ow_exec.launch (with owlat_exec.launch for OWLAT).
-- PLEXIL plan selection interface.
-  - Executive node no longer needs restarting to run a new plan. 
-  - New GUI in RQT that allows plans to be staged and executed in sequence, with status feedback.
-  - New terminal interface.
-    - Prompts for new plan when no plan is executing.
-    - Command-line specification of plan is optional.
-    - No default plan (used to be `Demo.plx)`.
-- A set of PLEXIL plans that illustrate fault-handling patterns has been added.
+- The `ow_plexil` package is now built on a newer version of PLEXIL, 4.6 (though
+  must use the `OceanWATERS-v10.0` git tag).
+- ow_plexil package works with ROS Noetic version of JPL's OWLAT simulator.
+- ROS action goal state has been exposed to PLEXIL.
+- PLEXIL interface to new lander operations ArmMoveJoint(s), along with test
+  plans.
+- PLEXIL interface to lander light intensity.
 
 ## Upcoming Features
 
-The following features are planned for Release 10.  They are currently available on the `noetic-devel` branches of the OceanWATERS repositories.  This branch should be stable but is not as rigorously tested as the Release 9 based `master` branch.
+The following features are planned for Release 11.  They are currently available
+on the `noetic-devel` branches of the OceanWATERS repositories.  This branch
+should be stable but is not as rigorously tested as the Release 10 based
+`master` branch.
 
-- Fixed black image with lens flare.
+- New ROS action SetLightIntensity
 
 --------------------------------------------------------------------------------
 
@@ -131,7 +141,7 @@ The following features are planned for Release 10.  They are currently available
 
 ### Copyright
 
-Copyright © 2020-2021 United States Government as represented by the
+Copyright © 2020-2022 United States Government as represented by the
 Administrator of the National Aeronautics and Space
 Administration. All Rights Reserved.
 
