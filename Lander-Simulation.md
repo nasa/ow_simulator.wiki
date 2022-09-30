@@ -5,7 +5,17 @@ Table of Contents
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
   * [ROS Actions for Arm](#ros-actions-for-arm)
+    * [Stow](#stow)
+    * [Unstow](#unstow)
+    * [Guarded Move](#guarded-move)
+    * [Grind](#grind)
+    * [Dig Circular](#dig-circular)
+    * [Dig Linear](#dig-linear)
+    * [Deliver](#deliver)
+    * [Discard](#discard)
     * [ArmMoveJoint](#arm-move-joint)
+    * [ArmMoveJoints](#armmovejoints)
+    * [Stop](#stop)
   * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
   * [Lights](#lights)
@@ -44,7 +54,7 @@ solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
 of states with an optimal trajectory. RRT\* is more computationally intensive
 and, for this reason, it is used only for planning the sample delivery,
-grinding, and guarded move trajectories in order to have consistent solutions
+and guarded move trajectories in order to have consistent solutions
 among different action calls. For all other motion planning activities,
 RRTConnect is used.
 
@@ -110,14 +120,85 @@ arguments and associated default values. For example:
 ./dig_circular_action_client.py --help
 ```
 Arguments must be specified in the order they are listed in the help message.
-For all arguments not specified their default value will be used.
+For all arguments not specified their default value will be used. The following 
+ROS actions have been implemented in our simulation. 
 
+
+### Stow
+
+The lander starts in the default "Stowed" position. This is the  configuration that
+consumes minimal power to maintain the arm in that position. To bring the arm to a 
+stowed position from any other position use: 
+```
+./stow_action_client.py
+```
+
+
+### Unstow
+
+The Unstow command brings the arm to a safe configuration from which it is ready to
+perform any activity from any position. Typically use this command before using the
+arm for any other operation. Use the following command to use this feature.  
+```
+./unstow_action_client.py`
+```
+
+### Guarded Move
+
+Guarded move operation is used to detect the ground through arm motions. The arm is
+moved slowly near the ground and the the force torque sensor readings are used to
+detect the ground position. Ground detection at the default position can be used by
+the following command.
+
+```
+./guarded_move_action_client.py
+```
+The Guarded move command outputs the position of the ground. The Guarded move can be
+used at different location to generate a terrain profile. This can be used for grinding
+and digging activities. 
+
+### Grind
+
+A grinder is used as an excavation tool to trench hard materials before scoop can sample 
+from the ground. The grinding start location and length of trench can be specified.
+The default grind operation can be run using: 
+
+```
+./grind_action_client.py
+```
+
+### Dig Circular
+
+After a grinding motion the scoop end effector can be used  to dig out excavated or loose
+material. The scoop can perform circular motion at a particular position using the dig 
+circular client.
+```
+./dig_circular_action_client.py
+```
+
+### Dig Linear
+Dig out excavated or loose material with the scoop performing a linear trenching of the
+ground. This motion should also be performed after a Grind operation at the site. 
+Default usage:
+```
+./dig_linear_action_client.py
+```
+
+### Deliver
+
+After scoop has collected samples either through Dig Linear or Dig Circular operations, Deliver
+actions transfers the contents of the scoop to the Sample Transfer Dock. Use:
+```
+deliver_action_client.py
+```
+
+### Discard
+The purpose of this operation is to disregards tailings or unwanted samples. Discard 
+action moves the contents of the scoop somewhere above the terrain. Use:
+```
+./discard_action_client.py
+```
 ### ArmMoveJoint
-
-_**Important Note**: Use of this script/action can cause the arm to collide with
-the lander body and/or the terrain. Some, but not all, invalid motions will be
-denied by the motion planner (e.g. self-collision of the arm). Use this
-operation with extreme caution as it can break the simulation._
 
 The `ArmMoveJoint` action commands a specified arm joint.  Its action
 client script accepts three arguments: `relative`, `joint index`, and
@@ -142,16 +223,51 @@ Examples:
 Move the shoulder yaw joint to 0.5 radians:
 
 ```bash
-python3 arm_move_joint_client.py False 0 0.5
+./arm_move_joint_client.py False 0 0.5
 ```
 
 Move the shoulder pitch joint 0.5 radians from its current position:
 
 ```bash
-python3 arm_move_joint_clienet.py True 1 0.5
+./arm_move_joint_client.py True 1 0.5
+```
+### ArmMoveJoints 
+
+The `ArmMoveJoints` action commands all arm joints together.  Its action
+client script accepts two arguments: `relative` and
+`joint angles`. `relative` is a Boolean argument which when true moves
+the joints relative to its the current positions rather than an absolute
+location.  `joint angles`  is the desired position of the joints given in radians
+and the index corresponds to 1 to 5 in the following order.
+
+```
+  0:j_shou_yaw
+  1:j_shou_pitch
+  2:j_prox_pitch
+  3:j_dist_pitch
+  4:j_hand_yaw
+  5:j_scoop_yaw
 ```
 
-**Note**: The remaining arm actions are to be documented.
+Example usage:
+
+```bash
+./arm_move_joints_client.py false 0.1 0.1 0.1 0.1 0.1 0.1
+```
+
+_**Important Note**: Use of ArmMoveJoint/ArmMoveJoints can cause the arm to collide with
+the lander body and/or the terrain. Some, but not all, invalid motions will be
+denied by the motion planner (e.g. self-collision of the arm). Use this
+operation with extreme caution as it can break the simulation._
+
+### Stop
+
+At any stage of arm movement or planning the arm motion can be stopped by the Stop client, 
+Use:
+
+```
+./stop_action_client.py
+```
 
 ## Force Torque Sensor
 
