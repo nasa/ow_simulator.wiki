@@ -403,9 +403,7 @@ system under different loading conditions and to capture its operation in the
 form of a developed first-principles model. The model can then be used to
 estimate the current health of the battery packs and predict end of discharge
 and remaining useful life (RUL), i.e. time to reach the lowest usable voltage
-based on future loading conditions.  _Note that the current integrated model
-simulates a single cell. A battery pack model comprising multiple cells is
-currently in development._
+based on future loading conditions.
 
 The modular Generic Software Architecture for Prognostics (GSAP) tool integrates
 a battery model and a prognostics algorithm.  The prognostics algorithm employs
@@ -437,17 +435,19 @@ and Modeling section of this user guide.
 
 See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and \[Daigle2013\] for additional details.
 
-## Power System Node
+## Power System Pack
 
-Using the battery model described above, the ROS node implementing the power
-system takes into account the power used by joint actions, and it publishes
-three topics:
+The multi-cell battery model must manage several different cells (or nodes) at once.
+Each requires an individual prediction from GSAP on a per-cycle basis, and these predictions must be organized and published to other components in the lander.
+The power system pack handles this by initializing every node and performing a loop
+where each node generates input data (power draw, voltage, and temperature) that is sent by the pack to their respective GSAP prognoser via a message bus. Once a prognoser receives all necessary input data, it will create a prediction that is handled and eventually returned to the pack. Once all predictions for a cycle have been returned, the
+pack publishes three topics:
 
 | ROS topic                                  | Description                                                             |
 |--------------------------------------------|-------------------------------------------------------------------------|
-| `/power_system_node/state_of_charge`       | Median estimation of the current battery voltage level.                 |
-| `/power_system_node/remaining_useful_life` | The current median prediction for time left until the end of discharge. |
-| `/power_system_node/battery_temperature`   | The current best estimate of battery temperature.                       |
+| `/power_system_node/state_of_charge`       | **Minimum** of all state of charge predictions (_median estimations of the current battery voltage level_).                 |
+| `/power_system_node/remaining_useful_life` | **Minimum** of all remaining useful life predictions (_The current median prediction for time left until the end of discharge_). |
+| `/power_system_node/battery_temperature`   | **Maximum** of all battery temperature predictions (_The current best estimate of battery temperature_). |
 
 The topics are published each time a new average mechanical power output value
 is received from the lander.  The average computing power and average power
@@ -461,6 +461,20 @@ Faults may also be injected into the node described above to simulate power
 system failures or operations in battery- constrained situations. The types of
 faults and specific descriptions to the scenarios they simulate can be found in
 the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
+
+## Power System Node
+
+The battery model consists of several nodes connected to the pack, and 
+the role of each node is to generate the relevant inputs to GSAP's prognosers
+each cycle. When called, it will generate a current wattage, voltage, and temperature estimate. See ``runPrognoser()`` within ``PowerSystemNode.cpp`` for details on how each estimation is generated.
+
+Any value modifiers (e.g. additional power draw from activated faults) are then added to the estimations. These estimations are then used by the pack as inputs to a GSAP prognoser.
+
+***NOTE:*** Mechanical power may not currently be evenly distributed across all power system nodes. Each node currently has its own callback function whenever mechanical power is published. Future work may need to update this function (e.g. divide the power by the number of nodes within the callback function, assuming that is the proper way to handle mechanical power distribution across a battery pack).
+
+## Prediction Handler
+
+GSAP requires utilizing its asychronous prognoser implementation in order to receive multiple predictions at once. This requires additional logic regarding input and output handling, and is managed by the ``PredictionHandler`` class. Whenever predictions are published to the message bus the class is subscribed to, the ``processMessage()`` callback function takes the prediction and obtains the RUL, SoC, and battery temperature values from it. These are then stored in reference variables to be used by the power system pack for publishing as ROS topics.
 
 # Tables of Lander Activities
 
