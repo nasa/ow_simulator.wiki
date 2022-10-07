@@ -21,6 +21,7 @@ Table of Contents
   * [Lights](#lights)
   * [Cameras](#cameras)
 * [Power System](#power-system)
+  * [Power System Pack](#power-system-pack)
   * [Power System Node](#power-system-node)
 * [Tables of Lander Activities](#tables-of-lander-activities)
   * [Table of Arm Activities](#table-of-arm-activities)
@@ -120,15 +121,15 @@ arguments and associated default values. For example:
 ./dig_circular_action_client.py --help
 ```
 Arguments must be specified in the order they are listed in the help message.
-For all arguments not specified their default value will be used. The following 
-ROS actions have been implemented in our simulation. 
+For all arguments not specified their default value will be used. The following
+ROS actions have been implemented in our simulation.
 
 
 ### Stow
 
 The lander starts in the default "Stowed" position. This is the  configuration that
-consumes minimal power to maintain the arm in that position. To bring the arm to a 
-stowed position from any other position use: 
+consumes minimal power to maintain the arm in that position. To bring the arm to a
+stowed position from any other position use:
 ```
 ./stow_action_client.py
 ```
@@ -138,7 +139,7 @@ stowed position from any other position use:
 
 The Unstow command brings the arm to a safe configuration from which it is ready to
 perform any activity from any position. Typically use this command before using the
-arm for any other operation. Use the following command to use this feature.  
+arm for any other operation. Use the following command to use this feature.
 ```
 ./unstow_action_client.py`
 ```
@@ -155,13 +156,13 @@ the following command.
 ```
 The Guarded move command outputs the position of the ground. The Guarded move can be
 used at different location to generate a terrain profile. This can be used for grinding
-and digging activities. 
+and digging activities.
 
 ### Grind
 
-A grinder is used as an excavation tool to trench hard materials before scoop can sample 
+A grinder is used as an excavation tool to trench hard materials before scoop can sample
 from the ground. The grinding start location and length of trench can be specified.
-The default grind operation can be run using: 
+The default grind operation can be run using:
 
 ```
 ./grind_action_client.py
@@ -170,7 +171,7 @@ The default grind operation can be run using:
 ### Dig Circular
 
 After a grinding motion the scoop end effector can be used  to dig out excavated or loose
-material. The scoop can perform circular motion at a particular position using the dig 
+material. The scoop can perform circular motion at a particular position using the dig
 circular client.
 ```
 ./dig_circular_action_client.py
@@ -178,7 +179,7 @@ circular client.
 
 ### Dig Linear
 Dig out excavated or loose material with the scoop performing a linear trenching of the
-ground. This motion should also be performed after a Grind operation at the site. 
+ground. This motion should also be performed after a Grind operation at the site.
 Default usage:
 ```
 ./dig_linear_action_client.py
@@ -193,7 +194,7 @@ deliver_action_client.py
 ```
 
 ### Discard
-The purpose of this operation is to disregards tailings or unwanted samples. Discard 
+The purpose of this operation is to disregards tailings or unwanted samples. Discard
 action moves the contents of the scoop somewhere above the terrain. Use:
 ```
 ./discard_action_client.py
@@ -231,7 +232,7 @@ Move the shoulder pitch joint 0.5 radians from its current position:
 ```bash
 ./arm_move_joint_client.py True 1 0.5
 ```
-### ArmMoveJoints 
+### ArmMoveJoints
 
 The `ArmMoveJoints` action commands all arm joints together.  Its action
 client script accepts two arguments: `relative` and
@@ -262,7 +263,7 @@ operation with extreme caution as it can break the simulation._
 
 ### Stop
 
-At any stage of arm movement or planning the arm motion can be stopped by the Stop client, 
+At any stage of arm movement or planning the arm motion can be stopped by the Stop client,
 Use:
 
 ```
@@ -464,7 +465,7 @@ the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fau
 
 ## Power System Node
 
-The battery model consists of several nodes connected to the pack, and 
+The battery model consists of several nodes connected to the pack, and
 the role of each node is to generate the relevant inputs to GSAP's prognosers
 each cycle. When called, it will generate a current wattage, voltage, and temperature estimate. See ``runPrognoser()`` within ``PowerSystemNode.cpp`` for details on how each estimation is generated.
 
