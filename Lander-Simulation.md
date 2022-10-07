@@ -23,6 +23,7 @@ Table of Contents
 * [Power System](#power-system)
   * [Power System Pack](#power-system-pack)
   * [Power System Node](#power-system-node)
+  * [Prediction Handler](#prediction-handler)
 * [Tables of Lander Activities](#tables-of-lander-activities)
   * [Table of Arm Activities](#table-of-arm-activities)
   * [Table of Mast Activities](#table-of-mast-activities)
