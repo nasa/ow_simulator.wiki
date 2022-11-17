@@ -18,6 +18,7 @@ Table of Contents
   * [Remaining Useful Life](#remaining-useful-life)
   * [Battery shutdown](#battery-shutdown)
 * [Force Torque Sensor Faults](#force-torque-sensor-faults)
+* [Camera Faults](#camera-faults)
 * [Usage](#usage)
    * [rqt](#rqt)
    * [Python script](#python-script)
@@ -334,6 +335,23 @@ observed f/t sensor response:
 | Signal Bias | ![](./media/ft_sensor_signal_bias.png) |
 | Increased Signal Noise | ![](./media/ft_sensor_increased_signal_noise.png) |
 
+# Camera Faults
+
+OceanWATERS simulates a stereo camera and currently supports injecting a single
+fault, `camera_left_trigger_failure`. This fault simulates an event where a camera 
+is triggered, but no image is returned.
+
+The topic `/StereoCamera/left/image_trigger` must be enabled for the fault detection
+node to update, either to report a detected fault or to exonerate a fault that is no 
+longer being injected.
+
+When the `camera_left_trigger_failure` fault is enabled, the fault injection node 
+will not publish the topic containing camera point cloud data (`/StereoCamera/left/image_raw`).
+The fault detection node subscribing to the image_trigger and image_raw topics will 
+observe a delay in message timestamps, and then report the delay as an error.
+
+This error will be published as a `CAM_EXECUTION_ERROR` in the `SystemFaults` message, and
+as a `Hardware` error in the `CamFaults` message.
 
 # Usage
 
@@ -388,13 +406,13 @@ propagate to the rest of the simulation.
 
 # Fault Flags
 
-There are four ROS topics, with associated message types, that provide
+There are five ROS topics, with associated message types, that provide
 a comprehensive summary of faults status in the lander.  These topics
 are also called _fault flags_ and are bit fields that encode various
 fault conditions.  The fault flags and their message definitions is as
 follows.
 
-1) `SystemFaults` message, published on the `/system_faults_status` topic.
+1) `SystemFaults` message, published on the `/faults/system_faults_status` topic.
 
 ```
 Header header
@@ -411,7 +429,7 @@ uint64 PT_EXECUTION_ERROR = 128
 uint64 LANDER_EXECUTION_ERROR = 256
 ```
 
-2) `ArmFaults` message, published on the `/arm_faults_status` topic.
+2) `ArmFaults` message, published on the `/faults/arm_faults_status` topic.
 
 ```
 Header header
@@ -428,7 +446,7 @@ int32 NoForceData = 8
 ```
 
 3) `PtFaults` (pan/tilt faults) message, published on the
-`/pt_faults_status` topic.
+`/faults/pt_faults_status` topic.
 
 ```
 Header header
@@ -438,7 +456,16 @@ int32 Hardware = 1
 int32 JointLimit = 2
 ```
 
-4) `PowerFaults` message, published on the `/power_faults_status` topic.
+4) `PowerFaults` message, published on the `/faults/power_faults_status` topic.
+
+```
+Header header
+int32 value
+int32 None = 0
+int32 Hardware = 1
+```
+
+5) `CamFaults` message, published on the `/faults/cam_faults_status` topic.
 
 ```
 Header header
