@@ -341,14 +341,16 @@ OceanWATERS simulates a stereo camera and currently supports injecting a single
 fault, `camera_left_trigger_failure`. This fault simulates an event where a camera 
 is triggered, but no image is returned.
 
-The topic `/StereoCamera/left/image_trigger` must be enabled for the fault detection
-node to update, either to report a detected fault or to exonerate a fault that is no 
-longer being injected.
+Unlike other faults in the simulator, injecting the trigger failure alone is not
+sufficient for detecting this fault later.  The fault is detected when the trigger is
+actually activated, i.e. by publishing an empty message on the topic
+`/StereoCamera/left/image_trigger`.
 
-When the `camera_left_trigger_failure` fault is enabled, the fault injection node 
-will not publish the topic containing camera point cloud data (`/StereoCamera/left/image_raw`).
-The fault detection node subscribing to the image_trigger and image_raw topics will 
-observe a delay in message timestamps, and then report the delay as an error.
+Similarly, when this fault is cleared, the exoneration of the fault does not occur
+until the camera is triggered again.
+
+This fault works by inhibiting the publishing of the captured point cloud, 
+on the topic `/StereoCamera/left/image_raw`, after the camera is triggered.
 
 This error will be published as a `CAM_EXECUTION_ERROR` in the `SystemFaults` message, and
 as a `Hardware` error in the `CamFaults` message.
