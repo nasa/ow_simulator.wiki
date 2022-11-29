@@ -129,6 +129,11 @@ RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
 ```
 
+```
+[ERROR]: Got a callback on a goalHandle that we're not tracking. This is an internal 
+SimpleActionClient/ActionClient bug. This could also be a GoalID collision.
+```
+
 ## Build issues
 
 ### irg_open
