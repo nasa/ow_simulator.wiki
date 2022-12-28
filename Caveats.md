@@ -117,6 +117,13 @@ ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 simulation whenever there is a collision).
 ```
 
+### Shutdown errors and warnings
+The following occurs when the simulation is shutdown. It may be ignored.
+
+```
+[ERROR] Could not stop controller 'limbs_controller' since it is not running
+```
+
 ### Misc errors and warnings
 
 The following errors and warnings (listed in arbitrary order) sometimes occur
