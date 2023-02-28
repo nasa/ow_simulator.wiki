@@ -5,7 +5,17 @@ Table of Contents
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
   * [ROS Actions for Arm](#ros-actions-for-arm)
+    * [Stow](#stow)
+    * [Unstow](#unstow)
+    * [Guarded Move](#guarded-move)
+    * [Grind](#grind)
+    * [Dig Circular](#dig-circular)
+    * [Dig Linear](#dig-linear)
+    * [Deliver](#deliver)
+    * [Discard](#discard)
     * [ArmMoveJoint](#arm-move-joint)
+    * [ArmMoveJoints](#armmovejoints)
+    * [Stop](#stop)
   * [Force Torque Sensor](#force-torque-sensor)
 * [Mast Pan/Tilt Head](#mast-pantilt-head)
   * [Lights](#lights)
@@ -44,7 +54,7 @@ solution will be found with a probability approaching one. RRT\* is applicable
 to systems with simple dynamics, as it relies on the ability to connect any pair
 of states with an optimal trajectory. RRT\* is more computationally intensive
 and, for this reason, it is used only for planning the sample delivery,
-grinding, and guarded move trajectories in order to have consistent solutions
+and guarded move trajectories in order to have consistent solutions
 among different action calls. For all other motion planning activities,
 RRTConnect is used.
 
@@ -193,11 +203,6 @@ action dumps the contents of the scoop somewhere above the terrain. Use:
 
 ### ArmMoveJoint
 
-_**Important Note**: Use of this script/action can cause the arm to collide with
-the lander body and/or the terrain. Some, but not all, invalid motions will be
-denied by the motion planner (e.g. self-collision of the arm). Use this
-operation with extreme caution as it can break the simulation._
-
 The `ArmMoveJoint` action commands a specified arm joint.  Its action
 client script accepts three arguments: `relative`, `joint index`, and
 `joint angle`. `relative` is a Boolean argument which when true moves
@@ -252,6 +257,11 @@ Example usage:
 ```bash
 ./arm_move_joints_client.py false 0.1 0.1 0.1 0.1 0.1 0.1
 ```
+
+_**Important Note**: Use of ArmMoveJoint/ArmMoveJoints can cause the arm to collide with
+the lander body and/or the terrain. Some, but not all, invalid motions will be
+denied by the motion planner (e.g. self-collision of the arm). Use this
+operation with extreme caution as it can break the simulation._
 
 ### Stop
 
