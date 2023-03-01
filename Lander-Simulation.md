@@ -4,22 +4,36 @@ Table of Contents
 * [Introduction](#introduction)
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
-  * [ROS Actions for Arm](#ros-actions-for-arm)
-    * [Stow](#stow)
-    * [Unstow](#unstow)
-    * [Guarded Move](#guarded-move)
-    * [Grind](#grind)
-    * [Dig Circular](#dig-circular)
-    * [Dig Linear](#dig-linear)
-    * [Deliver](#deliver)
-    * [Discard](#discard)
-    * [ArmMoveJoint](#arm-move-joint)
-    * [ArmMoveJoints](#armmovejoints)
-    * [Stop](#stop)
   * [Force Torque Sensor](#force-torque-sensor)
-* [Mast Pan/Tilt Head](#mast-pantilt-head)
+  * [ROS Actions for Arm](#ros-actions-for-arm)
+    * [ArmMoveCartesian](#armmovecartesian)
+    * [ArmMoveCartesianGuarded](#armmovecartesianguarded)
+    * [ArmMoveJoint](#armmovejoint)
+    * [ArmMoveJoints](#armmovejoints)
+    * [ArmMoveJointsGuarded](#armmovejointsguarded)
+    * [ArmFindSurface](#armfindsurface)
+    * [ArmStop](#armstop)
+    * [ArmStow](#armstow)
+    * [ArmUnstow](#armunstow)
+    * [GuardedMove](#guardedmove-deprecated)
+* [Lander Mast](#mast-pantilt-head)
   * [Lights](#lights)
   * [Cameras](#cameras)
+  * [ROS Actions for Lander Mast](#ros-actions-for-lander-mast)
+    * [CameraCapture](#cameracapture)
+    * [CameraSetExposure](#camerasetexposure)
+    * [LightSetIntensity](#lightsetintensity)
+    * [PanTiltMoveCartesian](#pantiltmovecartesian)
+    * [PanTiltMoveJoints](#pantiltmovejoints)
+    * [Pan](#pan)
+    * [Tilt](#tilt)
+* [Lander Tasks](#lander-tasks)
+  * [DockIngestSample](#dockingestsample)
+  * [TaskDeliverSample](#taskdeliversample)
+  * [TaskDiscardSample](#taskdiscardsample)
+  * [TaskGrind](#taskgrind)
+  * [TaskScoopCircular](#taskscoopcircular)
+  * [TaskScoopLinear](#taskscooplinear)
 * [Power System](#power-system)
   * [Power System Node](#power-system-node)
 * [Tables of Lander Activities](#tables-of-lander-activities)
@@ -35,7 +49,8 @@ robotic arm that ends in a three-pronged end-effector selector, and a sample
 dock for collecting scooped material.
 
 The simulated lander is modeled after the design developed by JPL for the
-proposed [Europa Lander Mission \[SDT2016\]](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
+proposed [Europa Lander Mission \[SDT2016\]]
+(https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
 The lander model is simulated in Gazebo, with kinematic and dynamic properties
 specified in Gazebo’s URDF (Unified Robotic Description Format) representation.
 Lander URDF definition files are located in `ow_lander/urdf`.
@@ -106,55 +121,136 @@ in [Table of Arm Activities](#table-of-arm-activities).
 
 ## ROS Actions for Arm
 
-Arm activities are called via their _ROS Actions_ interface. With ROS actions
-one can command the arm without blocking and receive real-time feedback about
-the end-effector's position. The
-[autonomy package](https://github.com/nasa/ow_autonomy) implements its PLEXIL
-commands using the very same ROS Action interface, and third-party autonomy
-modules may do the same.
+Arm activities are called via their _ROS Actions_ interface. With ROS Actions
+one can command the arm without blocking. The [autonomy package]
+(https://github.com/nasa/ow_autonomy) implements its PLEXIL
+commands using the ROS Action interface, and third-party autonomy module may do
+the same via the [actionlib API]
+(http://wiki.ros.org/actionlib_tutorials/Tutorials).
 
-ROS actions may be called from the command line using the action client scripts
-provided in `ow_lander/scripts`. The flags `-h|--help` will reveal their
-arguments and associated default values. For example:
+ROS Actions may be called from the command line using the executable action
+client scripts provided in `ow_lander/scripts`. The flags `-h|--help` will
+reveal their arguments and associated default values. For example:
 ```
-./dig_circular_action_client.py --help
+rosrun ow_lander arm_move_cartesian.py --help
 ```
-Arguments must be specified in the order they are listed in the help message.
-For all arguments not specified their default value will be used. The following
-ROS actions have been implemented in our simulation.
+The following ROS Actions have been implemented for control of the arm.
+**Note** Sample handling actions, such as for digging a trench, can be found in
+the [Lander Tasks](#lander-tasks) section.
+
+### ArmMoveCartesian
+Moves end-effector to the commanded pose.
+|              |  ArmMoveCartesian                                             |
+| --:          | :--                                                           |
+| **Goal**     | **int32** frame <br> **bool** relative <br> **Pose** pose     |
+| **Feedback** | **Pose** pose                                                 |
+| **Result**   | **Pose** final_pose                                           |
+| **Client Script** | `arm_move_cartesian.py`                                  |
+
+### ArmMoveCartesianGuarded
+Moves end-effector to the commanded pose and stop when sufficient resistance is
+encountered in the end-effector force/torque sensor.
+|              |  ArmMoveCartesianGuarded                                      |
+| --:          | :--                                                           |
+| **Goal**     | **int32** frame <br> **bool** relative <br> **Pose** pose <br> **float64** force_threshold <br> **float64** torque_threshold |
+| **Feedback** | **Pose** pose <br> **float64** force <br> **float64** torque  |
+| **Result**   | **Pose** final_pose <br> **float64** final_force <br> **float64** final_torque |
+| **Client Script** | `arm_move_cartesian_guarded.py`                          |
+
+### ArmMoveJoint[^1]
+Command position of an arm joint.
+|              | ArmMoveJoint                                                  |
+| --:          | :--                                                           |
+| **Goal**     | **bool** relative <br> **int32** joint <br> **float64** angle |
+| **Feedback** | **float64[7]** angles                                         |
+| **Result**   | **float64[7]** final_angles                                   |
+| **Client Script** | `arm_move_joint.py`                                      |
+
+#### Possible Values of `joint`
+| Value  | Arm Joint               |
+| --:    | :--                     |
+|  0     | shoulder yaw            |
+|  1     | shoulder pitch          |
+|  2     | proximal pitch          |
+|  3     | distal pitch            |
+|  4     | hand yaw                |
+|  5     | scoop yaw               |
+
+### ArmMoveJoints[^1]
+Command positions of all arm joints at once.
+|              | ArmMoveJoints                                                 |
+| --:          | :--                                                           |
+| **Goal**     | **bool** relative <br> **float64[7]** angles                  |
+| **Feedback** | **float64[7]** angles                                         |
+| **Result**   | **float64[7]** final_angles                                   |
+| **Client Script** | `arm_move_joints.py`                                     |
+
+### ArmMoveJointsGuarded[^1]
+Set position of all arm joints and stop when sufficient resistance is
+encountered in the end-effector force/torque sensor.
+|              | ArmMoveJointsGuarded                                          |
+| --:          | :--                                                           |
+| **Goal**     | **bool** relative <br> **float64[7]** angles <br> **float64** force_threshold <br> **float64** torque_threshold |
+| **Feedback** | **float64[7]** angles <br> **float64** force <br> **float64** torque |
+| **Result**   | **float64[7]** final_angles <br> **float64** final_force <br> **float64** final_torque |
+| **Client Script** | `arm_move_joints_guarded.py`                             |
 
 
-### Stow
+### ArmFindSurface
+Poke surface with the end-effector.
+|              | ArmFindSurface                                                |
+| --:          | :--                                                           |
+| **Goal**     | **int32** frame <br> **bool** relative <br> **Point** position <br> **Vector3** normal <br> **float64** distance <br> **float64** overdrive <br> **float64** force_threshold <br> **float64** torque_threshold |
+| **Feedback** | **Pose** pose <br> **float64** distance <br> **float64** force <br> **float64** torque |
+| **Result**   | **Pose** final_pose <br> **float64** final_distance <br> **float64** final_force <br> **float64** final_torque |
+| **Client Script** | `arm_find_surface.py`                                    |
 
-The lander starts in the default "Stowed" position. This is the  configuration
-that consumes minimal power to maintain the arm in that position. To bring the
-arm to a stowed position from any other position use:
-```
-./stow_action_client.py
-```
 
+### ArmStop
+Immediately cease any arm movement or sample handling tasks and abort its
+corresponding ROS Action.
+|              | ArmStop                                                       |
+| --:          | :--                                                           |
+| **Goal**     | _none_                                                        |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `arm_stop.py`                                            |
 
-### Unstow
+### ArmStow
+Move lander arm to stowed configuration. This is the same configuration that the
+arm starts the simulation in, and is the configuration that consumes the least
+amount of power to maintain.
+|              | ArmStow                                                       |
+| --:          | :--                                                           |
+| **Goal**     | _none_                                                        |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `arm_stow.py`                                            |
 
-The Unstow command brings the arm to a safe configuration from which it is ready
-to perform any activity. Typically use this command before using the arm for any
-other operation. Use the following command to use this feature.
-```
-./unstow_action_client.py`
-```
+### ArmUnstow
+Move lander arm to unstowed configuration. It is good practice to do this prior
+to most arm operations, so long as sample is not being held inside the scoop.
+|              | ArmUnstow                                                     |
+| --:          | :--                                                           |
+| **Goal**     | _none_                                                        |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `arm_unstow.py`                                          |
 
-### Guarded Move
-
+### GuardedMove (deprecated)
 Guarded move operation is used to detect the ground through arm motions. The arm
-is moved slowly near the ground and the the force torque sensor readings are
-used to detect the ground position. Ground detection at the default position can
-be used by the following command.
+is moved slowly towards the ground and the the force torque sensor readings are
+used to detect contact.
+|              | GuardedMove                                                   |
+| --:          | :--                                                           |
+| **Goal**     | **Point** start <br> **Point** normal <br> **float32** search_distance |
+| **Feedback** | **Point** current                                             |
+| **Result**   | **Point** final <br> **bool** success                         |
+| **Client Script** | `guarded_move.py`                                        |
 
-```
-./guarded_move_action_client.py
-```
-The Guarded move command outputs the position of the ground. The Guarded move
-can be used at different locations too.
+**Note** This arm activity has been deprecated in favor of [ArmFindSurface]
+(#armfindsurface), which is implements the same capability but with more
+options.
 
 ### Grind
 
