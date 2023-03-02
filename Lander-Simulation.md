@@ -149,7 +149,8 @@ the [Lander Tasks](#lander-tasks) section.
 
 ### ArmMoveCartesian
 
-Moves end-effector to the commanded pose.
+Moves end-effector to the commanded pose. `relative` and `frame` both dictate in
+what frame `pose` is interpreted in.
 
 |              |  ArmMoveCartesian                                             |
 | --:          | :--                                                           |
@@ -161,7 +162,8 @@ Moves end-effector to the commanded pose.
 ### ArmMoveCartesianGuarded
 
 Moves end-effector to the commanded pose and stop when sufficient resistance is
-encountered in the end-effector force/torque sensor.
+encountered in the end-effector force/torque sensor. `relative` and `frame` both
+dictate in what frame `pose` is interpreted in.
 
 |              |  ArmMoveCartesianGuarded                                      |
 | --:          | :--                                                           |
@@ -201,7 +203,9 @@ operation with extreme caution as it can break the simulation._
 
 ### ArmMoveJoints[^1]
 
-Command positions of all arm joints at once.
+Command positions of all arm joints at once. If `relative` is true, each joint
+will move to its current position plus the value of its corresponding value in
+`angles`.
 
 |              | ArmMoveJoints                                                 |
 | --:          | :--                                                           |
@@ -218,7 +222,9 @@ operation with extreme caution as it can break the simulation._
 ### ArmMoveJointsGuarded[^1]
 
 Set position of all arm joints and stop when sufficient resistance is
-encountered in the end-effector force/torque sensor.
+encountered in the end-effector force/torque sensor. If `relative` is true, each
+joint will move to its current position plus the value of its corresponding
+value in `angles`.
 
 |              | ArmMoveJointsGuarded                                          |
 | --:          | :--                                                           |
@@ -227,10 +233,14 @@ encountered in the end-effector force/torque sensor.
 | **Result**   | **float64[7]** final_angles <br> **float64** final_force <br> **float64** final_torque |
 | **Client Script** | `arm_move_joints_guarded.py`                             |
 
-
 ### ArmFindSurface
 
-Poke surface with the end-effector.
+Poke surface with the end-effector. `position` is the estimated surface position
+that will be poked. `relative` and `frame` both dictate in what frame `position`
+is interpreted in. `normal` is the estimated normal of the surface, and is
+always in the `base_link` frame. `distance` is the distance along the `normal`
+the poke trajectory will begin, and `overdrive` is the maximum distance the
+end-effector will drive past the estimated surface position.
 
 |              | ArmFindSurface                                                |
 | --:          | :--                                                           |
@@ -238,7 +248,6 @@ Poke surface with the end-effector.
 | **Feedback** | **Pose** pose <br> **float64** distance <br> **float64** force <br> **float64** torque |
 | **Result**   | **Pose** final_pose <br> **float64** final_distance <br> **float64** final_force <br> **float64** final_torque |
 | **Client Script** | `arm_find_surface.py`                                    |
-
 
 ### ArmStop
 
@@ -520,7 +529,7 @@ Deliver samples present in the scoop end-effector to the sample dock.
 | **Goal**     | _none_                                                        |
 | **Feedback** | _none_                                                        |
 | **Result**   | _none_                                                        |
-| **Client Script** | `dock_ingest_sample.py`                                  |
+| **Client Script** | `task_deliver_sample.py`                                 |
 
 ### TaskDiscardSample
 
@@ -646,9 +655,9 @@ three topics:
 
 | ROS topic                                  | Description                                                             |
 |--------------------------------------------|-------------------------------------------------------------------------|
-| `/power_system_node/state_of_charge`       | Median estimation of the current battery voltage level.                 |
-| `/power_system_node/remaining_useful_life` | The current median prediction for time left until the end of discharge. |
-| `/power_system_node/battery_temperature`   | The current best estimate of battery temperature.                       |
+| `/battery_state_of_charge`                 | Median estimation of the current battery voltage level.                 |
+| `/battery_remaining_useful_life`           | The current median prediction for time left until the end of discharge. |
+| `/battery_battery_temperature`             | The current best estimate of battery temperature.                       |
 
 The topics are published each time a new average mechanical power output value
 is received from the lander.  The average computing power and average power
@@ -665,37 +674,49 @@ the [Fault Injection and Modeling]
 (https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section
 of the user guide.
 
-# Tables of Lander Activities
+# Supplemental ROS Action Tables
 
 The different subsystems on-board the OceanWATERS lander can be commanded via
 *ROS Actions*. The activities and their associated action client scripts are
-summarized in the following tables.
+listed in the following tables.
 
 ## Table of Arm Activities
-| Arm Activities          | Description                                                                           | ROS Action Client<br />(in `ow_lander/scripts`) |
-| :--                     | :--                                                                                   | :--                                             |
-| Stow                    | Bring the arm to a stowed configuration that consumes minimal power to maintain.      | `stow_action_client.py`                         |
-| Unstow                  | Bring the arm to a safe configuration from which it is ready to perform any activity. | `unstow_action_client.py`                       |
-| Guarded Move            | Poke the ground to determine surface positions.                                       | `guarded_move_action_client.py`                 |
-| Grind                   | Use the excavation tool (grinder) to grind a trench out of hard material.             | `grind_action_client.py`                        |
-| Dig Circular            | Dig out excavated or loose material with the scoop performing a circular motion.      | `dig_circular_action_client.py`                 |
-| Dig Linear              | Dig out excavated or loose material with the scoop performing a linear motion.        | `dig_linear_action_client.py`                   |
-| Deliver                 | Deliver contents of the scoop to the Sample Transfer Dock.                            | `deliver_action_client.py`                      |
-| Discard                 | Discard contents of the scoop somewhere above the terrain.                            | `discard_action_client.py`                      |
-| Move Joint              | Move a single joint of the arm to a specified position or by a relative amount.       | `arm_move_joint_client.py`                      |
-| Move Joints             | Move all joints of the arm to specified positions or by relative amounts.             | `arm_move_joints_client.py`                     |
-| Stop                    | Stop movement in the arm and terminate whatever activity it is executing.             | `stop_action_client.py`                         |
+
+| Arm Activities          | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
+| :--                     | :--                                                                  | :--                                                 |
+| ArmMoveCartesian        | Move end-effector to pose.                                           | `arm_move_cartesian.py`                             |
+| ArmMoveCartesianGuarded | Move end-effector to pose; stop for resistance.                      | `arm_move_cartesian_guarded.py`                     |
+| ArmMoveJoint            | Set position of a joint in the arm.                                  | `arm_move_joint.py`                                 |
+| ArmMoveJoints           | Move arm to a configuration of joint positions.                      | `arm_move_joints.py`                                |
+| ArmMoveJointsGuarded    | Move arm to a configuration of joint positions; stop for resistance. | `arm_move_joints_guarded.py`                        |
+| ArmFindSurface          | Poke surface with the end-effector.                                  | `arm_find_surface.py`                               |
+| ArmStop                 | Cease arm movement and abort arm action.                             | `arm_stop.py`                                       |
+| ArmStow                 | Move arm to the stowed configuration.                                | `arm_stow.py`                                       |
+| ArmUnstow               | Move arm to the unstowed configuration.                              | `arm_unstow.py`                                     |
+| GuardedMove             | Deprecated version of ArmFindSurface.                                | `guarded_move.py`                                   |
 
 ## Table of Mast Activities
-| Mast Activities     | Description                                             | ROS Action Client<br />(in `ow_lander/scripts`) |
-| :--                 | :--                                                     | :--                                             |
-| Antenna Pan & Tilt  | Pan and/or tilt the antenna mast to specific positions. | `antenna_pan_tilt_action_client.py`             |
-| Set Light Level     | Change the intensity of each mast light individually.   | Action not yet available, instead use <br /> `rosservice call /lander/light "name: 'left' intensity: 0.0"` <br /> where `name` is either "left" or "right" and `intensity` is a value between 0.0 and 1.0. |
 
-## Table of Sample Transfer Dock Activities
-| Sample Dock Transfer Activities | Description                                       | ROS Action Client<br />(in `ow_lander/scripts`) |
-| :--                             | :--                                               | :--                                             |
-| Sample Ingest                   | Ingests sample contained inside the sample dock.  | `dock_ingest_sample_action_client.py`           |
+| Mast Activities         | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
+| :--                     | :--                                                                  | :--                                                 |
+| CameraCapture           | Capture images with both mast cameras.                               | `camera_capture.py`                                 |
+| CameraSetExposure       | Set exposure level of both mast cameras.                             | `camera_set_exposure.py`                            |
+| LightSetIntensity       | Set intensity of either mast spotlight.                              | `light_set_intensity.py`                            |
+| PanTiltMoveCartesian    | Pan and tilt lander mast to look at a point in space.                | `pan_tilt_move_cartesian.py`                        |
+| PanTiltMoveJoints       | Pan and tilt lander mast to provided pan and tilt joint positions.   | `pan_tilt_move_joints.py`                           |
+| Pan                     | Change only the pan position of lander mast.                         | `pan.py`                                            |
+| Tilt                    | Change only the tilt position of lander mast.                        | `tilt.py`                                          |
+
+## Table of Lander Tasks
+
+| Lander Tasks            | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
+| :--                     | :--                                                                  | :--                                                 |
+| DockIngestSample        | Ingests sample contained inside the sample dock.                     | `dock_ingest_sample.py`                             |
+| TaskDeliverSample       | Deliver sample present in the scoop to sample dock.                  | `task_deliver_sample.py`                            |
+| TaskDiscardSample       | Discard sample present in the scoop above some point on the surface. | `task_discard_sample.py`                            |
+| TaskGrind               | Process hard surface material into tailings.                         | `task_grind.py`                                     |
+| TaskScoopCircular       | Clear out tailings using a circular scooping motion.                 | `task_scoop_circular.py`                            |
+| TaskScoopLinear         | Clear out tailings using a linear scooping motion.                   | `task_scoop_linear.py`                              |
 
 --------------------------------------------------------------------------------
 
@@ -705,3 +726,8 @@ Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
 \[Daigle2013\] M. Daigle and C. Kulkarni, “Electrochemistry based Battery
 Modeling for Prognostics”, Annual Conference of the Prognostics and Health
 Management Society (PHM 2013), October 2013, New Orleans, LA.
+
+[^1]: The 7th value of arm joint arrays exists only to support OWLAT's 7 DoF arm
+and should be ignored when using OceanWATERS, which has a 6 DoF arm. When
+constructing an array of positions to be sent to **ArmMoveJoints** one can
+simply set the 7th value to zero.
