@@ -22,7 +22,7 @@ Table of Contents
 
 Whenever a sufficiently high current draw is induced, typically through
 injecting a power fault, the value of the telemetry
-`/power_system_node/remaining_useful_life` will drop to 0 within a few readings.
+`/battery_remaining_useful_life` will drop to 0 within a few readings.
 A fix for this problem is in the works at the time of this writing.
 
 ### No motion plan found
