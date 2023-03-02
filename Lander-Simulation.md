@@ -726,8 +726,9 @@ listed in the following tables.
 ## Available Activity Frames
 
 For those activities or tasks that support the `frame` parameter, the following
-is a table of the allowed frames. In the accompanying diagrams, 🔴red🔴 rod is
-the x-axis, 🟢green🟢 rod is the y-axis, and 🔵blue🔵 rod is the z-axis.
+is a table of the allowed frames. In the accompanying diagrams, the 🔴red🔴 rod
+is the x-axis, the 🟢green🟢 rod is the y-axis, and the 🔵blue🔵 rod is the
+z-axis.
 
 | Gazebo Frame  | Index | Description                             | Diagram                                                       |
 | --:           | ---   | :--                                     | ---                                                           |
