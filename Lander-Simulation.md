@@ -37,10 +37,11 @@ Table of Contents
   * [TaskScoopLinear](#taskscooplinear)
 * [Power System](#power-system)
   * [Power System Node](#power-system-node)
-* [Tables of Lander Activities](#tables-of-lander-activities)
-  * [Table of Arm Activities](#table-of-arm-activities)
-  * [Table of Mast Activities](#table-of-mast-activities)
-  * [Table of Sample Dock Activities](#table-of-sample-dock-activities)
+* [Supplemental Activity Tables](#supplemental-activity-tables)
+  * [Summary of Arm Activities](#summary-of-arm-activities)
+  * [Summary of Mast Activities](#summary-of-mast-activities)
+  * [Summary of Sample Dock Activities](#summary-of-sample-dock-activities)
+  * [Available Activity Frames](#available-activity-frames)
 
 # Introduction
 
@@ -144,8 +145,9 @@ reveal their arguments and associated default values. For example:
 rosrun ow_lander arm_move_cartesian.py --help
 ```
 The following ROS Actions have been implemented for control of the arm.
-**Note** Sample handling actions, such as for digging a trench, can be found in
-the [Lander Tasks](#lander-tasks) section.
+
+_**NOTE** Sample handling actions, such as for digging a trench, can be found in
+the [Lander Tasks](#lander-tasks) section._
 
 ### ArmMoveCartesian
 
@@ -186,20 +188,20 @@ the joint will move to its current position plus the value of `angle`.
 
 #### Possible Values of `joint`
 
-| Value  | Arm Joint               |
-| --:    | :--                     |
-|  0     | shoulder yaw            |
-|  1     | shoulder pitch          |
-|  2     | proximal pitch          |
-|  3     | distal pitch            |
-|  4     | hand yaw                |
-|  5     | scoop yaw               |
+| Index | Arm Joint                |
+| --:   | :--                      |
+|  0    | shoulder yaw             |
+|  1    | shoulder pitch           |
+|  2    | proximal pitch           |
+|  3    | distal pitch             |
+|  4    | hand yaw                 |
+|  5    | scoop yaw                |
+|  6    | _ignored by OceanWATERS_ |
 
-
-_**Important Note**: Use of ArmMoveJoint can cause the arm to collide with
-the lander body and/or the terrain. Some, but not all, invalid motions will be
-denied by the motion planner (e.g. self-collision of the arm). Use this
-operation with extreme caution as it can break the simulation._
+_**WARNING** Use of ArmMoveJoint can cause the arm to collide with the lander
+body and/or the terrain. Some, but not all, invalid motions will be denied by
+the motion planner (e.g. self-collision of the arm). Use this operation with
+extreme caution as it can break the simulation._
 
 ### ArmMoveJoints[^1]
 
@@ -214,10 +216,10 @@ will move to its current position plus the value of its corresponding value in
 | **Result**   | **float64[7]** final_angles                                   |
 | **Client Script** | `arm_move_joints.py`                                     |
 
-_**Important Note**: Use of ArmMoveJoints can cause the arm to collide with
-the lander body and/or the terrain. Some, but not all, invalid motions will be
-denied by the motion planner (e.g. self-collision of the arm). Use this
-operation with extreme caution as it can break the simulation._
+_**WARNING** Use of ArmMoveJoints can cause the arm to collide with the lander
+body and/or the terrain. Some, but not all, invalid motions will be denied by
+the motion planner (e.g. self-collision of the arm). Use this operation with
+extreme caution as it can break the simulation._
 
 ### ArmMoveJointsGuarded[^1]
 
@@ -235,12 +237,12 @@ value in `angles`.
 
 ### ArmFindSurface
 
-Poke surface with the end-effector. `position` is the estimated surface position
-that will be poked. `relative` and `frame` both dictate in what frame `position`
-is interpreted in. `normal` is the estimated normal of the surface, and is
-always in the `base_link` frame. `distance` is the distance along the `normal`
-the poke trajectory will begin, and `overdrive` is the maximum distance the
-end-effector will drive past the estimated surface position.
+Poke surface with the scoop end-effector. `position` is the estimated surface
+position that will be poked. `relative` and `frame` both dictate in what frame
+`position` is interpreted in. `normal` is the estimated normal of the surface,
+and is always in the `base_link` frame. `distance` is the distance along the
+`normal` the poke trajectory will begin, and `overdrive` is the maximum distance
+the end-effector will drive past the estimated surface position.
 
 |              | ArmFindSurface                                                |
 | --:          | :--                                                           |
@@ -299,9 +301,11 @@ used to detect contact.
 | **Result**   | **Point** final <br> **bool** success                         |
 | **Client Script** | `guarded_move.py`                                        |
 
-**Note** This arm activity has been deprecated in favor of [ArmFindSurface]
-(#armfindsurface), which is implements the same capability but with more
-options.
+_**NOTE** In general this action is replaced by ArmFindSurface, however PLEXIL
+plans still rely on GuardedMove to find the ground position.  Eventually, the
+plans will be updated to get this information through [ArmFindSurface]
+(#armfindsurface), which supports all the functionality of GuardedMove, and
+more._
 
 ## Force Torque Sensor
 
@@ -565,8 +569,8 @@ direction perpendicular to that vector.
 | **Result**   | **Point** final                                               |
 | **Client Script** | `task_grind.py`                                          |
 
-**Note** Changes to the TaskGrind's Goal, Feedback, and Result more similar to
-commands like TaskScoopCircular's are still pending.
+_**NOTE** Changes to the TaskGrind's Goal, Feedback, and Result more similar to
+commands like TaskScoopCircular's are still pending._
 
 ### TaskScoopCircular
 
@@ -674,13 +678,13 @@ the [Fault Injection and Modeling]
 (https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section
 of the user guide.
 
-# Supplemental ROS Action Tables
+# Supplemental Activity Tables
 
 The different subsystems on-board the OceanWATERS lander can be commanded via
 *ROS Actions*. The activities and their associated action client scripts are
 listed in the following tables.
 
-## Table of Arm Activities
+## Summary of Arm Activities
 
 | Arm Activities          | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
@@ -695,7 +699,7 @@ listed in the following tables.
 | ArmUnstow               | Move arm to the unstowed configuration.                              | `arm_unstow.py`                                     |
 | GuardedMove             | Deprecated version of ArmFindSurface.                                | `guarded_move.py`                                   |
 
-## Table of Mast Activities
+## Summary of Mast Activities
 
 | Mast Activities         | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
@@ -707,7 +711,7 @@ listed in the following tables.
 | Pan                     | Change only the pan position of lander mast.                         | `pan.py`                                            |
 | Tilt                    | Change only the tilt position of lander mast.                        | `tilt.py`                                          |
 
-## Table of Lander Tasks
+## Summary of Lander Tasks
 
 | Lander Tasks            | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
@@ -717,6 +721,18 @@ listed in the following tables.
 | TaskGrind               | Process hard surface material into tailings.                         | `task_grind.py`                                     |
 | TaskScoopCircular       | Clear out tailings using a circular scooping motion.                 | `task_scoop_circular.py`                            |
 | TaskScoopLinear         | Clear out tailings using a linear scooping motion.                   | `task_scoop_linear.py`                              |
+
+
+## Available Activity Frames
+
+For those activities or tasks that support the `frame` parameter, the following
+is a table of the allowed frames. In the accompanying diagrams, 🔴red🔴 rod is
+the x-axis, 🟢green🟢 rod is the y-axis, and 🔵blue🔵 rod is the z-axis.
+
+| Gazebo Frame  | Index | Description                             | Diagram                                                       |
+| --:           | ---   | :--                                     | ---                                                           |
+| `base_link`   | 0     | Center bottom of lander. Does not move. | <img src="media/frame_diagram_l_scoop_link.png" width="400"/> |
+| `l_scoop_tip` | 1     | Tip of scoop blade. Moves with scoop.   | <img src="media/frame_diagram_base_link.png" width="400"/>    |
 
 --------------------------------------------------------------------------------
 
