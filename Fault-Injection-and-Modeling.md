@@ -141,7 +141,7 @@ respectively, is as follows.  The added power draw can be any value
 between 1 and 30 watts.
 
 ```bash
-rosrun dynamic_reconfigure dynparam set /faults high_power_draw [1.0-30.0]
+rosrun dynamic_reconfigure dynparam set /faults high_power_draw [1.0-20.0]
 rosrun dynamic_reconfigure dynparam set /faults activate_high_power_draw True
 ```
 
@@ -150,14 +150,14 @@ RQT provides a graphical user interface for the same:
 ![RQT faults interface](./images/rqt-power-faults.png)
 
 The `high_power_draw` selection has a slider bar that can be adjusted between 1W
-and 30W, and the exact wattage desired can also be typed into the box to its
+and 20W, and the exact wattage desired can also be typed into the box to its
 right.  The fault is injected by checking the `activate_high_power_draw` box.
 
 Using either the command line or RQT, the wattage increment can be dynamically
 adjusted while the fault is active.
 
 _**Note:** At present, the prognostics engine GSAP has an upper limit
-on wattage it can handle, and so its power input has been capped at 30
+on wattage it can handle, and so its power input has been capped at 20
 watts.  If the total power draw is greater than 30 watts, a warning to
 this effect will be printed in the simulator's terminal._
 
@@ -225,7 +225,7 @@ fallen below a predefined threshold.  This threshold is based on the lander's
 operational requirements and is currently set at 0.10 (10%).
 
 The following plot illustrates the typical effect of a sustained ~25
-watt power draw on the `/power_system_node/state_of_charge` telemetry.
+watt power draw on the `/battery_state_of_charge` telemetry.
 
 ![](./media/Low_SOC_Fault.jpg)
 
@@ -244,7 +244,7 @@ result in a multi-cell battery if one of the parallel banks of the
 battery pack were disconnected due to a connection failure.
 
 The following plot illustrates the typical effect of a sudden ~25 watt power
-draw on the `/power_system_node/state_of_charge` telemetry.  It is the sudden
+draw on the `/battery_state_of_charge` telemetry.  It is the sudden
 drop in charge that differentiates this fault from the low SOC fault.
 
 ![](./media/Instantaneous_Capacity_Loss_Fault.jpg)
@@ -264,7 +264,7 @@ present model, the battery will shut down if and when the
 aforementioned safety temperature threshold is reached.
 
 The following plot illustrates the typical effect of a sustained ~25 watt power
-draw on the `/power_system_node/battery_temperature` telemetry.  Note that in
+draw on the `/battery_temperature` telemetry.  Note that in
 practice, the battery may shut down before the safety limit is reached, because
 of the temperature's effect on SOC.
 
@@ -273,7 +273,7 @@ of the temperature's effect on SOC.
 # Remaining Useful Life
 
 The estimated remaining useful life (RUL) of the battery, published on
-the topic `/power_system_node/remaining_useful_life`, should degrade
+the topic `/battery_remaining_useful_life`, should degrade
 linearly, at a rate that depends on the lander's power draw.  The
 following plot, produced by a standalone simulation using the
 prognostics engine, shows estimation of the inverse property, End of
@@ -298,9 +298,9 @@ Battery shutdown is indicated by all of the three battery telemetries
 having a value of 0.0:
 
 ```
-/power_system_node/state_of_charge
-/power_system_node/remaining_useful_life
-/power_system_node/battery_temperature
+/battery_state_of_charge
+/battery_remaining_useful_life
+/battery_temperature
 ```
 
 Specifically, when the either the SOC or battery temperature read 0.0, all three
@@ -352,8 +352,8 @@ until the camera is triggered again.
 This fault works by inhibiting the publishing of the captured point cloud, 
 on the topic `/StereoCamera/left/image_raw`, after the camera is triggered.
 
-This error will be published as a `CAM_EXECUTION_ERROR` in the `SystemFaults` message, and
-as a `Hardware` error in the `CamFaults` message.
+This error will be published as a `CAMERA_EXECUTION_ERROR` in the `SystemFaultsStatus` message, and
+as a `NO_IMAGE` error in the `CameraFaultsStatus` message.
 
 # Usage
 
@@ -414,7 +414,7 @@ are also called _fault flags_ and are bit fields that encode various
 fault conditions.  The fault flags and their message definitions is as
 follows.
 
-1) `SystemFaults` message, published on the `/faults/system_faults_status` topic.
+1) `SystemFaultsStatus` message, published on the `/system_faults_status` topic.
 
 ```
 Header header
@@ -424,56 +424,59 @@ uint64 SYSTEM = 1
 uint64 ARM_GOAL_ERROR = 2
 uint64 ARM_EXECUTION_ERROR = 4
 uint64 TASK_GOAL_ERROR = 8
-uint64 CAM_GOAL_ERROR = 16
-uint64 CAM_EXECUTION_ERROR = 32
-uint64 PT_GOAL_ERROR = 64
-uint64 PT_EXECUTION_ERROR = 128
-uint64 LANDER_EXECUTION_ERROR = 256
+uint64 CAMERA_GOAL_ERROR = 16
+uint64 CAMERA_EXECUTION_ERROR = 32
+uint64 PAN_TILT_GOAL_ERROR = 64
+uint64 PAN_TILT_EXECUTION_ERROR = 128
+uint64 POWER_EXECUTION_ERROR = 256
 ```
 
-2) `ArmFaults` message, published on the `/faults/arm_faults_status` topic.
-
-```
-Header header
-int32 value
-int32 None = 0
-int32 Hardware = 1
-int32 TrajectoryGeneration = 2
-int32 Collision = 3
-int32 EStop = 4
-int32 PositionLimit = 5
-int32 TorqueLimit = 6
-int32 VelocityLimit = 7
-int32 NoForceData = 8
-```
-
-3) `PtFaults` (pan/tilt faults) message, published on the
-`/faults/pt_faults_status` topic.
+2) `ArmFaultsStatus` message, published on the `/arm_faults_status` topic.
 
 ```
 Header header
-int32 value
-int32 None = 0
-int32 Hardware = 1
-int32 JointLimit = 2
+uint64 value
+uint64 NONE                  = 0
+uint64 HARDWARE              = 1
+uint64 TRAJECTORY_GENERATION = 2
+uint64 COLLISION             = 4
+uint64 E_STOP                = 8
+uint64 POSITION_LIMIT        = 16
+uint64 JOINT_TORQUE_LIMIT    = 32
+uint64 VELOCITY_LIMIT        = 64
+uint64 NO_FORCE_DATA         = 128
+uint64 FORCE_TORQUE_LIMIT    = 256
 ```
 
-4) `PowerFaults` message, published on the `/faults/power_faults_status` topic.
+3) `PanTiltFaultsStatus` message, published on the
+`/pan_tilt_faults_status` topic.
 
 ```
 Header header
-int32 value
-int32 None = 0
-int32 Hardware = 1
+uint64 value
+uint64 NONE = 0
+uint64 PAN_JOINT_LOCKED = 1
+uint64 TILT_JOINT_LOCKED = 2
 ```
 
-5) `CamFaults` message, published on the `/faults/cam_faults_status` topic.
+4) `PowerFaultsStatus` message, published on the `/power_faults_status` topic.
 
 ```
 Header header
-int32 value
-int32 None = 0
-int32 Hardware = 1
+uint64 value
+uint64 NONE                        = 0
+uint64 LOW_STATE_OF_CHARGE         = 1
+uint64 INSTANTANEOUS_CAPACITY_LOSS = 2
+uint64 THERMAL_FAULT               = 4
+```
+
+5) `CameraFaultsStatus` message, published on the `/camera_faults_status` topic.
+
+```
+Header header
+uint64 value
+uint64 NONE     = 0
+uint64 NO_IMAGE = 1
 ```
 
 # Altering and remapping telemetry
