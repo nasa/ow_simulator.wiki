@@ -2,6 +2,7 @@ Table of Contents
 =================
 
 * [Introduction](#introduction)
+  * [Document Shorthand](#document-shorthand)
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
   * [Force Torque Sensor](#force-torque-sensor)
@@ -54,6 +55,14 @@ proposed [Europa Lander Mission \[SDT2016\]]
 The lander model is simulated in Gazebo, with kinematic and dynamic properties
 specified in Gazebo’s URDF (Unified Robotic Description Format) representation.
 Lander URDF definition files are located in `ow_lander/urdf`.
+
+## Document Shorthand
+
+When describing ROS Action Goal/Feedback/Result definitions the following
+shorthands are employed.
+* **Point** refers to the **geometry_msgs/Point** message type
+* **Pose** refers to the **geometry_msgs/Pose** message type
+* **Vector3** refers to the **geometry_msgs/Vector3** message type
 
 # Dynamics and Kinematic Modeling
 
@@ -139,7 +148,9 @@ The following ROS Actions have been implemented for control of the arm.
 the [Lander Tasks](#lander-tasks) section.
 
 ### ArmMoveCartesian
+
 Moves end-effector to the commanded pose.
+
 |              |  ArmMoveCartesian                                             |
 | --:          | :--                                                           |
 | **Goal**     | **int32** frame <br> **bool** relative <br> **Pose** pose     |
@@ -148,8 +159,10 @@ Moves end-effector to the commanded pose.
 | **Client Script** | `arm_move_cartesian.py`                                  |
 
 ### ArmMoveCartesianGuarded
+
 Moves end-effector to the commanded pose and stop when sufficient resistance is
 encountered in the end-effector force/torque sensor.
+
 |              |  ArmMoveCartesianGuarded                                      |
 | --:          | :--                                                           |
 | **Goal**     | **int32** frame <br> **bool** relative <br> **Pose** pose <br> **float64** force_threshold <br> **float64** torque_threshold |
@@ -158,7 +171,10 @@ encountered in the end-effector force/torque sensor.
 | **Client Script** | `arm_move_cartesian_guarded.py`                          |
 
 ### ArmMoveJoint[^1]
-Command position of an arm joint.
+
+Command position of an arm joint. `angle` is in radians. If `relative` is true,
+the joint will move to its current position plus the value of `angle`.
+
 |              | ArmMoveJoint                                                  |
 | --:          | :--                                                           |
 | **Goal**     | **bool** relative <br> **int32** joint <br> **float64** angle |
@@ -167,6 +183,7 @@ Command position of an arm joint.
 | **Client Script** | `arm_move_joint.py`                                      |
 
 #### Possible Values of `joint`
+
 | Value  | Arm Joint               |
 | --:    | :--                     |
 |  0     | shoulder yaw            |
@@ -176,8 +193,16 @@ Command position of an arm joint.
 |  4     | hand yaw                |
 |  5     | scoop yaw               |
 
+
+_**Important Note**: Use of ArmMoveJoint can cause the arm to collide with
+the lander body and/or the terrain. Some, but not all, invalid motions will be
+denied by the motion planner (e.g. self-collision of the arm). Use this
+operation with extreme caution as it can break the simulation._
+
 ### ArmMoveJoints[^1]
+
 Command positions of all arm joints at once.
+
 |              | ArmMoveJoints                                                 |
 | --:          | :--                                                           |
 | **Goal**     | **bool** relative <br> **float64[7]** angles                  |
@@ -185,9 +210,16 @@ Command positions of all arm joints at once.
 | **Result**   | **float64[7]** final_angles                                   |
 | **Client Script** | `arm_move_joints.py`                                     |
 
+_**Important Note**: Use of ArmMoveJoints can cause the arm to collide with
+the lander body and/or the terrain. Some, but not all, invalid motions will be
+denied by the motion planner (e.g. self-collision of the arm). Use this
+operation with extreme caution as it can break the simulation._
+
 ### ArmMoveJointsGuarded[^1]
+
 Set position of all arm joints and stop when sufficient resistance is
 encountered in the end-effector force/torque sensor.
+
 |              | ArmMoveJointsGuarded                                          |
 | --:          | :--                                                           |
 | **Goal**     | **bool** relative <br> **float64[7]** angles <br> **float64** force_threshold <br> **float64** torque_threshold |
@@ -197,7 +229,9 @@ encountered in the end-effector force/torque sensor.
 
 
 ### ArmFindSurface
+
 Poke surface with the end-effector.
+
 |              | ArmFindSurface                                                |
 | --:          | :--                                                           |
 | **Goal**     | **int32** frame <br> **bool** relative <br> **Point** position <br> **Vector3** normal <br> **float64** distance <br> **float64** overdrive <br> **float64** force_threshold <br> **float64** torque_threshold |
@@ -207,8 +241,10 @@ Poke surface with the end-effector.
 
 
 ### ArmStop
+
 Immediately cease any arm movement or sample handling tasks and abort its
 corresponding ROS Action.
+
 |              | ArmStop                                                       |
 | --:          | :--                                                           |
 | **Goal**     | _none_                                                        |
@@ -217,9 +253,11 @@ corresponding ROS Action.
 | **Client Script** | `arm_stop.py`                                            |
 
 ### ArmStow
+
 Move lander arm to stowed configuration. This is the same configuration that the
 arm starts the simulation in, and is the configuration that consumes the least
 amount of power to maintain.
+
 |              | ArmStow                                                       |
 | --:          | :--                                                           |
 | **Goal**     | _none_                                                        |
@@ -228,8 +266,10 @@ amount of power to maintain.
 | **Client Script** | `arm_stow.py`                                            |
 
 ### ArmUnstow
+
 Move lander arm to unstowed configuration. It is good practice to do this prior
 to most arm operations, so long as sample is not being held inside the scoop.
+
 |              | ArmUnstow                                                     |
 | --:          | :--                                                           |
 | **Goal**     | _none_                                                        |
@@ -238,9 +278,11 @@ to most arm operations, so long as sample is not being held inside the scoop.
 | **Client Script** | `arm_unstow.py`                                          |
 
 ### GuardedMove (deprecated)
+
 Guarded move operation is used to detect the ground through arm motions. The arm
 is moved slowly towards the ground and the the force torque sensor readings are
 used to detect contact.
+
 |              | GuardedMove                                                   |
 | --:          | :--                                                           |
 | **Goal**     | **Point** start <br> **Point** normal <br> **float32** search_distance |
@@ -252,122 +294,6 @@ used to detect contact.
 (#armfindsurface), which is implements the same capability but with more
 options.
 
-### Grind
-
-A grinder is used as an excavation tool to trench hard materials before scoop
-can sample from the ground. The default grind operation can be run using:
-
-```
-./grind_action_client.py
-```
-
-### Dig Circular
-
-After a grinding motion the scoop end effector can be used  to dig out excavated
-or loose material. The scoop can perform circular motion at a particular
-position using the dig circular client.
-```
-./dig_circular_action_client.py
-```
-
-### Dig Linear
-
-Dig out excavated or loose material with the scoop by performing a circular
-motion, followed by a linear motion, and finally followed by a one more circular
-motion. This motion should also be performed after a Grind operation at the
-site. Default usage:
-```
-./dig_linear_action_client.py
-```
-
-### Deliver
-
-After scoop has collected samples either through Dig Linear or Dig Circular
-operations, the Deliver action transfers the contents of the scoop to the Sample
-Transfer Dock. Use:
-```
-deliver_action_client.py
-```
-
-### Discard
-
-Instead of Delivering the samples, they can be discarded as well. The Discard
-action dumps the contents of the scoop somewhere above the terrain. Use:
-```
-./discard_action_client.py
-```
-
-### ArmMoveJoint
-
-The `ArmMoveJoint` action commands a specified arm joint.  Its action
-client script accepts three arguments: `relative`, `joint index`, and
-`joint angle`. `relative` is a Boolean argument which when true moves
-the joint relative to its the current position rather than an absolute
-location.  `joint index` can take values from 0 to 5 which specify arm
-joints as follows.
-
-```
-  0:j_shou_yaw
-  1:j_shou_pitch
-  2:j_prox_pitch
-  3:j_dist_pitch
-  4:j_hand_yaw
-  5:j_scoop_yaw
-```
-
-`joint angle` is the desired position of the joint given in radians.
-
-Examples:
-
-Move the shoulder yaw joint to 0.5 radians:
-
-```bash
-./arm_move_joint_client.py False 0 0.5
-```
-
-Move the shoulder pitch joint 0.5 radians from its current position:
-
-```bash
-./arm_move_joint_client.py True 1 0.5
-```
-### ArmMoveJoints 
-
-The `ArmMoveJoints` action commands all arm joints together.  Its action client
-script accepts two arguments: `relative` and `joint angles`. `relative` is a
-Boolean argument which when true moves the joints relative to its the current
-positions rather than an absolute location.  `joint angles`  is the desired
-position of the joints given in radians and the index corresponds to 1 to 5 in
-the following order.
-
-```
-  0:j_shou_yaw
-  1:j_shou_pitch
-  2:j_prox_pitch
-  3:j_dist_pitch
-  4:j_hand_yaw
-  5:j_scoop_yaw
-```
-
-Example usage:
-
-```bash
-./arm_move_joints_client.py false 0.1 0.1 0.1 0.1 0.1 0.1
-```
-
-_**Important Note**: Use of ArmMoveJoint/ArmMoveJoints can cause the arm to collide with
-the lander body and/or the terrain. Some, but not all, invalid motions will be
-denied by the motion planner (e.g. self-collision of the arm). Use this
-operation with extreme caution as it can break the simulation._
-
-### Stop
-
-At any stage of arm movement or planning the arm motion can be stopped by the
-Stop client, use:
-
-```
-./stop_action_client.py
-```
-
 ## Force Torque Sensor
 
 <img src="media/ft_sensor_dist_pitch.png" width="300px"/>
@@ -377,48 +303,37 @@ Stop client, use:
 The arm has been equipped with an F/T sensor that measures forces and torques
 that are applied on the *distal pitch joint*. The location of this joint can
 be seen in **Figure 2**. The F/T sensor publishes its readings on the
-`/ft_sensor_dist_pitch` topic at a default rate of 200Hz. To view these readings
-simply execute the following command:
+`/arm_end_effector_torque` topic at a default rate of 200Hz. To view these
+readings simply execute the following command:
 
 ```bash
-rostopic echo /ft_sensor_dist_pitch
+rostopic echo /arm_end_effector_torque
 ```
 
-Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
+Each reading is represented as [geometry_msgs/WrenchStamped]
+(http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
 message.  All the values are expressed in reference to the child link of distal
 pitch joint which is _l_wrist_. The lander itself relies on readings of the F/T
-sensor when carrying some of its operations such as the guarded move activity.
+sensor when carrying some of its operations such as guarded arm movements and
+**ArmFindSurface**.
 
-Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
-message.  All the values are expressed in newton-metre with reference to the
-child link of distal pitch joint which is *l_wrist*.  The lander itself relies
-on readings of the F/T sensor when carrying some of its operations such as the
-guarded move activity.
-
-# Mast Pan/Tilt Head
+# Lander Mast
 
 A high gain antenna is mounted on a pan/tilt head. The antenna is designed to
-cover the full sky. It is possible to point the antenna at a particular
-direction in the sky using the Antenna Pan & Tilt activity.
+cover the full sky. It is possible to point the antenna at a direction in the
+sky using either pan/tilt joint positions or Cartesian space coordinates.
 
 ## Lights
 
 The lander has two spotlights on the top two corners of the antenna. The light
-intensity can be individually adjusted for each spotlight using the ROS Service
-`/lander/light`. The `name` argument accepts either `"left"` or `"right"` and
-the `intensity` argument must be in the inclusive range of 0.0 and 1.0.
-
-The following would set both spotlights to 50% intensity.
-
-```
-rosservice call /lander/light right 0.5
-rosservice call /lander/light left 0.5
-```
+intensity can be individually adjusted for each spotlight using the ROS Action
+**SetLightIntensity**.
 
 ### Further Reading
 
 For a better understanding of the illumination model used for both environment
-lights and lander lights, refer to the [Illumination section](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
+lights and lander lights, refer to the [Illumination section]
+(https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
 
 ## Cameras
 
@@ -456,7 +371,8 @@ The following ROS topics can be used to customize camera behavior. Camera
 specific parameters (`energy_conversion`, `read_noise`, `shot_noise`, and
 `adc_bits`) default to emulate MSL Mastcam-34 properties. The default exposure
 is tuned to capture a properly exposed image in daylight on Europa. Sensor gain
-and gamma default to having no effect.
+and gamma default to having no effect. Exposure can additionally be set with
+the ROS Action **CameraSetExposure**.
 
 | ROS topic                                                                                             | Default Value | Units        |
 | ---                                                                                                   | ---           | ---          |
@@ -490,7 +406,192 @@ camera instead of the lander camera.
 
 ### Further Reading
 
-For additional usage details, see `irg_open/irg_gazebo_plugins/src/IRGCameraSimPlugins/README.md`
+For additional usage details, see
+`irg_open/irg_gazebo_plugins/src/IRGCameraSimPlugins/README.md`
+
+## ROS Actions for Lander Master
+
+### CameraCapture
+
+Capture images with both mast cameras.
+
+|              | CameraCapture                                                 |
+| --:          | :--                                                           |
+| **Goal**     | _none_                                                        |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `camera_capture.py`                                      |
+
+### CameraSetExposure
+
+Set mast camera exposure level. `automatic` is there only for OWLAT, and does
+nothing in OceanWATERS because exposure must be set manually. If the provided
+value for `exposure` is equal to or less than 0 the current exposure setting
+will be retained.
+
+|              | CameraSetExposure                                             |
+| --:          | :--                                                           |
+| **Goal**     | **bool** automatic <br> **float64** exposure                  |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `camera_set_exposure.py`                                 |
+
+### LightSetIntensity
+
+Set intensity of either mast spotlights. `name` can be either "left" or "right",
+corresponding to the left and right mast spotlights. `intensity` must be between
+0 and 1, 1 being the brightest setting.
+
+|              | LightSetIntensity                                             |
+| --:          | :--                                                           |
+| **Goal**     | **string** name <br> **float64** intensity                    |
+| **Feedback** | _none_                                                        |
+| **Result**   | **bool** success <br> **string** message                      |
+| **Client Script** | `light_set_intensity.py`                                 |
+
+### PanTiltMoveCartesian
+
+Pan and tilt lander mast to point stereo-cameras at a point in space. `frame`
+selects in which reference frame `point` will be interpreted.
+
+|              | PanTiltMoveCartesian                                          |
+| --:          | :--                                                           |
+| **Goal**     | **int32** frame <br> **Point** point                          |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `pan_tilt_move_cartesian.py`                             |
+
+### PanTiltMoveJoints
+
+Pan and tilt lander master to provided pan and tilt joint positions.
+
+|              | PanTiltMoveJoints                                             |
+| --:          | :--                                                           |
+| **Goal**     | **float64** pan <br> **float64** tilt                         |
+| **Feedback** | **float64** pan_position <br> **float64** tilt_position       |
+| **Result**   | **float64** pan_position <br> **float64** tilt_position       |
+| **Client Script** | `pan_tilt_move_joints.py`                                |
+
+### Pan
+
+Change only the pan position of lander mast.
+
+|              | Pan                                                           |
+| --:          | :--                                                           |
+| **Goal**     | **float64** pan                                               |
+| **Feedback** | **float64** pan_position                                      |
+| **Result**   | **float64** pan_position                                      |
+| **Client Script** | `pan.py`                                                 |
+
+### Tilt
+
+Change only the tilt position of lander mast.
+
+|              | Tilt                                                          |
+| --:          | :--                                                           |
+| **Goal**     | **float64** tilt                                              |
+| **Feedback** | **float64** tilt_position                                     |
+| **Result**   | **float64** tilt_position                                     |
+| **Client Script** | `tilt.py`                                                |
+
+# Lander Tasks
+Here we list all other activities the lander can do and can be invoked via ROS
+Action calls.
+
+### DockIngestSample
+
+Ingest material present in the sample dock. If no sample is present,
+the `sample_ingested` Result parameter will be False.
+
+|              | DockIngestSample                                              |
+| --:          | :--                                                           |
+| **Goal**     | _none_                                                        |
+| **Feedback** | _none_                                                        |
+| **Result**   | **bool** sample_ingested                                      |
+| **Client Script** | `dock_ingest_sample.py`                                  |
+
+
+### TaskDeliverSample
+
+Deliver samples present in the scoop end-effector to the sample dock.
+
+|              | TaskDeliverSample                                             |
+| --:          | :--                                                           |
+| **Goal**     | _none_                                                        |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `dock_ingest_sample.py`                                  |
+
+### TaskDiscardSample
+
+Samples in the scoop end-effector can be discarded if it is of no scientific
+value. The Discard action dumps the contents of the scoop somewhere above a spot
+on the terrain indicated by `point`. `height` is the distance above the surface
+the scoop will position itself for the dump. `relative` and `frame` both dictate
+in what frame `point` is interpreted in.
+
+|              | TaskDiscardSample                                             |
+| --:          | :--                                                           |
+| **Name**     |                                                               |
+| **Goal**     | **int32** frame <br> **bool** relative <br> **Point** point <br> **float64** height |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `task_discard_sample.py`                                 |
+
+### TaskGrind
+
+The grinder end-effector is used to process hard surface material into tailings
+that can be then be removed with a scoop task for processing or disposal.
+
+If `parallel` is True, the trench will extend out from the surface position,
+indicated by `x_start` and `y_start`, in the direction parallel to the vector
+that connects the lander base to the surface position by a distance of `length`.
+If `parallel` is False, the trench will extend from the same position but in a
+direction perpendicular to that vector.
+
+|              | TaskGrind                                                     |
+| --:          | :--                                                           |
+| **Goal**     | **float32** x_start <br> **float32** y_start <br> **float32** depth <br> **float32** length <br> **bool** parallel <br> **float32** ground_position |
+| **Feedback** | **Point** current                                             |
+| **Result**   | **Point** final                                               |
+| **Client Script** | `task_grind.py`                                          |
+
+**Note** Changes to the TaskGrind's Goal, Feedback, and Result more similar to
+commands like TaskScoopCircular's are still pending.
+
+### TaskScoopCircular
+
+The scoop end-effector is used to excavate tailings left over from a grind task.
+The scoop digs with a circular motion at a position on the surface indicated by
+`point`. `relative` and `frame` both dictate in what frame `point` is
+interpreted in.
+
+If `parallel` is True, the scoop will start its dig at the surface position,
+indicated by `point`, facing away from the lander and move in the direction
+parallel to the vector that connects the lander base to the surface position.
+If `parallel` is False, the scoop will face and move in a direction
+perpendicular to that vector.
+
+|              | TaskScoopCircular                                             |
+| --:          | :--                                                           |
+| **Goal**     | **int32** frame <br> **bool** relative <br> **Point** point <br> **float64** depth <br> **bool** parallel |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `task_scoop_circular.py`                                 |
+
+### TaskScoopLinear
+
+The scoop end-effector is used to excavate tailings left over from a grind task.
+The scoop digs with a linear motion that starts at the position on the surface
+indicated by `point`. `relative` and `frame` both dictate in what frame `point`
+is interpreted in.
+
+|              | TaskScoopLinear                                               |
+| --:          | :--                                                           |
+| **Goal**     | **int32** frame <br> **bool** relative <br> **Point** point <br> **float64** depth <br> **float64** length |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `task_scoop_linear.py`                                   |
 
 # Power System
 
@@ -534,7 +635,8 @@ in battery-constrained situations.  The types of faults and specific
 descriptions of the scenarios they simulate can be found in the Fault Injection
 and Modeling section of this user guide.
 
-See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and \[Daigle2013\] for additional details.
+See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
+\[Daigle2013\] for additional details.
 
 ## Power System Node
 
@@ -559,7 +661,9 @@ implemented to realistically represent the power requirements of the system.
 Faults may also be injected into the node described above to simulate power
 system failures or operations in battery- constrained situations. The types of
 faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
+the [Fault Injection and Modeling]
+(https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section
+of the user guide.
 
 # Tables of Lander Activities
 
