@@ -5,7 +5,6 @@ Table of Contents
 =================
 
 * [Runtime issues](#runtime-issues)
-  * [Battery Remaining Useful Life](#battery-remaining-useful-life)
   * [No motion plan found](#no-motion-plan-found)
   * [Guarded Move failures](#guarded-move-failures)
   * [Scoop yaw fault during `DigLinear`](#scoop-yaw-fault-during-diglinear)
@@ -17,13 +16,6 @@ Table of Contents
   * [irg_open](#irg_open)
 
 ## Runtime issues
-
-### Battery Remaining Useful Life (RUL)
-
-Whenever a sufficiently high current draw is induced, typically through
-injecting a power fault, the value of the telemetry
-`/power_system_node/remaining_useful_life` will drop to 0 within a few readings.
-A fix for this problem is in the works at the time of this writing.
 
 ### No motion plan found
 
