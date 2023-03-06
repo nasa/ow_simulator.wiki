@@ -31,7 +31,7 @@ terminal. All action client scripts are located in
 
 4. Unstow the arm using an action client. In the second terminal, type
     ```bash
-    ./unstow_action_client.py
+    ./arm_unstow.py
     ```
     Once the script is called, in **rviz** you will see a transparent rendering of
     OceanWATERS arm pivot outward. This shows the planned path. Another transparent
@@ -46,11 +46,11 @@ arguments of the various action client scripts. You can view their argument list
 by calling the scripts with either the `--help` or `-h` flag. Try this out on
 the Grind action client.
     ```bash
-    ./grind_action_client.py --help
+    ./task_grind.py --help
     ```
     You should see something like the following output
     ```bash
-    usage: grind_action_client.py [-h] [x_start] [y_start] [depth] [length] [parallel] [ground_position]
+    usage: task_grind.py [-h] [x_start] [y_start] [depth] [length] [parallel] [ground_position]
 
     positional arguments:
       x_start          X coordinate of grinding starting point (default: 1.65)
@@ -68,7 +68,7 @@ the Grind action client.
 
 6. Try calling the grind action using its action client script.
     ```bash
-    ./grind_action_client.py
+    ./task_grind.py
     ```
     Since no arguments were provided, all grind action parameters will be set to
     their default values.
@@ -80,15 +80,15 @@ the Grind action client.
 
 ## Calling Action Clients with Parameters
 
-7. Now try calling the dig linear action, but this time lets pass our own
+7. Now try calling the scoop linear action, but this time lets pass our own
 parameters to the action by calling the action client script with arguments.
 Since the arguments are positional, this requires typing out all arguments up to
 and including the ones you wish to change. So say we want to dig in the default
 position (which matches where the grinder just ground out a trench), but we want
-to perform a more shallow dig. The help message for dig linear tells us what
+to perform a more shallow dig. The help message for scoop linear tells us what
 default values to use.
     ```bash
-    usage: dig_linear_action_client.py [-h] [x_start] [y_start] [depth] [length] [ground_position]
+    usage: task_scoop_linear.py [-h] [x_start] [y_start] [depth] [length] [ground_position]
 
     positional arguments:
       x_start          X coordinate of trenching starting point (default: 1.46)
@@ -103,7 +103,7 @@ default values to use.
     So to keep `x_start` and `y_start` their default value, but change the value of
     `depth` we would type
         ```bash
-        ./dig_linear_action_client.py 1.46 0.0 0.005
+        ./task_scoop_linear.py 1.46 0.0 0.005
         ```
     This should result in a dig linear at half the default depth.
     <p align="center"><img src="./media/gazebo_dig_linear.png" width="40%" ></p>
