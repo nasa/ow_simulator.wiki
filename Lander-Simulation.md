@@ -661,7 +661,7 @@ three topics:
 |--------------------------------------------|-------------------------------------------------------------------------|
 | `/battery_state_of_charge`                 | Median estimation of the current battery voltage level.                 |
 | `/battery_remaining_useful_life`           | The current median prediction for time left until the end of discharge. |
-| `/battery_battery_temperature`             | The current best estimate of battery temperature.                       |
+| `/battery_temperature`                     | The current best estimate of battery temperature.                       |
 
 The topics are published each time a new average mechanical power output value
 is received from the lander.  The average computing power and average power
