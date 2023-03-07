@@ -732,8 +732,8 @@ z-axis.
 
 | Gazebo Frame  | Index | Description                             | Diagram                                                       |
 | --:           | ---   | :--                                     | ---                                                           |
-| `base_link`   | 0     | Center bottom of lander. Does not move. | <img src="media/frame_diagram_l_scoop_link.png" width="400"/> |
-| `l_scoop_tip` | 1     | Tip of scoop blade. Moves with scoop.   | <img src="media/frame_diagram_base_link.png" width="400"/>    |
+| `base_link`   | 0     | Center bottom of lander. Does not move. | <img src="media/frame_diagram_base_link.png" width="400"/> |
+| `l_scoop_tip` | 1     | Tip of scoop blade. Moves with scoop.   | <img src="media/frame_diagram_l_scoop_link.png" width="400"/>    |
 
 --------------------------------------------------------------------------------
 
