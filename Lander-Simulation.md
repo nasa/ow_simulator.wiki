@@ -17,7 +17,7 @@ Table of Contents
     * [ArmStow](#armstow)
     * [ArmUnstow](#armunstow)
     * [GuardedMove](#guardedmove-deprecated)
-* [Lander Mast](#mast-pantilt-head)
+* [Lander Mast](#lander-mast)
   * [Lights](#lights)
   * [Cameras](#cameras)
   * [ROS Actions for Lander Mast](#ros-actions-for-lander-mast)
@@ -174,7 +174,7 @@ dictate in what frame `pose` is interpreted in.
 | **Result**   | **Pose** final_pose <br> **float64** final_force <br> **float64** final_torque |
 | **Client Script** | `arm_move_cartesian_guarded.py`                          |
 
-### ArmMoveJoint[^1]
+### ArmMoveJoint
 
 Command position of an arm joint. `angle` is in radians. If `relative` is true,
 the joint will move to its current position plus the value of `angle`.
@@ -186,7 +186,15 @@ the joint will move to its current position plus the value of `angle`.
 | **Result**   | **float64[7]** final_angles                                   |
 | **Client Script** | `arm_move_joint.py`                                      |
 
-#### Possible Values of `joint`
+#### Arm Joint Indices
+
+The following table describes the possible values of `joint` when using 
+**ArmMoveJoint**. It also explains the **float64[7]** array in the following
+two actions, **ArmMoveJoints** and **ArmMoveJointsGuarded**. Note that the
+7th index exists only to support OWLAT's 7 DoF arm and should be ignored 
+when using OceanWATERS, which has a 6 DoF arm. When constructing an array 
+of positions to be sent with **ArmMoveJoints** one can simply set the 7th
+value to zero.
 
 | Index | Arm Joint                |
 | --:   | :--                      |
@@ -203,7 +211,7 @@ body and/or the terrain. Some, but not all, invalid motions will be denied by
 the motion planner (e.g. self-collision of the arm). Use this operation with
 extreme caution as it can break the simulation._
 
-### ArmMoveJoints[^1]
+### ArmMoveJoints
 
 Command positions of all arm joints at once. If `relative` is true, each joint
 will move to its current position plus the value of its corresponding value in
@@ -216,12 +224,15 @@ will move to its current position plus the value of its corresponding value in
 | **Result**   | **float64[7]** final_angles                                   |
 | **Client Script** | `arm_move_joints.py`                                     |
 
+Refer to the above table, [Arm Joint Indices](#arm-joint-indices), for the 
+semantics of the **float64[7]** arrays.
+
 _**WARNING** Use of ArmMoveJoints can cause the arm to collide with the lander
 body and/or the terrain. Some, but not all, invalid motions will be denied by
 the motion planner (e.g. self-collision of the arm). Use this operation with
 extreme caution as it can break the simulation._
 
-### ArmMoveJointsGuarded[^1]
+### ArmMoveJointsGuarded
 
 Set position of all arm joints and stop when sufficient resistance is
 encountered in the end-effector force/torque sensor. If `relative` is true, each
@@ -234,6 +245,9 @@ value in `angles`.
 | **Feedback** | **float64[7]** angles <br> **float64** force <br> **float64** torque |
 | **Result**   | **float64[7]** final_angles <br> **float64** final_force <br> **float64** final_torque |
 | **Client Script** | `arm_move_joints_guarded.py`                             |
+
+Refer to the above table, [Arm Joint Indices](#arm-joint-indices), for the 
+semantics of the **float64[7]** arrays.
 
 ### ArmFindSurface
 
@@ -732,8 +746,8 @@ z-axis.
 
 | Gazebo Frame  | Index | Description                             | Diagram                                                       |
 | --:           | ---   | :--                                     | ---                                                           |
-| `base_link`   | 0     | Center bottom of lander. Does not move. | <img src="media/frame_diagram_base_link.png" width="400"/> |
-| `l_scoop_tip` | 1     | Tip of scoop blade. Moves with scoop.   | <img src="media/frame_diagram_l_scoop_link.png" width="400"/>    |
+| `base_link`   | 0     | Center bottom of lander. Does not move. | <img src="media/frame_diagram_base_link.png" width="400"/>    |
+| `l_scoop_tip` | 1     | Tip of scoop blade. Moves with scoop.   | <img src="media/frame_diagram_l_scoop_link.png" width="400"/> |
 
 --------------------------------------------------------------------------------
 
@@ -744,7 +758,3 @@ Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
 Modeling for Prognostics”, Annual Conference of the Prognostics and Health
 Management Society (PHM 2013), October 2013, New Orleans, LA.
 
-[^1]: The 7th value of arm joint arrays exists only to support OWLAT's 7 DoF arm
-and should be ignored when using OceanWATERS, which has a 6 DoF arm. When
-constructing an array of positions to be sent to **ArmMoveJoints** one can
-simply set the 7th value to zero.
