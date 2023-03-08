@@ -51,8 +51,7 @@ robotic arm that ends in a three-pronged end-effector selector, and a sample
 dock for collecting scooped material.
 
 The simulated lander is modeled after the design developed by JPL for the
-proposed [Europa Lander Mission \[SDT2016\]]
-(https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
+proposed [Europa Lander Mission \[SDT2016\]](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
 The lander model is simulated in Gazebo, with kinematic and dynamic properties
 specified in Gazebo’s URDF (Unified Robotic Description Format) representation.
 Lander URDF definition files are located in `ow_lander/urdf`.
@@ -132,11 +131,9 @@ in [Table of Arm Activities](#table-of-arm-activities).
 ## ROS Actions for Arm
 
 Arm activities are called via their _ROS Actions_ interface. With ROS Actions
-one can command the arm without blocking. The [autonomy package]
-(https://github.com/nasa/ow_autonomy) implements its PLEXIL
+one can command the arm without blocking. The [autonomy package](https://github.com/nasa/ow_autonomy) implements its PLEXIL
 commands using the ROS Action interface, and third-party autonomy module may do
-the same via the [actionlib API]
-(http://wiki.ros.org/actionlib_tutorials/Tutorials).
+the same via the [actionlib API](http://wiki.ros.org/actionlib_tutorials/Tutorials).
 
 ROS Actions may be called from the command line using the executable action
 client scripts provided in `ow_lander/scripts`. The flags `-h|--help` will
@@ -317,9 +314,9 @@ used to detect contact.
 
 _**NOTE** In general this action is replaced by ArmFindSurface, however PLEXIL
 plans still rely on GuardedMove to find the ground position.  Eventually, the
-plans will be updated to get this information through [ArmFindSurface]
-(#armfindsurface), which supports all the functionality of GuardedMove, and
-more._
+plans will be updated to get this information through 
+[ArmFindSurface](#armfindsurface), which supports all the functionality of 
+GuardedMove, and more._
 
 ## Force Torque Sensor
 
@@ -337,8 +334,7 @@ readings simply execute the following command:
 rostopic echo /arm_end_effector_torque
 ```
 
-Each reading is represented as [geometry_msgs/WrenchStamped]
-(http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
+Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
 message.  All the values are expressed in reference to the child link of distal
 pitch joint which is _l_wrist_. The lander itself relies on readings of the F/T
 sensor when carrying some of its operations such as guarded arm movements and
@@ -359,8 +355,7 @@ intensity can be individually adjusted for each spotlight using the ROS Action
 ### Further Reading
 
 For a better understanding of the illumination model used for both environment
-lights and lander lights, refer to the [Illumination section]
-(https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
+lights and lander lights, refer to the [Illumination section](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
 
 ## Cameras
 
@@ -688,9 +683,8 @@ implemented to realistically represent the power requirements of the system.
 Faults may also be injected into the node described above to simulate power
 system failures or operations in battery- constrained situations. The types of
 faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and Modeling]
-(https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section
-of the user guide.
+the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) 
+section of the user guide.
 
 # Supplemental Activity Tables
 
@@ -751,7 +745,7 @@ z-axis.
 
 --------------------------------------------------------------------------------
 
-\[SDT2016\] [Europa Lander Science Definition Team
+\[SDT2016\] [Europa Lander Science Definition Team 
 Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
 
 \[Daigle2013\] M. Daigle and C. Kulkarni, “Electrochemistry based Battery
