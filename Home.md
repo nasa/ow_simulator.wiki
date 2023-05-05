@@ -6,13 +6,20 @@ The OceanWATERS User Guide describes the purpose, usage, and operating
 environment of the OceanWATERS software. It is intended to help new users become
 quickly familiar with and productive using OceanWATERS.
 
-**_Scroll down for New Features in Release 11, and Upcoming Features in Release 12._**
+**_Scroll down for New Features in Release 11, and Upcoming Features
+  in future release._**
 
-Authors: Damiana Catanoso, Anjan Chakrabarty, Michael Dalal, Laurence
-Edwards, Jason Fugate, Anthony Koutroulis, Chetan Kulkarni, Lanssie
-Ma, Ussama Naal, Molly O’Connor, Thomas Stucky, Terence Welsh.
+Documentation authors: Damiana Catanoso, Anjan Chakrabarty, Michael
+Dalal, Laurence Edwards, Jason Fugate, Anthony Koutroulis, Chetan
+Kulkarni, Lanssie Ma, Ussama Naal, Molly O’Connor, Thomas Stucky,
+Terence Welsh.
 
-Custodian: K. Michael Dalal, Project Lead, NASA Ames Research Center
+Wiki custodian: K. Michael Dalal, Project Lead for OceanWATERS, NASA
+Ames Research Center
+
+See the project's top level [README
+file](https://github.com/nasa/ow_simulator/blob/master/README.md) for
+a comprehensive list of present and past group members.
 
 --------------------------------------------------------------------------------
 
@@ -176,10 +183,18 @@ New features in OceanWATERS Release 11 (compared to Release 10) are as follows.
 
 ## Upcoming Features
 
-The following features are planned for Release 12.  They are currently available
-on the `noetic-devel` branches of the OceanWATERS repositories.  This branch
-should be stable but is not as rigorously tested as the Release 11 based
-`master` branch.
+The following features are planned for an upcoming minor release 11.1:
+
+- PLEXIL interface to OWLAT Sim 5.3
+- A significantly refactored and reorganized ow_plexil package
+
+The following features are planned for Release 12 in late summer or
+fall 2023.  They are currently available on the `noetic-devel`
+branches of the OceanWATERS repositories.  While the `noetic-devel`
+branch should be usable, it is not assuredly stable since it has not
+been as rigorously tested as the Release 11 based `master` branch.
+
+- TBD
 
 
 --------------------------------------------------------------------------------
