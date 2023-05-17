@@ -10,11 +10,11 @@ This tutorial will teach how to call ROS actions from the command line, how to
 pass parameters to them, and how to interpret their console output.
 
 1. First we must launch OceanWATERS.
-    ```bash
-    cd oceanwaters_ws
-    source devel/setup.bash
-    roslaunch ow europa_terminator_workspace.launch
-    ```
+   ```bash
+   cd oceanwaters_ws
+   source devel/setup.bash
+   roslaunch ow europa_terminator_workspace.launch
+   ```
 
 2. An action client script enables the user to execute a ROS action from the
 terminal. All action client scripts are located in
@@ -24,56 +24,82 @@ terminal. All action client scripts are located in
     ```bash
     cd oceanwaters_ws
     source devel/setup.bash
-    cd src/ow_simulator/ow_lander/scripts
     ```
 
 ## Calling Actions from Command Line
 
 4. Unstow the arm using an action client. In the second terminal, type
-    ```bash
-    ./arm_unstow.py
-    ```
-    Once the script is called, in **rviz** you will see a transparent rendering of
-    OceanWATERS arm pivot outward. This shows the planned path. Another transparent
-    rendering of the arm will follow after it, this represents the actual pose of
-    the arm in the simulation and should match pose you see in the Gazebo window.
-    <p align="center"><img src="./media/rviz_unstow.png" width="40%" ></p>
-    The OceanWATER arm should end in the following pose.
-    <p align="center"><img src="./media/gazebo_unstow.png" width="40%" ></p>
+   ```bash
+   rosrun ow_lander arm_unstow.py
+   ```
+   Once the action client script is called, it will block until the action 
+   either aborts or succeeds. In **rviz** you will see a transparent 
+   rendering of OceanWATERS arm pivot outward. This shows the planned path. 
+   Another transparent rendering of the arm will follow after it, this 
+   represents the actual pose of the arm in the simulation and should match the
+   pose you see in the Gazebo window.
+   <p align="center"><img src="./media/rviz_unstow.png" width="40%" ></p>
+   The OceanWATER arm should end in the following pose.
+   <p align="center"><img src="./media/gazebo_unstow.png" width="40%" ></p>
+
+   The simulator will indicate when an action has started, what its result was, 
+   and when the action has been completed.
+   ```bash
+   [INFO] ArmUnstow action started
+   [INFO] ArmUnstow: Succeeded - Arm trajectory succeeded
+   [INFO] ArmUnstow action complete
+   ```
+   Other OceanWATERS actions may communicate additional details in their logged 
+   result. In addition to the simulation log, all actions return a result  
+   message on their result topic. The ArmUnstow result topic can be listened to  
+   at `/ArmUnstow/result`. The name of the topic shares the name of the action 
+   definition file, `ArmUnstow.action`, which for all OceanWATERS actions can be
+   found in either `ow_lander/action` or `owl_msgs/action` directories. Some 
+   result messages return values. For a breakdown of all available OceanWATERS
+   actions refer to [Lander Simulation
+   ](https://github.com/nasa/ow_simulator/wiki/Lander-Simulation)
 
 5. At this point it would be good to familiarize yourself with the command line
 arguments of the various action client scripts. You can view their argument list
 by calling the scripts with either the `--help` or `-h` flag. Try this out on
 the Grind action client.
     ```bash
-    ./task_grind.py --help
+    rosrun ow_lander task_grind.py --help
     ```
     You should see something like the following output
     ```bash
-    usage: task_grind.py [-h] [x_start] [y_start] [depth] [length] [parallel] [ground_position]
+    usage: task_grind.py [-h]
+                         [x_start] [y_start] [depth] [length]
+                         [parallel] [ground_position]
+
+    A grinder is used excavate the terrain.
 
     positional arguments:
-      x_start          X coordinate of grinding starting point (default: 1.65)
-      y_start          Y coordinate of grinding starting point (default: 0.0)
-      depth            Desired depth (default: 0.05)
-      length           Desired length (default: 0.6)
-      parallel         If True, resulting trench is parallel to arm. If False, perpendicular to arm (default: True)
-      ground_position  Z coordinate of ground level in base_link frame (default: -0.155)
+      x_start          X-coordinate of grinding starting point
+                       (default: 1.65)
+      y_start          Y-coordinate of grinding starting point
+                       (default: 0.0)
+      depth            Desired excavation depth (default: 0.05)
+      length           Desired trench length (default: 0.6)
+      parallel         If True, resulting trench is parallel to arm. If
+                       False, perpendicular to arm (default: True)
+      ground_position  Z-coordinate of ground level in base_link frame
+                       (default: -0.155)
 
     optional arguments:
       -h, --help       show this help message and exit
     ```
-    Each of the positional arguments for action client scripts are optional and if
-    they are not provided, the default value will be used.
+    Each of the positional arguments for action client scripts are optional and
+    if they are not provided, the default value will be used.
 
 6. Try calling the grind action using its action client script.
     ```bash
-    ./task_grind.py
+    rosrun ow_lander task_grind.py
     ```
     Since no arguments were provided, all grind action parameters will be set to
     their default values.
-    You should now see the OceanWATERS arm point its grinder end-effector downward,
-    and grind out a rectangular trench directly in front of it.
+    You should now see the OceanWATERS arm point its grinder end-effector
+    downward and grind out a rectangular trench directly in front of the lander.
     <p align="center"><img src="./media/gazebo_grind.png" width="40%" ></p>
     Note: The terrain will not change in appearance following a grind, this is
     expected.
@@ -82,51 +108,46 @@ the Grind action client.
 
 7. Now try calling the scoop linear action, but this time lets pass our own
 parameters to the action by calling the action client script with arguments.
-Since the arguments are positional, this requires typing out all arguments up to
-and including the ones you wish to change. So say we want to dig in the default
-position (which matches where the grinder just ground out a trench), but we want
-to perform a more shallow dig. The help message for scoop linear tells us what
-default values to use.
+The script uses only optional arguments, so they must be proceeded by a flag, 
+and if they are not provided the defaults will be used. 
     ```bash
-    usage: task_scoop_linear.py [-h] [x_start] [y_start] [depth] [length] [ground_position]
+    usage: task_scoop_linear.py [-h] [--frame {0,1}] [--relative]
+                                [-x X] [-y Y] [-z Z] [--depth DEPTH]
+                                [--length LENGTH]
 
-    positional arguments:
-      x_start          X coordinate of trenching starting point (default: 1.46)
-      y_start          Y coordinate of trenching starting point (default: 0.0)
-      depth            Desired depth (default: 0.01)
-      length           Desired length (default: 0.1)
-      ground_position  Z coordinate of ground level in base_link frame (default: -0.155)
+    Removes tailings following a grind with a linear scooping motion.
 
     optional arguments:
-      -h, --help       show this help message and exit
+      -h, --help            show this help message and exit
+      --frame {0,1}, -f {0,1}
+                            The index of the frame surface position
+                            will be interpreted in {0: 'base_link', 1:
+                            'l_scoop_tip'} (default: 0)
+      --relative, -r        Position will be interpreted in the tool's
+                            frame (default: False)
+      -x X                  X-coordinate on surface where trench starts
+                            (default: 1.46)
+      -y Y                  Y-coordinate on surface where trench starts
+                            (default: 0)
+      -z Z                  Z-coordinate on surface where trench starts
+                            (default: -0.155)
+      --depth DEPTH, -d DEPTH
+                            Desired scooping depth (default: 0.01)
+      --length LENGTH, -l LENGTH
+                            Length of the linear segment of the scoop's
+                            trajectory (default: 0.1)
     ```
-    So to keep `x_start` and `y_start` their default value, but change the value of
-    `depth` we would type
-        ```bash
-        ./task_scoop_linear.py 1.46 0.0 0.005
-        ```
-    This should result in a dig linear at half the default depth.
-    <p align="center"><img src="./media/gazebo_dig_linear.png" width="40%" ></p>
-
-## Action Client Output
-
-8. The following is an example output of the dig linear action client call from
-the previous step.
+    Say we want to perform a more shallow dig than the default depth, simply use
+    the depth flag to change the depth value.
     ```bash
-    [INFO] [1654729404.375859, 0.000000]: Requested x_start value: 1.46
-    [INFO] [1654729404.376364, 0.000000]: Requested y_start value: 0.0
-    [INFO] [1654729404.376745, 0.000000]: Requested depth value: 0.005
-    [INFO] [1654729404.377104, 0.000000]: Requested length value: 0.1
-    [INFO] [1654729404.377601, 1916525876.357500]: Requested ground_position value: -0.155
-    [INFO] [1654729460.998058, 1916525932.830000]: Result: final:
-      x: 2.2402713678688646
-      y: -0.011772406650352382
-      z: -7.0485424306713025
+    rosrun ow_lander task_scoop_linear.py --depth 0.005
     ```
-    First the action client will print the parameters it will pass to the action,
-    then the script will block until the action completes. When it does complete
-    it will print the result, which is a vector called `final` that gives the final
-    XYZ position of the end-effector.
+    or
+    ```bash
+    rosrun ow_lander task_scoop_linear.py -d 0.005
+    ```
+    This should result in a linear scoop trajectory at half the default depth.
+    <p align="center"><img src="./media/gazebo_dig_linear.png" width="40%" ></p>
 
 Autonomy Demo
 =============
