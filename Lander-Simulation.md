@@ -5,7 +5,9 @@ Table of Contents
   * [Document Shorthand](#document-shorthand)
 * [Dynamics and Kinematic Modeling](#dynamics-and-kinematic-modeling)
 * [Robotic Arm](#robotic-arm)
-  * [Force Torque Sensor](#force-torque-sensor)
+  * [End-Effector Force Torque Sensor](#end-effector-force-torque-sensor)
+  * [Arm Joint Telemetry](#arm-joint-telemetry)
+  * [Arm Pose](#arm-pose)
   * [ROS Actions for Arm](#ros-actions-for-arm)
     * [ArmMoveCartesian](#armmovecartesian)
     * [ArmMoveCartesianGuarded](#armmovecartesianguarded)
@@ -20,6 +22,7 @@ Table of Contents
 * [Lander Mast](#lander-mast)
   * [Lights](#lights)
   * [Cameras](#cameras)
+  * [Mast Joint Telemetry](#mast-joint-telemetry)
   * [ROS Actions for Lander Mast](#ros-actions-for-lander-mast)
     * [CameraCapture](#cameracapture)
     * [CameraSetExposure](#camerasetexposure)
@@ -36,7 +39,7 @@ Table of Contents
   * [TaskScoopCircular](#taskscoopcircular)
   * [TaskScoopLinear](#taskscooplinear)
 * [Power System](#power-system)
-  * [Power System Node](#power-system-node)
+  * [Power System Node and Telemetry](#power-system-node-and-telemetry)
 * [Supplemental Activity Tables](#supplemental-activity-tables)
   * [Summary of Arm Activities](#summary-of-arm-activities)
   * [Summary of Mast Activities](#summary-of-mast-activities)
@@ -127,6 +130,62 @@ axis.
 The arm can be programmed to move the end-effectors along particular directions
 and orientations to excavate and acquire samples. All arm activities are listed
 in [Table of Arm Activities](#table-of-arm-activities).
+
+## End-Effector Force Torque Sensor
+
+<img src="media/ft_sensor_dist_pitch.png" width="300px"/>
+
+**Figure 2**. *The lander model with the distal pitch joint highlighted in red.*
+
+The arm has been equipped with an F/T sensor that measures forces and torques
+that are applied on the *distal pitch joint*. The location of this joint can
+be seen in **Figure 2**. The F/T sensor publishes its readings on the
+`/arm_end_effector_torque` topic at a default rate of 200Hz. To view these
+readings simply execute the following command:
+
+```bash
+rostopic echo /arm_end_effector_torque
+```
+
+Each reading is represented as [geometry_msgs/WrenchStamped
+](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
+message.  All the values are expressed in reference to the child link of distal
+pitch joint which is _l_wrist_. The lander itself relies on readings of the F/T
+sensor when carrying some of its operations such as guarded arm movements and
+**ArmFindSurface**.
+
+## Arm Joint Telemetry
+Joint states of the arm can be queried from the following topics. All message
+definitions can be found in `owl_msgs/msg` under the file with the same name as
+the topic, but in CamelCase (e.g. the definition for the message broadcast on
+`/arm_joint_positions` is `ArmJointPositions.msg`)
+
+| Topic                     | Units   | Description                             |
+| :--                       | :-:     | :--                                     |
+| `/arm_joint_positions`    | rad     | Absolute position of joint              |
+| `/arm_joint_velocties`    | rad/s   | Angular velocity of joint               |
+| `/arm_joint_accelerations`| rad/s^2 | Angular acceleration of joint           |
+| `/arm_joint_torques`      | N·m     | Torque or effort of joint               |
+
+Each joint telemetry topic consists of an **float64** array of length 7. Each
+value in the array corresponds to a joint in the arm. The values are ordered
+alphabetically by the name of the joint they correspond to like in the following
+table. In the right column figures, the green arrow shows the axis of rotation
+of the joint.
+
+| Index | Joint Name   | Joint Highlighted on Arm                              |
+| :-:   | :--          | :--                                                   |
+| 0     | j_dist_pitch | <img src="media/j_dist_pitch.png" width="400"/>       |
+| 1     | j_grinder    | <img src="media/j_grinder.png" width="400"/>          |
+| 2     | j_hand_yaw   | <img src="media/j_hand_yaw.png" width="400"/>         |
+| 3     | j_prox_pitch | <img src="media/j_prox_pitch.png" width="400"/>       |
+| 4     | j_scoop_yaw  | <img src="media/j_scoop_yaw.png" width="400"/>        |
+| 5     | j_shou_pitch | <img src="media/j_shou_pitch.png" width="400"/>       |
+| 6     | j_shou_yaw   | <img src="media/j_shou_yaw.png" width="400"/>         |
+
+## Arm Pose
+The pose of the scoop, specifically the l_scoop link, is constantly broadcast on
+the `/arm_pose` topic.
 
 ## ROS Actions for Arm
 
@@ -318,28 +377,6 @@ plans will be updated to get this information through
 [ArmFindSurface](#armfindsurface), which supports all the functionality of 
 GuardedMove, and more._
 
-## Force Torque Sensor
-
-<img src="media/ft_sensor_dist_pitch.png" width="300px"/>
-
-**Figure 2**. *The lander model with the distal pitch joint highlighted in red.*
-
-The arm has been equipped with an F/T sensor that measures forces and torques
-that are applied on the *distal pitch joint*. The location of this joint can
-be seen in **Figure 2**. The F/T sensor publishes its readings on the
-`/arm_end_effector_torque` topic at a default rate of 200Hz. To view these
-readings simply execute the following command:
-
-```bash
-rostopic echo /arm_end_effector_torque
-```
-
-Each reading is represented as [geometry_msgs/WrenchStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/WrenchStamped.html)
-message.  All the values are expressed in reference to the child link of distal
-pitch joint which is _l_wrist_. The lander itself relies on readings of the F/T
-sensor when carrying some of its operations such as guarded arm movements and
-**ArmFindSurface**.
-
 # Lander Mast
 
 A high gain antenna is mounted on a pan/tilt head. The antenna is designed to
@@ -355,7 +392,8 @@ intensity can be individually adjusted for each spotlight using the ROS Action
 ### Further Reading
 
 For a better understanding of the illumination model used for both environment
-lights and lander lights, refer to the [Illumination section](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
+lights and lander lights, refer to the [Illumination section
+](https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#illumination).
 
 ## Cameras
 
@@ -430,6 +468,12 @@ camera instead of the lander camera.
 
 For additional usage details, see
 `irg_open/irg_gazebo_plugins/src/IRGCameraSimPlugins/README.md`
+
+## Mast Joint Telemetry
+Both pan and tilt joint positions for the antenna mast system are broadcast on
+the `/pan_tilt_position` topic as a **float64** array of length 2. The 1st value
+in the array is the pan position and the 2nd value is the tilt position. Both
+are represented in radians.
 
 ## ROS Actions for Lander Mast
 
@@ -660,17 +704,17 @@ and Modeling section of this user guide.
 See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
 \[Daigle2013\] for additional details.
 
-## Power System Node
+## Power System Node and Telemetry
 
 Using the battery model described above, the ROS node implementing the power
 system takes into account the power used by joint actions, and it publishes
 three topics:
 
-| ROS topic                                  | Description                                                             |
-|--------------------------------------------|-------------------------------------------------------------------------|
-| `/battery_state_of_charge`                 | Median estimation of the current battery voltage level.                 |
-| `/battery_remaining_useful_life`           | The current median prediction for time left until the end of discharge. |
-| `/battery_temperature`                     | The current best estimate of battery temperature.                       |
+| ROS topic                        | Units   | Description                                                             |
+| :--                              | :-:     | :--                                                                     |
+| `/battery_state_of_charge`       | n/a     | Median estimation of the current battery voltage level. 1 is a full battery and 0 is a depleted battery |
+| `/battery_remaining_useful_life` | seconds | The current median prediction for time left until the end of discharge. |
+| `/battery_temperature`           | Celsius | The current best estimate of battery temperature.                       |
 
 The topics are published each time a new average mechanical power output value
 is received from the lander.  The average computing power and average power
