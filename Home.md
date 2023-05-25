@@ -133,7 +133,7 @@ New features in OceanWATERS Release 11 (compared to Release 10) are as follows.
   - /faults/cam_faults_status is replaced with /camera_faults_status
   - /faults/power_faults_status is replaced with /power_faults_status
   - /faults/pt_faults_status is replaced with /pan_tilt_faults_status
-  - /ft_sensor_dist_pitch is replaced with /arm_end_effector_torque
+  - /ft_sensor_dist_pitch is replaced with /arm_end_effector_force_torque
   - /joint_states is supplemented with /arm_joint_positions,
     /arm_joint_velocities, /arm_joint_torques, and /pan_tilt_position
   - /power_system_node/battery_temperature is replaced with /battery_temperature
