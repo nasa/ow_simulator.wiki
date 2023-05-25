@@ -431,7 +431,7 @@ camera instead of the lander camera.
 For additional usage details, see
 `irg_open/irg_gazebo_plugins/src/IRGCameraSimPlugins/README.md`
 
-## ROS Actions for Lander Master
+## ROS Actions for Lander Mast
 
 ### CameraCapture
 
@@ -485,7 +485,7 @@ selects in which reference frame `point` will be interpreted.
 
 ### PanTiltMoveJoints
 
-Pan and tilt lander master to provided pan and tilt joint positions.
+Pan and tilt lander mast to provided pan and tilt joint positions.
 
 |              | PanTiltMoveJoints                                             |
 | --:          | :--                                                           |
