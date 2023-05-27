@@ -19,11 +19,11 @@ Table of Contents
     * [ArmStow](#armstow)
     * [ArmUnstow](#armunstow)
     * [GuardedMove](#guardedmove-deprecated)
-* [Lander Mast](#lander-mast)
+* [Lander Antenna Mast](#lander-antenna-mast)
   * [Lights](#lights)
   * [Cameras](#cameras)
-  * [Mast Joint Telemetry](#mast-joint-telemetry)
-  * [ROS Actions for Lander Mast](#ros-actions-for-lander-mast)
+  * [Antenna Mast Joint Telemetry](#antenna-mast-joint-telemetry)
+  * [ROS Actions for Antenna Mast](#ros-actions-for-antenna-mast)
     * [CameraCapture](#cameracapture)
     * [CameraSetExposure](#camerasetexposure)
     * [LightSetIntensity](#lightsetintensity)
@@ -42,7 +42,7 @@ Table of Contents
   * [Power System Node and Telemetry](#power-system-node-and-telemetry)
 * [Supplemental Activity Tables](#supplemental-activity-tables)
   * [Summary of Arm Activities](#summary-of-arm-activities)
-  * [Summary of Mast Activities](#summary-of-mast-activities)
+  * [Summary of Antenna Mast Activities](#summary-of-antenna-mast-activities)
   * [Summary of Sample Dock Activities](#summary-of-sample-dock-activities)
   * [Available Activity Frames](#available-activity-frames)
 
@@ -85,16 +85,16 @@ and guarded move trajectories in order to have consistent solutions
 among different action calls. For all other motion planning activities,
 RRTConnect is used.
 
-The arm and the mast pan-tilt unit are actuated by controllers using a kinematic
-model. Arm joints are controlled by a proportional-derivative-integral (PID)
-effort-based controller. For each arm activity, planning is performed using
-MoveIt with targets given in *joint space*, *Cartesian space* or a combination
-of both. The select MoveIt planner generates a list of waypoints representing
-the trajectory that needs to be followed to get from the current state of the
-arm to the desired state. Each waypoint has a list of positions, velocities and
-accelerations for all joints involved in the current arm activity. The generated
-trajectory is then sent to the `effort_controller/JointTrajectoryController`
-for execution.
+The arm and the antenna mast pan-tilt unit are actuated by controllers using a
+kinematic model. Arm joints are controlled by a proportional-derivative-integral
+(PID) effort-based controller. For each arm activity, planning is performed
+using MoveIt with targets given in *joint space*, *Cartesian space* or a
+combination of both. The select MoveIt planner generates a list of waypoints
+representing the trajectory that needs to be followed to get from the current
+state of the arm to the desired state. Each waypoint has a list of positions,
+velocities and accelerations for all joints involved in the current arm
+activity. The generated trajectory is then sent to the
+`effort_controller/JointTrajectoryController` for execution.
 
 When planning an arm trajectory, MoveIt considers a simplified collision
 model to avoid interference with the lander body parts, as well as the masses
@@ -377,7 +377,7 @@ plans will be updated to get this information through
 [ArmFindSurface](#armfindsurface), which supports all the functionality of 
 GuardedMove, and more._
 
-# Lander Mast
+# Lander Antenna Mast
 
 A high gain antenna is mounted on a pan/tilt head. The antenna is designed to
 cover the full sky. It is possible to point the antenna at a direction in the
@@ -469,17 +469,17 @@ camera instead of the lander camera.
 For additional usage details, see
 `irg_open/irg_gazebo_plugins/src/IRGCameraSimPlugins/README.md`
 
-## Mast Joint Telemetry
+## Antenna Mast Joint Telemetry
 Both pan and tilt joint positions for the antenna mast system are broadcast on
 the `/pan_tilt_position` topic as a **float64** array of length 2. The 1st value
 in the array is the pan position and the 2nd value is the tilt position. Both
 are represented in radians.
 
-## ROS Actions for Lander Mast
+## ROS Actions for Antenna Mast
 
 ### CameraCapture
 
-Capture images with both mast cameras.
+Capture images with both antenna mast cameras.
 
 |              | CameraCapture                                                 |
 | --:          | :--                                                           |
@@ -490,7 +490,7 @@ Capture images with both mast cameras.
 
 ### CameraSetExposure
 
-Set mast camera exposure level. `automatic` is there only for OWLAT, and does
+Set camera exposure level. `automatic` is there only for OWLAT, and does
 nothing in OceanWATERS because exposure must be set manually. If the provided
 value for `exposure` is equal to or less than 0 the current exposure setting
 will be retained.
@@ -504,9 +504,9 @@ will be retained.
 
 ### LightSetIntensity
 
-Set intensity of either mast spotlights. `name` can be either "left" or "right",
-corresponding to the left and right mast spotlights. `intensity` must be between
-0 and 1, 1 being the brightest setting.
+Set intensity of either antenna mast spotlights. `name` can be either "left" or
+"right", corresponding to the left and right spotlights. `intensity` must be
+between 0 and 1, 1 being the brightest setting.
 
 |              | LightSetIntensity                                             |
 | --:          | :--                                                           |
@@ -517,8 +517,8 @@ corresponding to the left and right mast spotlights. `intensity` must be between
 
 ### PanTiltMoveCartesian
 
-Pan and tilt lander mast to point stereo-cameras at a point in space. `frame`
-selects in which reference frame `point` will be interpreted.
+Pan and tilt lander's antenna mast to point stereo-cameras at a point in space.
+`frame` selects in which reference frame `point` will be interpreted.
 
 |              | PanTiltMoveCartesian                                          |
 | --:          | :--                                                           |
@@ -529,7 +529,7 @@ selects in which reference frame `point` will be interpreted.
 
 ### PanTiltMoveJoints
 
-Pan and tilt lander mast to provided pan and tilt joint positions.
+Pan and tilt lander's antenna mast to provided pan and tilt joint positions.
 
 |              | PanTiltMoveJoints                                             |
 | --:          | :--                                                           |
@@ -540,7 +540,7 @@ Pan and tilt lander mast to provided pan and tilt joint positions.
 
 ### Pan
 
-Change only the pan position of lander mast.
+Change only the pan position of antenna mast.
 
 |              | Pan                                                           |
 | --:          | :--                                                           |
@@ -551,7 +551,7 @@ Change only the pan position of lander mast.
 
 ### Tilt
 
-Change only the tilt position of lander mast.
+Change only the tilt position of antenna mast.
 
 |              | Tilt                                                          |
 | --:          | :--                                                           |
@@ -751,17 +751,17 @@ listed in the following tables.
 | ArmUnstow               | Move arm to the unstowed configuration.                              | `arm_unstow.py`                                     |
 | GuardedMove             | Deprecated version of ArmFindSurface.                                | `guarded_move.py`                                   |
 
-## Summary of Mast Activities
+## Summary of Antenna Mast Activities
 
-| Mast Activities         | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
+| Antenna Mast Activities | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
-| CameraCapture           | Capture images with both mast cameras.                               | `camera_capture.py`                                 |
-| CameraSetExposure       | Set exposure level of both mast cameras.                             | `camera_set_exposure.py`                            |
-| LightSetIntensity       | Set intensity of either mast spotlight.                              | `light_set_intensity.py`                            |
-| PanTiltMoveCartesian    | Pan and tilt lander mast to look at a point in space.                | `pan_tilt_move_cartesian.py`                        |
-| PanTiltMoveJoints       | Pan and tilt lander mast to provided pan and tilt joint positions.   | `pan_tilt_move_joints.py`                           |
-| Pan                     | Change only the pan position of lander mast.                         | `pan.py`                                            |
-| Tilt                    | Change only the tilt position of lander mast.                        | `tilt.py`                                          |
+| CameraCapture           | Capture images with both antenna mast cameras.                       | `camera_capture.py`                                 |
+| CameraSetExposure       | Set exposure level of both antenna mast cameras.                     | `camera_set_exposure.py`                            |
+| LightSetIntensity       | Set intensity of either antenna mast spotlight.                      | `light_set_intensity.py`                            |
+| PanTiltMoveCartesian    | Pan and tilt antenna mast to look at a point in space.               | `pan_tilt_move_cartesian.py`                        |
+| PanTiltMoveJoints       | Pan and tilt antenna mast to provided pan and tilt joint positions.  | `pan_tilt_move_joints.py`                           |
+| Pan                     | Change only the pan position of antenna mast.                        | `pan.py`                                            |
+| Tilt                    | Change only the tilt position of antenna mast.                       | `tilt.py`                                          |
 
 ## Summary of Lander Tasks
 
