@@ -661,6 +661,8 @@ is interpreted in.
 
 # Power System
 
+![ow_power_system Diagram (Release 11)](https://github.com/nasa/ow_simulator/assets/74507628/3649fb9d-7c54-4deb-ae56-7e1c7d94e46b)
+
 The lander is powered by a set of non-rechargeable lithium-ion battery packs to
 perform all its operations.  Under the current operational requirements, the
 battery pack is discharged completely at the end of a mission.  To support these
