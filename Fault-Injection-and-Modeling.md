@@ -137,10 +137,10 @@ A sudden high power draw can be injected by specifying a wattage to be
 added to the lander's current power draw, and setting the
 `high_power_draw` fault flag to True.  The command for each of these,
 respectively, is as follows.  The added power draw can be any value
-between 1 and 30 watts.
+between 1 and 360 watts.
 
 ```bash
-rosrun dynamic_reconfigure dynparam set /faults high_power_draw [1.0-30.0]
+rosrun dynamic_reconfigure dynparam set /faults high_power_draw [1.0-360.0]
 rosrun dynamic_reconfigure dynparam set /faults activate_high_power_draw True
 ```
 
@@ -149,36 +149,39 @@ RQT provides a graphical user interface for the same:
 ![RQT faults interface](./images/rqt-power-faults.png)
 
 The `high_power_draw` selection has a slider bar that can be adjusted between 1W
-and 30W, and the exact wattage desired can also be typed into the box to its
+and 360W, and the exact wattage desired can also be typed into the box to its
 right.  The fault is injected by checking the `activate_high_power_draw` box.
 
 Using either the command line or RQT, the wattage increment can be dynamically
 adjusted while the fault is active.
 
-_**Note:** At present, the prognostics engine GSAP has an upper limit
-on wattage it can handle, and so its power input has been capped at 30
-watts.  If the total power draw is greater than 30 watts, a warning to
-this effect will be printed in the simulator's terminal._
+_**Note:** Previous versions of the power system used a single-cell model from
+GSAP, which has an upper limit on the wattage it can handle. The current
+implementation utilizes a 6S1P model, which can handle much higher wattages,
+though it is currently unknown how high it can go without its behavior
+deteriorating. At present, the cap is set to 6 times the single-cell model's
+previous cap of 15W, for 90W per model or 360W total with four models. If the
+total power draw to a model were to exceed 90W, a warning will be printed in the
+simulator's terminal and the power draw will be capped._
 
 High power draw, whether or not it occurs through fault injection, depletes the
-battery's charge and causes its temperature to rise, both at an accelerated
+battery's charge more quickly and causes its temperature to rise at an accelerated
 rate. Unless the power draw is removed (e.g. fault cleared) in time, one or more
-of the three detectable power faults (described below) will be triggered.
+of the three detectable power faults (described in the Detectable Power Faults
+section) will be triggered.
 
 ### Custom Power Faults
 
 A customized power fault can be modeled using a _fault profile_ that
-characterizes the fault.  A fault profile is an ordered list of triples, each
-specifying a wattage, voltage, and battery temperature that is added to the
-prognoser's current values for these inputs.
+characterizes the fault. A fault profile is an ordered list of power values
+that is added to the prognoser's current values for these inputs.
 
 Fault profiles are specified in comma-separated-values (CSV) files, which must be
-placed in `ow_simulator/ow_power_system/profiles`.  The file has four columns:
-an index, wattage, temperature, and voltage.  The index value is unused but as a
-convention it is an integer starting with 0 that represents seconds since the
-fault injection.  Each line of the file in fact represents a second.  In order
-to synchronize fault profiles with the prognoser's processing rate of 0.5 Hz,
-every other line of the file is used.
+placed in `ow_simulator/ow_power_system/profiles`.  The file has two columns:
+index & wattage. A single row is applied every cycle of the main power system
+loop, whose frequency is dependent on the ``loop_rate`` setting within 
+``ow_simulator/ow_power_system/config/system.cfg``. For example, if the loop
+rate is 2Hz, the fault profile will read & apply 2 rows of wattage per second.
 
 A custom fault is injected by specifying its profile's filename and then
 activating the custom fault flag.  The commands for these, respectively, are the
@@ -194,13 +197,12 @@ previous section.  Type the desired profile's filename into
 `custom_fault_profile`<sup>1</sup> and then check `activate_custom_fault` to inject the
 fault.
 
-When a fault profile is exhausted, i.e. all its lines have been processed, the
+When a fault profile is exhausted (i.e. all its lines have been processed), the
 custom fault will be deactivated.  It may be reactivated, and the profile will
 start from the beginning.
 
-If a custom fault is deactivated before it is exhausted, i.e. by setting its
-fault flag to false, and then reactivated later, the profile will start from the
-beginning.
+If a custom fault is deactivated before it is exhausted and then reactivated 
+later, the profile will start from the beginning.
 
 
 ### Combining Power Faults
@@ -209,6 +211,28 @@ High power draw and custom faults can be combined, in any order, and each can be
 deactivated and reactivated as desired.  The total wattage increment at each
 timepoint will be that of the high power draw added to that of the custom fault
 for that timepoint.
+
+### Battery Disconnection Fault
+
+The user has the option to simulate losing connection to some of the parallel
+battery cells by setting ``battery_nodes_to_disconnect`` and enabling it via
+``disconnect_battery_nodes``, either in the terminal or the RQT interface:
+
+```
+rosrun dynamic_reconfigure dynparam set /faults battery_nodes_to_disconnect [1-3]
+rosrun dynamic_reconfigure dynparam set /faults disconnect_battery_nodes True
+```
+
+When a cell is disconnected, its simulation is irrevocably terminated and any
+additional power draw applied to the battery is redistributed across the 
+remaining cells. While this does not result in an immediate decline of battery
+health, it will deteriorate much more quickly from any future power draw.
+The simulation runs four 6S1P models and up to three of them
+can be disconnected via this fault.
+
+Note that disconnected nodes, by design, cannot be recovered in any way. 
+Disabling or reducing the values in the fault after a prior activation does not
+have any effect.
 
 ## Detectable Power Faults
 
