@@ -7,6 +7,7 @@ Table of Contents
 * [Build Problems](#build-problems)
    * [ow_simulator/ow_ephemeris](#ow_simulatorow_ephemeris)
 * [Runtime Problems](#runtime-problems)
+   * [Graphics Driver](#graphics-driver)
    * [Gazebo](#gazebo)
      * [Ignition Transport failure on VPN](#ignition-transport-failure-on-vpn)
      * [Scaling and window corruption](#scaling-and-window-corruption)
@@ -32,6 +33,12 @@ https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/jup365.bsp
 and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
 # Runtime Problems
+
+## Graphics Driver
+
+A variety of error messages, and failure of the simulator to start properly, can indicate that your graphics driver is in a bad state.  Indicative errors include the following.  Rebooting your machine is the first course of action, and may resolve the issue.
+
+ - `Unable to create a suitable GLXContext`
 
 ## Gazebo
 

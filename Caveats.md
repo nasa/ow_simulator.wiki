@@ -5,7 +5,6 @@ Table of Contents
 =================
 
 * [Runtime issues](#runtime-issues)
-  * [Battery Remaining Useful Life](#battery-remaining-useful-life)
   * [No motion plan found](#no-motion-plan-found)
   * [Guarded Move failures](#guarded-move-failures)
   * [Scoop yaw fault during `DigLinear`](#scoop-yaw-fault-during-diglinear)
@@ -22,7 +21,7 @@ Table of Contents
 
 Whenever a sufficiently high current draw is induced, typically through
 injecting a power fault, the value of the telemetry
-`/power_system_node/remaining_useful_life` will drop to 0 within a few readings.
+`/battery_remaining_useful_life` will drop to 0 within a few readings.
 A fix for this problem is in the works at the time of this writing.
 
 ### No motion plan found
@@ -117,6 +116,13 @@ ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 simulation whenever there is a collision).
 ```
 
+### Shutdown errors and warnings
+The following occurs when the simulation is shutdown. It may be ignored.
+
+```
+[ERROR] Could not stop controller 'limbs_controller' since it is not running
+```
+
 ### Misc errors and warnings
 
 The following errors and warnings (listed in arbitrary order) sometimes occur
@@ -127,6 +133,11 @@ excessively.
 RRTstar: problem definition is not set, deferring setup completion...
 RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
+```
+
+```
+[ERROR]: Got a callback on a goalHandle that we're not tracking. This is an internal 
+SimpleActionClient/ActionClient bug. This could also be a GoalID collision.
 ```
 
 ## Build issues
