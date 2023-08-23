@@ -662,7 +662,7 @@ is interpreted in.
 # Power System
 
 ![ow_power_system Diagram (Release 11)](https://github.com/nasa/ow_simulator/assets/74507628/3649fb9d-7c54-4deb-ae56-7e1c7d94e46b)
-**Figure 4**. *Diagram of the power system.*
+**Figure 4**. *Diagram of the power system for Release 11.*
 
 The lander is powered by a set of non-rechargeable lithium-ion battery packs to
 perform all its operations.  Under the current operational requirements, the
@@ -707,13 +707,14 @@ See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
 
 ## Power System Node and Telemetry
 
-The multi-cell battery model manages multiple predictions from multiple GSAP
-prognosers. Currently GSAP runs predictions for a 6S1P battery model, of which
-4 separate prognosers are needed to simulate the full 24-cell battery. As GSAP
+A multi-cell battery model is implemented, which manages multiple predictions
+from multiple GSAP prognosers at once. Currently GSAP runs predictions for a
+6S1P battery model, of which 4 separate prognosers are needed to simulate the
+full 24-cell battery. As GSAP
 asynchronously returns predictions from each of the instantiated prognosers,
 these predictions are organized and published to other components in the lander.
 The power system handles this by initializing every prognoser & an associated
-PrognoserInputHandler instance, then executing a loop where these handlers
+``PrognoserInputHandler`` instance, then executing a loop where these handlers
 generate input data (power draw, voltage, & temperature) that is sent by to its
 respective prognoser via a message bus. When a prognoser receives input data, a
 new prediction is triggered if one was not already running, which is eventually
@@ -728,23 +729,31 @@ this information:
 
 | ROS topic                        | Units   | Description                                                             |
 | :--                              | :-:     | :--                                                                     |
-| `/battery_state_of_charge`       | n/a     | Median estimation of the current battery voltage level. 1 is a full battery and 0 is a depleted battery |
-| `/battery_remaining_useful_life` | seconds | The current median prediction for time left until the end of discharge. |
-| `/battery_temperature`           | Celsius | The current best estimate of battery temperature.                       |
+| `/battery_state_of_charge`       | n/a     | Median estimation of the current battery voltage level, taken as the **minimum** of all prognoser predictions. 1 is a full battery and 0 is a depleted battery. |
+| `/battery_remaining_useful_life` | seconds | The current median prediction for time left until the end of discharge, taken as the **minimum** of all prognoser predictions. |
+| `/battery_temperature`           | Celsius | The current best estimate of battery temperature, taken as the **maximum** of all prognoser predictions. |
 
-The topics are published each time a new average mechanical power output value
-is received from the lander.  The average computing power and average power
-consumption from other lander functions such as cameras and thermal systems are
-currently not included in the power consumption estimates, so the power
-consumption parameter may need to be adjusted by the user for more specific
-cases. A mechanical to electrochemical power conversion model has been
+The topics are published at a constant rate, even if the prognosers do not
+return predictions at the same consistency. The average computing power and
+average power consumption from other lander functions such as cameras and
+thermal systems are currently not included in the power consumption estimates,
+so the power consumption parameter may need to be adjusted by the user for more
+specific cases. A mechanical to electrochemical power conversion model has been
 implemented to realistically represent the power requirements of the system.
 
+While multiple GSAP prognosers are needed to run a full simulation of the
+battery, this also applies a heavy additional load on the CPU for each
+prognoser. Since users may not always be running the simulation with the
+intention of running battery tests, this feature is largely disabled by default.
+Only 1 prognoser will actively run during the simulation and acts as a sample
+reading of the full battery, which should not affect overall battery 
+publications or status. To enable full battery simulation, see the settings
+within ``ow_power_system/config/system.cfg``.
+
 Faults may also be injected into the node described above to simulate power
-system failures or operations in battery- constrained situations. The types of
+system failures or operations in battery-constrained situations. The types of
 faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) 
-section of the user guide.
+the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
 
 # Supplemental Activity Tables
 
