@@ -11,6 +11,7 @@ Table of Contents
     * [High Power Draw](#high-power-draw)
     * [Custom Power Faults](#custom-power-faults)
     * [Combining Power Faults](#combining-power-faults)
+    * [Battery Disconnection Fault](#battery-disconnection-fault)
   * [Detectable Power Faults](#detectable-power-faults)
     * [Low State of Charge](#low-state-of-charge)
     * [Instantaneous Capacity Loss](#instantaneous-capacity-loss)
@@ -228,7 +229,7 @@ When a cell is disconnected, its simulation is irrevocably terminated and any
 additional power draw applied to the battery is redistributed across the 
 remaining cells. While this does not result in an immediate decline of battery
 health, it will deteriorate much more quickly from any future power draw.
-The simulation runs four 6S1P models and up to three of them
+The power system simulates up to four 6S1P models and up to three of them
 can be disconnected via this fault.
 
 Note that disconnected nodes, by design, cannot be recovered in any way. 
