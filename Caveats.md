@@ -127,7 +127,7 @@ The following occurs when the simulation is shutdown. It may be ignored.
 
 ### Plan prompt does not return.
 
-When running the `ow-exec` or `owlat-exec` launch files, occasionally the prompt for a new plan to execute doesn't return after a plan finishes.  This is mostly inclined to happen with plans that finish very quickly, such as `TestTelemetry`.  A new plan filename can still be entered as though the prompt were there.
+When running the `ow-exec` or `owlat-exec` launch files, occasionally the prompt for a new plan to execute doesn't return after a plan finishes. A new plan filename can still be entered as though the prompt were there.
 
 ### Misc errors and warnings
 
