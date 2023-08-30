@@ -11,6 +11,7 @@ Table of Contents
   * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
   * [Startup errors and warnings](#startup-errors-and-warnings)
+  * [Plan prompt does not return](#plan-prompt-does-not-return)
   * [Misc errors and warnings](#misc-errors-and-warnings)
 * [Build issues](#build-issues)
   * [irg_open](#irg_open)
@@ -116,12 +117,17 @@ ERROR 1: TIFFFieldWithTag:Internal error, unknown tag 0x829a
 simulation whenever there is a collision).
 ```
 
+
 ### Shutdown errors and warnings
 The following occurs when the simulation is shutdown. It may be ignored.
 
 ```
 [ERROR] Could not stop controller 'limbs_controller' since it is not running
 ```
+
+### Plan prompt does not return.
+
+When running the `ow-exec` or `owlat-exec` launch files, occasionally the prompt for a new plan to execute doesn't return after a plan finishes.  This is mostly inclined to happen with plans that finish very quickly, such as `TestTelemetry`.  A new plan filename can still be entered as though the prompt were there.
 
 ### Misc errors and warnings
 
