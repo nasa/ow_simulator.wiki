@@ -661,8 +661,8 @@ is interpreted in.
 
 # Power System
 
-![ow_power_system Diagram (Release 11)](https://github.com/nasa/ow_simulator/assets/74507628/3649fb9d-7c54-4deb-ae56-7e1c7d94e46b)
-**Figure 4**. *Diagram of the power system for Release 11.*
+![ow_power_system Diagram (Release 12)](./media/power_system_diagram_r12.png)
+**Figure 4**. *Diagram of the power system for Release 12.*
 
 The lander is powered by a set of non-rechargeable lithium-ion battery packs to
 perform all its operations.  Under the current operational requirements, the
@@ -713,9 +713,9 @@ predictions for a 6S1P battery model, of which 4 separate prognosers are needed
 to simulate the full 24-cell battery. As GSAP asynchronously returns predictions
 from each of the instantiated prognosers, these predictions are organized and
 published to other components in the lander. The power system handles this by
-initializing every prognoser & an associated ``PrognoserInputHandler`` instance,
+initializing every prognoser and an associated ``PrognoserInputHandler`` instance,
 then executing a loop where these handlers generate input data (power draw,
-voltage, & temperature) that is sent by to its respective prognoser via a
+voltage, & temperature) that is sent to its respective prognoser via a
 message bus. When a prognoser receives input data, a new prediction is triggered
 if one was not already running, which is eventually generated and returned to
 the power system via the same message bus. If a prediction was already underway
