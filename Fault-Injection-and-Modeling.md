@@ -242,6 +242,16 @@ Three kinds of battery failures are detected by the OceanWATERS simulator.  Each
 of them, when detected, will set the value of the `PowerFaults` message
 (described below) to 1, indicating a hardware failure.
 
+While these power faults can occur naturally (e.g. the battery will eventually
+drop below 10% SoC given enough time), they can also be artificially injected
+via the RQT window in order to force the battery's outputs to a state that
+triggers the relevant fault flag immediately. This allows users to test the
+behavior associated with these faults, but they are not realistic. The battery
+will continue generating normal predictions heedless of the artificial faults;
+its outputs are simply suppressed while any artificial faults are active. The
+battery will return to its previous state without any lingering behavior once
+the user removes the faults.
+
 ### Low State of Charge
 
 A _low state-of-charge power failure_ is an indicator that the state-of-charge
@@ -299,18 +309,13 @@ of the temperature's effect on SOC.
 
 The estimated remaining useful life (RUL) of the battery, published on
 the topic `/battery_remaining_useful_life`, should degrade
-linearly, at a rate that depends on the lander's power draw.  The
+linearly and update depending on the lander's power draw. The
 following plot, produced by a standalone simulation using the
 prognostics engine, shows estimation of the inverse property, End of
 Discharge (EOD), during a constant power draw of approximately 25
 watts.
 
 ![](./media/EOD.jpg)
-
-_**Note**: At the time of this writing, there is a known bug with the RUL
-reading when a sufficiently high power draw is injected.  It may drop to 0.0
-quickly, or display erratic patterns.  A fix for this bug is in the works as of
-9/26/22._
 
 ## Battery Shutdown
 
