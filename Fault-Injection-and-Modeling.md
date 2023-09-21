@@ -10,8 +10,9 @@ Table of Contents
   * [Injectable Power Faults](#injectable-power-faults)
     * [High Power Draw](#high-power-draw)
     * [Custom Power Faults](#custom-power-faults)
-    * [Combining Power Faults](#combining-power-faults)
     * [Battery Disconnection Fault](#battery-disconnection-fault)
+    * [Artificial Power Faults](#artificial-power-faults)
+    * [Combining Power Faults](#combining-power-faults)
   * [Detectable Power Faults](#detectable-power-faults)
     * [Low State of Charge](#low-state-of-charge)
     * [Instantaneous Capacity Loss](#instantaneous-capacity-loss)
@@ -282,10 +283,10 @@ A _low state-of-charge power failure_ is an indicator that the state-of-charge
 fallen below a predefined threshold.  This threshold is based on the lander's
 operational requirements and is currently set at 0.10 (10%).
 
-The following plot illustrates the typical effect of a sustained ~25
+The following plot illustrates the typical effect of a sustained ~360
 watt power draw on the `/battery_state_of_charge` telemetry.
 
-![](./media/Low_SOC_Fault.jpg)
+![](./media/Low_SOC_Fault.png)
 
 ### Instantaneous Capacity Loss
 
@@ -297,21 +298,16 @@ This fault typically represents a sudden high power drawn from the
 battery by an unknown parasitic load, which leads to a rapid drop in
 the battery capacity.
 
-Though not yet modeled in OceanWATERS, a similar situation could
-result in a multi-cell battery if one of the parallel banks of the
-battery pack were disconnected due to a connection failure.
+The following plot illustrates the expected effect of instantaneous capacity
+loss on the `/battery_state_of_charge` telemetry.
 
-The following plot illustrates the typical effect of a sudden ~25 watt power
-draw on the `/battery_state_of_charge` telemetry.  It is the sudden
-drop in charge that differentiates this fault from the low SOC fault.
-
-![](./media/Instantaneous_Capacity_Loss_Fault.jpg)
+![](./media/Instantaneous_Capacity_Loss_Fault.png)
 
 ### Thermal Failure
 
 A thermal fault indicates a rise in the battery temperature above a
 preset safety temperature threshold, which is 70 degrees Celsius in
-the presently modeled single-cell battery.  This threshold is such
+the presently modeled battery.  This threshold is such
 that _recovery_ is possible if the fault is cleared before the
 temperature is reached; the battery should gradually cool and continue
 performing normal operation.
@@ -321,24 +317,20 @@ temperature going so high that recovery is not possible.  In the
 present model, the battery will shut down if and when the
 aforementioned safety temperature threshold is reached.
 
-The following plot illustrates the typical effect of a sustained ~25 watt power
-draw on the `/battery_temperature` telemetry.  Note that in
-practice, the battery may shut down before the safety limit is reached, because
-of the temperature's effect on SOC.
-
-![](./media/Thermal_Fault.jpg)
-
 # Remaining Useful Life
 
 The estimated remaining useful life (RUL) of the battery, published on
 the topic `/battery_remaining_useful_life`, should degrade
-linearly and update depending on the lander's power draw. The
-following plot, produced by a standalone simulation using the
-prognostics engine, shows estimation of the inverse property, End of
-Discharge (EOD), during a constant power draw of approximately 25
-watts.
+linearly and update depending on the lander's power draw. The following plot
+illustrates the estimated RUL of the battery when maximal power draw is applied.
+Note that as RUL decreases, GSAP responsiveness increases, so the value updates
+more often.
 
-![](./media/EOD.jpg)
+![](./media/RUL.png)
+
+_Note that as of Release 12 there appears to be a bug with RUL; it does not
+update accordingly if the time step is increased to make the simulation run
+faster._
 
 ## Battery Shutdown
 
