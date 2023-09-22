@@ -328,9 +328,9 @@ more often.
 
 ![](./media/RUL.png)
 
-_Note that as of Release 12 there appears to be a bug with RUL; it does not
-update accordingly if the time step is increased to make the simulation run
-faster._
+_Please note that RUL will not update accordingly if Gazebo's realtime factor is
+increased to make the simulation run faster. This issue is being investigated as
+of September 22, 2023._
 
 ## Battery Shutdown
 
