@@ -9,9 +9,9 @@ Table of Contents
 * [`ow_plexil` package and launch file](#ow_plexil-package-and-launch-file)
 * [PLEXIL](#plexil)
   * [Overview](#overview)
-  * [PLEXIL Plans](#plexil-plans)
+  * [Plans](#plans)
   * [Plan Selection](#plan-selection)
-  * [PLEXIL Interface Configuration](#plexil-interface-configuration)
+  * [Interface Configuration](#interface-configuration)
 * [Fault Dependencies Framework](#fault-dependencies-framework)
 * [System Health Monitor](#system-health-monitor)
 * [Architecture](#architecture)
@@ -88,7 +88,7 @@ PLEXIL.  If you are new to PLEXIL, we suggest that you start here, and
 then proceed to examine the PLEXIL plans provided with OceanWATERS,
 referring to the PLEXIL documentation as needed.
 
-## PLEXIL Plans
+## Plans
 
 PLEXIL plans for OceanWATERS are found in
 [ow_plexil/src/plans](https://github.com/nasa/ow_autonomy/tree/master/ow_plexil/src/plans).
@@ -183,7 +183,7 @@ variables) cannot be run at the top level by any of these means.  They
 will return as "FAILED" in the Plan Selection GUI.
 
 
-## PLEXIL Interface Configuration
+## Interface Configuration
 
 PLEXIL commands and Lookups are handled by the Adapters listed in
 `plans/ow-config.xml`. Each adapter registers itself to handle specific commands
