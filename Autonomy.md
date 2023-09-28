@@ -12,7 +12,13 @@ Table of Contents
   * [Plans](#plans)
   * [Plan Selection](#plan-selection)
   * [Interface Configuration](#interface-configuration)
+* [Fault Injection](#fault-injection)
 * [Fault Dependencies Framework](#fault-dependencies-framework)
+  * [Fault Dependencies File](#fault-dependencies-file)
+    * [Subsystem](#subsystem)
+    * [Procedure](#procedure)
+    * [Fault](#fault)
+  * [Lookups](#lookups)
 * [System Health Monitor](#system-health-monitor)
 * [Architecture](#architecture)
 
@@ -198,6 +204,22 @@ and Lookups, and the adapters are tried in the order listed. The final adapter
 default handler for anything that passes through, i.e. the domain-specific
 Lookups and Commands.
 
+# Fault Injection
+
+Faults can be injected and cleared from PLEXIL plans.  This facility
+is _strictly for supporting simulations_, and is not a valid component
+of prototypical mission plans.  The commands for injecting and
+clearing a given fault, with a given probability (ranging from 0 to 1)
+are as follows.
+
+```
+Boolean Command inject_simulated_fault (String fault_name, Real probability);
+Boolean Command clear_simulated_fault (String fault_name, Real probability);
+```
+
+They return true if the attempted operation occurred, false otherwise.
+
+
 # Fault Dependencies Framework
 
 The `ow_plexil` package includes a basic framework for defining
@@ -212,34 +234,77 @@ can be queried and used in plans through a set of supporting Lookups.
 ## Fault Dependencies File
 
 To use this feature you must create an XML file in
-`ow_plexil/src/plans` that defines subsystems, faults of interest
-within the subsystem, and lists subsystems and procedures that are
+`ow_plexil/src/plans` that lists subsystems, faults of interest
+within the subsystem, and subsystems and procedures that are
 disabled by each fault or set of faults.  The best way to learn this
 encoding is through the provided example `FaultDependenciesModel.xml`.
 
 The fault framework is effected by specifying this XML file when
-launching the executive node.  Using the provided file as an example:
+launching the executive node, as follows, using the provided file as
+an example:
 
 ```
 % roslaunch ow_plexil ow_exec.launch fault_dependencies:="FaultDependenciesModel.xml"
 ```
 
 The following subsections describe the contents of this file and their
-associated concepts.  A test plan,
-`ow_plexil/src/plans/TestFaultDependencies.plp`, is provided.
+associated concepts.  An example plan,
+`ow_plexil/src/plans/TestFaultDependencies.plp`, is provided, and this
+is a good way to get familiar with the system.
 
 ### Subsystem
 
+A _subsystem_ in this framework is defined as a grouping of faults
+related to a piece of hardware or system. The term can also refer to
+the hardware itself. A subsystem has 4 properties of interest:
 
+- local fault: a fault present in the subsystem itself
+- non_local_fault: a fault present in another subsystems that impact this subsystem
+- faulty: a condition defined by the presence of at least one local fault
+- inoperable: a condition defined by the presence of at least one
+  local or non-local fault that impacts this subsystem
+
+To _impact_ a subsystem or procedure means to disable it, i.e. render
+it inoperable.  For example, an antenna locked joint fault generally
+makes a panoramic imaging procedure inoperable.
+
+If a subsystem is inoperable, any impacted subsystems or procedures
+will also be considered inoperable.
+
+Subsystems can be given any name.
 
 ### Procedure
 
+A procedure in this framework is simply any existing PLEXIL plan.  A
+procedure's name is the base filename of the plan, which is also the
+name of the plan's root node.  For example, the procedure "ArmStow"
+refers to the plan `ArmStow.plx`.
+
 ### Fault
 
-### Impacts
+A fault in this framework is named by the keys used in the `FaultMap`
+members in `ow_plexil/src/plexil-adapter/LanderInterface.h` and
+`OwInterface.h`.  These are the same names used in the relevent ROS
+message files found in `ow_simulator/owl_msgs/msg`.
 
+## Lookups
 
-# System Health Monitor
+Three Lookups are specific to this framework: IsOperable, IsFaulty,
+and ActiveFaults.
+
+- `IsOperable`: This lookup takes a subsystem or procedure name defined
+  in the XML and returns whether or not it is operable.
+
+- `IsFaulty`: This lookup takes a subsystem name defined in the XML and
+  returns whether or not it is faulty (has local faults).
+
+- `ActiveFaults`: This lookup takes a subsystem name defined in the
+  XML and returns the active fault names in that subsystem. If
+  "System" is passed in, all active fault names will be returned.  Up
+  to 10 names are returned due to PLEXIL's fixed array size.
+
+These lookups will return Unknown if used without launching with the
+Fault Dependencies framework.
 
 # Architecture
 

@@ -5,10 +5,10 @@ Table of Contents
 =================
 
 * [Runtime issues](#runtime-issues)
+  * [Power System Model](#power-system-model)
   * [No motion plan found](#no-motion-plan-found)
   * [Guarded Move failures](#guarded-move-failures)
   * [Scoop yaw fault during `DigLinear`](#scoop-yaw-fault-during-diglinear)
-  * [Antenna errors](#antenna-errors)
   * [Spurious battery warnings](#spurious-battery-warnings)
   * [Startup errors and warnings](#startup-errors-and-warnings)
   * [Plan prompt does not return](#plan-prompt-does-not-return)
@@ -18,12 +18,12 @@ Table of Contents
 
 ## Runtime issues
 
-### Battery Remaining Useful Life (RUL)
+### Power System Model
 
-Whenever a sufficiently high current draw is induced, typically through
-injecting a power fault, the value of the telemetry
-`/battery_remaining_useful_life` will drop to 0 within a few readings.
-A fix for this problem is in the works at the time of this writing.
+GSAP predictions do not properly update if time_step is increased to
+speed up the simulation, primarily with regards to Remaining Useful
+Life (RUL). RUL does not update accordingly, leading to a significant
+desynchronization between State-of-Charge and RUL.
 
 ### No motion plan found
 
@@ -64,17 +64,6 @@ the arm's motion.  During execution of the `DigLinear` action, if the scoop yaw
 joint is locked just before the scoop rotates to face the direction of the dig,
 the arm may not stop, and the scoop will plow into the terrain sideways.  A
 solution is being sought at the time of this writing.
-
-
-### Antenna errors
-
-The following kind of error occasionally appears in the executive terminal
-during pan/tilt operations.  Pan/tilt are planned to be reworked.
-
-```
-[ERROR] [1637092964.828277383, 1916524887.799999952]: PanAntenna timed out
-[ERROR] [1637092964.828318296, 1916524887.799999952]: PanAntenna failed. Ended at 69.477832 degrees, goal was 70.000000.
-```
 
 ### Spurious battery warnings
 
@@ -127,7 +116,10 @@ The following occurs when the simulation is shutdown. It may be ignored.
 
 ### Plan prompt does not return.
 
-When running the `ow-exec` or `owlat-exec` launch files, occasionally the prompt for a new plan to execute doesn't return after a plan finishes. A new plan filename can still be entered as though the prompt were there.
+When running the `ow-exec` or `owlat-exec` launch files, occasionally
+the prompt for a new plan to execute doesn't return after a plan
+finishes. A new plan filename can still be entered as though the
+prompt were there.
 
 ### Misc errors and warnings
 
@@ -136,13 +128,21 @@ during lander operations.  They may be safely ignored unless they occur
 excessively.
 
 ```
+Some PLEXIL plan runs may exhibit `[ WARN]: Unsupported Plexil
+Lookup ExitPlan, called with 1 arguments.`
+```
+
+This is a minor bug in the PLEXIL software and is harmless.
+
+
+```
 RRTstar: problem definition is not set, deferring setup completion...
 RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
 ```
 
 ```
-[ERROR]: Got a callback on a goalHandle that we're not tracking. This is an internal 
+[ERROR]: Got a callback on a goalHandle that we're not tracking. This is an internal
 SimpleActionClient/ActionClient bug. This could also be a GoalID collision.
 ```
 
