@@ -83,7 +83,7 @@ with the regolith node disabled.
 See the README.md located in the `ow_regolith` package for more information,
 including caveats and how to change the volume threshold and regolith model. Or
 for an in-depth explanation the node's architecture, refer to the
-[Appendix E](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-e).
+[Appendix C](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-d-design-of-ow_regolith).
 
 ## Force/Torque Feedback
 
