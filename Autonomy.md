@@ -118,16 +118,22 @@ built.  Plans (including new ones) can be individually compiled with
 `catkin build` for compiling one or a few plans.
 
 Plans interact with the lander by reading and reacting to telemetry, and
-commanding lander operations. Telemetry is read through PLEXIL *lookups*, and
-lander operations are invoked through PLEXIL *commands*.  The
-[`ow-interface.h`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/ow-interface.h)
-file summarizes all of the commands and lookups available in OceanWATERS.
+commanding lander operations. Telemetry is read through PLEXIL *Lookups*, and
+lander operations are invoked through PLEXIL *Commands*.
 
-The `ow_autonomy/ow_plexil/src/plans` directory contains a variety of PLEXIL
-plans that are described in its
+The
+[`ow-interface.h`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/ow-interface.h)
+and
+[`ow-commands.h`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/ow-commands.h)
+files declare all of the Commands and Lookups available in
+OceanWATERS.  Please see these files for further information.
+
+The `ow_autonomy/ow_plexil/src/plans` directory contains a variety of
+PLEXIL plans.  Some are described in its
 [`README.md`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/README.md)
-file.  They include test and demonstration plans, Europa reference mission plans
-that simplify Sol 0 activities as described in [JPL's Europa Lander
+file.  They include test and demonstration plans, Europa reference
+mission plans that simplify Sol 0 activities as described in [JPL's
+Europa Lander
 study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/),
 fault handling examples, and library plans for the operations of both
 OceanWATERS and JPL's OWLAT simulator.
@@ -185,14 +191,53 @@ will return as "FAILED" in the Plan Selection GUI.
 
 ## Interface Configuration
 
-PLEXIL commands and Lookups are handled by the Adapters listed in
-`plans/ow-config.xml`. Each adapter registers itself to handle specific commands
-and lookups, and the adapters are tried in the order listed. The final adapter
+Commands and Lookups are handled by the Adapters listed in
+`plans/ow-config.xml`. Each adapter registers itself to handle specific Commands
+and Lookups, and the adapters are tried in the order listed. The final adapter
 "ow_adapter", which is implemented by `plexil-adapter/OwAdapter.cpp` is the
 default handler for anything that passes through, i.e. the domain-specific
-lookups and commands.
+Lookups and Commands.
 
 # Fault Dependencies Framework
+
+The `ow_plexil` package includes a basic framework for defining
+relationships between faults, subsystems, and procedures (plans).  Its
+use is optional.
+
+The key component of this framework is an XML file provided by the
+user that specifies how specific faults or groups of faults can impact
+a subsystem or procedure by making it inoperable.  This information
+can be queried and used in plans through a set of supporting Lookups.
+
+## Fault Dependencies File
+
+To use this feature you must create an XML file in
+`ow_plexil/src/plans` that defines subsystems, faults of interest
+within the subsystem, and lists subsystems and procedures that are
+disabled by each fault or set of faults.  The best way to learn this
+encoding is through the provided example `FaultDependenciesModel.xml`.
+
+The fault framework is effected by specifying this XML file when
+launching the executive node.  Using the provided file as an example:
+
+```
+% roslaunch ow_plexil ow_exec.launch fault_dependencies:="FaultDependenciesModel.xml"
+```
+
+The following subsections describe the contents of this file and their
+associated concepts.  A test plan,
+`ow_plexil/src/plans/TestFaultDependencies.plp`, is provided.
+
+### Subsystem
+
+
+
+### Procedure
+
+### Fault
+
+### Impacts
+
 
 # System Health Monitor
 
