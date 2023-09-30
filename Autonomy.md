@@ -84,10 +84,11 @@ PLEXIL (PLan EXecution Interchange Language) is an open-source
 software package available on
 [GitHub](https://github.com/plexil-group/plexil). It should be built
 from source code in a particular way described in the [installation
-instructions]() for OceanWATERS.
+instructions](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md)
+for OceanWATERS.
 
 PLEXIL user documentation is found on a different
-[GitHub](http:https://plexil-group.github.io/plexil_docs/) page.  Here
+[GitHub](https://plexil-group.github.io/plexil_docs/) page.  Here
 there is a reference manual covering the language, the PLEXIL
 executive, the interfacing framework, and many other components of
 PLEXIL.  If you are new to PLEXIL, we suggest that you start here, and
@@ -100,11 +101,13 @@ PLEXIL plans for OceanWATERS are found in
 [ow_plexil/src/plans](https://github.com/nasa/ow_autonomy/tree/master/ow_plexil/src/plans).
 This directory directly contains plans specific to OceanWATERS.  Plans
 shared by OceanWATERS and a sibling (proprietery) testbed at JPL
-called OWLAT are found in the `common` subdirectory, and those
-specific to OWLAT are found in `owlat`.  New PLEXIL plans must be
-added to the appropriate subdirectory and, when compiled, will then be
-loadable by the executive node and appear in its GUI for plan
-selection, described below.
+called [OWLAT - Ocean Worlds Lander Autonomy
+Testbed](https://www-robotics.jpl.nasa.gov/how-we-do-it/systems/ocean-world-lander-autonomy-testbed-owlat/)
+are found in the `common` subdirectory, and those specific to OWLAT
+are found in `owlat`.  New PLEXIL plans must be added to the
+appropriate subdirectory and, when compiled, will then be loadable by
+the executive node and appear in its GUI for plan selection, described
+below.
 
 OceanWATERS plans are encoded as `.plp` files. This variant of PLEXIL
 plan files allows the definition and use of C language macros, and in
@@ -147,14 +150,22 @@ OceanWATERS and JPL's OWLAT simulator.
 
 ## Plan Selection
 
-There are three ways PLEXIL plans can be selected for execution: the Terminal
-Plan Selection interface, the GUI Plan Selection interface, and a launch file
-option.
+There are three ways PLEXIL plans can be selected for execution:
+specify a plan when starting the executive node, type in a plan name
+when prompted, or use the Plan Selection GUI in rqt.
 
-1. The Terminal Plan Selection interface is fairly
-straightforward. The executive node terminal prompts for a valid
-`.plx` plan name.  When entered, the plan will be executed, and then
-(if this plan terminates) the prompt will reappear.
+1. Specify a plan at start.  The optional `plan:=` parameter can be
+passed to the launch file to immediately begin running a given plan,
+e.g.
+
+```
+roslaunch ow_plexil ow_exec.launch plan:="ReferenceMission1.plx"
+```
+
+2. Type a plan name when prompted. Once running, the executive node
+terminal will prompt for a valid `.plx` plan name whenever a plan is
+not already running.  When entered, the plan will be executed, and
+then (if this plan terminates) the prompt will reappear.
 
 ```
 [ INFO]: Starting PLEXIL executive node...
@@ -163,11 +174,16 @@ straightforward. The executive node terminal prompts for a valid
 Enter a plan to execute (or use the rqt GUI):
 ```
 
-2. The GUI Plan Selection interface provides a bit more control and information
-over what plans have been run and their current status. It is brought up in the
-`rqt` viewer as a plugin when the simulator side launch file is started (e.g.
-`europa_terminator_workspace.launch`) but will not be able to function until the
-`ow_exec.launch file` has begun.
+A PLEXIL plan specified via the `plan` argument, or entered at the
+terminal prompt, must correspond to a file with the same base name but
+a `.plp` extension in the `ow_plexil/src/plans` directory.
+
+3. The Plan Selection GUI provides a bit more control and information
+over what plans have been run, and displays their current status. It
+is brought up in the `rqt` viewer as a plugin when the simulator side
+launch file is started (e.g.  `europa_terminator_workspace.launch`)
+but will not be able to function until the `ow_exec.launch file` has
+begun.
 
 ![Plan Selection GUI](./images/plan-selection.png)
 
@@ -178,17 +194,6 @@ testbed.  A plan is staged for execution by selecting it and clicking
 this order may be changed by selecting plans and clicking "Move Up" or
 "Move Down".  The status of each plan is shown in the _Active Plans_
 column, and this list may be cleared with the "Clear" button.<sup>3</sup>
-
-3. Finally, an optional `plan:=` parameter can be passed to the launch file to
-immediately begin running a given plan before the terminal prompt is shown, e.g.
-
-```
-roslaunch ow_plexil ow_exec.launch plan:="ReferenceMission1.plx"
-```
-
-A PLEXIL plan specified via the `plan` argument, or entered at the terminal
-prompt, must correspond to a file with the same base name but a `.plp` extension
-in the `ow_plexil/src/plans` directory.
 
 *NOTE:* Any plans that require input arguments (have interface
 variables) cannot be run at the top level by any of these means.  They
@@ -244,7 +249,7 @@ launching the executive node, as follows, using the provided file as
 an example:
 
 ```
-% roslaunch ow_plexil ow_exec.launch fault_dependencies:="FaultDependenciesModel.xml"
+roslaunch ow_plexil ow_exec.launch fault_dependencies:="FaultDependenciesModel.xml"
 ```
 
 The following subsections describe the contents of this file and their
@@ -259,14 +264,14 @@ related to a piece of hardware or system. The term can also refer to
 the hardware itself. A subsystem has 4 properties of interest:
 
 - local fault: a fault present in the subsystem itself
-- non_local_fault: a fault present in another subsystems that impact this subsystem
+- non_local_fault: a fault present in another subsystems that impacts this subsystem
 - faulty: a condition defined by the presence of at least one local fault
 - inoperable: a condition defined by the presence of at least one
   local or non-local fault that impacts this subsystem
 
-To _impact_ a subsystem or procedure means to disable it, i.e. render
-it inoperable.  For example, an antenna locked joint fault generally
-makes a panoramic imaging procedure inoperable.
+To _impact_ a subsystem or procedure means to render it inoperable.
+For example, an antenna locked joint fault generally makes a panoramic
+imaging procedure inoperable.
 
 If a subsystem is inoperable, any impacted subsystems or procedures
 will also be considered inoperable.
@@ -284,7 +289,7 @@ refers to the plan `ArmStow.plx`.
 
 A fault in this framework is named by the keys used in the `FaultMap`
 members in `ow_plexil/src/plexil-adapter/LanderInterface.h` and
-`OwInterface.h`.  These are the same names used in the relevent ROS
+`OwInterface.h`.  These are the same names used in the relevant ROS
 message files found in `ow_simulator/owl_msgs/msg`.
 
 ## Lookups
@@ -304,7 +309,9 @@ and ActiveFaults.
   to 10 names are returned due to PLEXIL's fixed array size.
 
 These lookups will return Unknown if used without launching with the
-Fault Dependencies framework.
+Fault Dependencies framework.  See
+[`ow-interface.h`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/ow-interface.h)
+for their declarations.
 
 # Architecture
 
@@ -328,7 +335,7 @@ and their relationships.
    package, perform these steps:
 
    ```
-   rm -r <ow_workspace>/build/ow_plexil
+   catkin clean ow_plexil
    catkin build ow_plexil
    ```
 
