@@ -89,13 +89,13 @@ tested as the Release 12 based `master` branch.
 
 Release date: March 2023
 
-The central theme of Release 11 was a lander operational interface
+The central theme of Release 11 is a lander operational interface
 (commands, telemetry) that is more unified with JPL's Ocean World
 Lander Autonomy Testbed (OWLAT), a physical testbed that compliments
-OceanWATERS.  _Release 11 implemented mainly the OceanWATERS side of
+OceanWATERS.  _Release 11 implements mainly the OceanWATERS side of
 the interface._
 
-**This release required you to update your PLEXIL and GSAP
+**This release requires you to update your PLEXIL and GSAP
   installations.  Instructions are found
   [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).
 
