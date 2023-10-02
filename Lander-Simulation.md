@@ -207,8 +207,10 @@ the [Lander Tasks](#lander-tasks) section._
 
 ### ArmMoveCartesian
 
-Moves end-effector to the commanded pose. `relative` and `frame` both dictate in
-what frame `pose` is interpreted in.
+Moves end-effector to the commanded pose. If `relative` is false, the value of
+`pose` will be interpreted as absolute in the selected frame. If `relative` is
+true, the value of `pose` will be interpreted as relative to the current
+end-effector pose in the selected frame.
 
 |              |  ArmMoveCartesian                                             |
 | --:          | :--                                                           |
@@ -219,9 +221,11 @@ what frame `pose` is interpreted in.
 
 ### ArmMoveCartesianGuarded
 
-Moves end-effector to the commanded pose and stop when sufficient resistance is
-encountered in the end-effector force/torque sensor. `relative` and `frame` both
-dictate in what frame `pose` is interpreted in.
+Moves end-effector to the commanded pose, but will stop if sufficient resistance
+is encountered in the end-effector force/torque sensor. If `relative` is false,
+the value of `pose` will be interpreted as absolute in the selected frame. If
+`relative` is true, the value of `pose` will be interpreted as relative to the
+current end-effector pose in the selected frame.
 
 |              |  ArmMoveCartesianGuarded                                      |
 | --:          | :--                                                           |
@@ -232,7 +236,11 @@ dictate in what frame `pose` is interpreted in.
 
 ### ArmMoveJoint
 
-Command position of an arm joint. `angle` is in radians. If `relative` is true,
+Moves the position of an arm joint. `angle` is in radians. If `relative` is
+false, `angle` is interpreted as an absolute joint position. If `relative` is
+true, `angle` is interpreted as a position relative to its current position on
+the joint's axis.
+
 the joint will move to its current position plus the value of `angle`.
 
 |              | ArmMoveJoint                                                  |
@@ -241,6 +249,11 @@ the joint will move to its current position plus the value of `angle`.
 | **Feedback** | **float64[7]** angles                                         |
 | **Result**   | **float64[7]** final_angles                                   |
 | **Client Script** | `arm_move_joint.py`                                      |
+
+_**WARNING** Use of ArmMoveJoint can cause the arm to collide with the lander
+body and/or the terrain. Some, but not all, invalid motions will be denied by
+the motion planner (e.g. self-collision of the arm). Use this operation with
+extreme caution as it can break the simulation._
 
 #### Arm Joint Indices
 
@@ -262,16 +275,12 @@ value to zero.
 |  5    | scoop yaw                |
 |  6    | _ignored by OceanWATERS_ |
 
-_**WARNING** Use of ArmMoveJoint can cause the arm to collide with the lander
-body and/or the terrain. Some, but not all, invalid motions will be denied by
-the motion planner (e.g. self-collision of the arm). Use this operation with
-extreme caution as it can break the simulation._
-
 ### ArmMoveJoints
 
-Command positions of all arm joints at once. If `relative` is true, each joint
-will move to its current position plus the value of its corresponding value in
-`angles`.
+Moves the positions of all arm joints. Values of `angles` are in radians. If
+`relative` is false, `angles` values are interpreted as absolute joint
+positions. If `relative` is true, `angles` values are interpreted as positions
+relative to the corresponding joint's current position on its axis.
 
 |              | ArmMoveJoints                                                 |
 | --:          | :--                                                           |
@@ -290,10 +299,11 @@ extreme caution as it can break the simulation._
 
 ### ArmMoveJointsGuarded
 
-Set position of all arm joints and stop when sufficient resistance is
-encountered in the end-effector force/torque sensor. If `relative` is true, each
-joint will move to its current position plus the value of its corresponding
-value in `angles`.
+Moves the positions of all arm joints, but will stop if sufficient resistance
+is encountered in the end-effector force/torque sensor. Values of `angles` are
+in radians. If `relative` is false, `angles` values are interpreted as absolute
+joint positions. If `relative` is true, `angles` values are interpreted as
+positions relative to the corresponding joint's current position on its axis.
 
 |              | ArmMoveJointsGuarded                                          |
 | --:          | :--                                                           |
@@ -308,11 +318,14 @@ semantics of the **float64[7]** arrays.
 ### ArmFindSurface
 
 Poke surface with the scoop end-effector. `position` is the estimated surface
-position that will be poked. `relative` and `frame` both dictate in what frame
-`position` is interpreted in. `normal` is the estimated normal of the surface,
-and is always in the `base_link` frame. `distance` is the distance along the
-`normal` the poke trajectory will begin, and `overdrive` is the maximum distance
-the end-effector will drive past the estimated surface position.
+position that will be poked. If `relative` is false, the value of `position`
+will be interpreted as absolute in the selected frame. If `relative` is true,
+the value of `position` will be interpreted as relative to the current
+end-effector `position` in the selected frame. `normal` is the estimated normal
+of the surface, and will always be interpreted in the `base_link` frame.
+`distance` is the distance along the `normal` the poke trajectory will begin,
+and `overdrive` is the maximum distance the end-effector will drive past the
+estimated surface position.
 
 |              | ArmFindSurface                                                |
 | --:          | :--                                                           |
@@ -590,11 +603,13 @@ Deliver samples present in the scoop end-effector to the sample dock.
 
 ### TaskDiscardSample
 
-Samples in the scoop end-effector can be discarded if it is of no scientific
-value. The Discard action dumps the contents of the scoop somewhere above a spot
-on the terrain indicated by `point`. `height` is the distance above the surface
-the scoop will position itself for the dump. `relative` and `frame` both dictate
-in what frame `point` is interpreted in.
+Sample in the scoop end-effector can be discarded if it is of no scientific
+value. The discard action dumps the contents of the scoop somewhere above a
+_discard point_ on the terrain indicated by `point`. If `relative` is false, the
+value of `point` will be interpreted as an absolute position in the selected
+frame. If `relative` is true, `point` will be interpreted as relative to the
+current end-effector position in the selected frame. `height` is the distance
+above the _discard point_ the scoop will position itself for the dump.
 
 |              | TaskDiscardSample                                             |
 | --:          | :--                                                           |
@@ -607,13 +622,13 @@ in what frame `point` is interpreted in.
 ### TaskGrind
 
 The grinder end-effector is used to process hard surface material into tailings
-that can be then be removed with a scoop task for processing or disposal.
-
-If `parallel` is True, the trench will extend out from the surface position,
-indicated by `x_start` and `y_start`, in the direction parallel to the vector
-that connects the lander base to the surface position by a distance of `length`.
-If `parallel` is False, the trench will extend from the same position but in a
-direction perpendicular to that vector.
+that can be then be removed with a scoop task for delivery or discard. `x_start`
+and `y_start` are the x and y position on the terrain where the center of the
+resulting trench will be, hereon known as the _dig point_. If `parallel` is
+true, the length of the trench will be parallel to a vector that connects the
+lander base to the _dig point_. If `parallel` is false, the length of the trench
+will be perpendicular to that same vector. `length` is length of the resulting
+trench in meters.
 
 |              | TaskGrind                                                     |
 | --:          | :--                                                           |
@@ -622,20 +637,23 @@ direction perpendicular to that vector.
 | **Result**   | **Point** final                                               |
 | **Client Script** | `task_grind.py`                                          |
 
-_**NOTE** Changes to the TaskGrind's Goal, Feedback, and Result more similar to
-commands like TaskScoopCircular's are still pending._
+_**NOTE** Currently TaskGrind is using a legacy-style action interface. There
+are pending changes to be made to its Goal, Feedback, and Result definitions
+that will make it them more similar in format to commands like
+TaskScoopCircular. This is also the reason why the argument `x_start` and
+`y_start` are misnomers._
 
 ### TaskScoopCircular
 
-The scoop end-effector is used to excavate tailings left over from a grind task.
-The scoop digs with a circular motion at a position on the surface indicated by
-`point`. `relative` and `frame` both dictate in what frame `point` is
-interpreted in.
-
-If `parallel` is True, the scoop will start its dig at the surface position,
-indicated by `point`, facing away from the lander and move in the direction
-parallel to the vector that connects the lander base to the surface position.
-If `parallel` is False, the scoop will face and move in a direction
+The scoop end-effector is used to excavate tailings left over from a grind task
+using a circular motion. The value of `point` indicates the center of the
+resulting trench on the terrain's surface, and is known as the _dig point_.
+If `relative` is false, the value of `point` will be interpreted as an absolute
+position in the selected frame. If `relative` is true, the value of `point` will
+be interpreted as relative to the current end-effector position in the selected
+frame. If `parallel` is true, the scoop will dig facing away from the lander in
+a direction parallel to the vector that connects the lander base to the
+_dig point_. If `parallel` is false, the scoop will dig in a direction
 perpendicular to that vector.
 
 |              | TaskScoopCircular                                             |
@@ -647,10 +665,19 @@ perpendicular to that vector.
 
 ### TaskScoopLinear
 
-The scoop end-effector is used to excavate tailings left over from a grind task.
-The scoop digs with a linear motion that starts at the position on the surface
-indicated by `point`. `relative` and `frame` both dictate in what frame `point`
-is interpreted in.
+The scoop end-effector is used to excavate tailings left over from a grind task
+using circular motions to enter and exit the terrain and a linear motion in
+between. The value of `point` indicates the center of the resulting trench on
+the terrain's surface, and is known as the _dig point_. If `relative` is false,
+the value of `point` will be interpreted as an absolute position in the selected
+frame. If `relative` is true, the value of `point` will be interpreted as
+relative to the current end-effector position in the selected frame. If
+`parallel` is true, the scoop will dig facing away from the lander in a
+direction parallel to the vector that connects the lander base to the
+_dig point_. If `parallel` is false, the scoop will dig in a direction
+perpendicular to that vector. `length` is the distance in meters between the
+end of the circular entry trajectory, and the beginning of the circular exit
+trajectory.
 
 |              | TaskScoopLinear                                               |
 | --:          | :--                                                           |
