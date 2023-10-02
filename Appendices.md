@@ -4,7 +4,6 @@ Table of Contents
 * [Appendix A - Prognostics Architecture](#appendix-a---prognostics-architecture)
 * [Appendix B - Precomputed Robotic Arm Force/Torque Tables](#appendix-b---precomputed-robotic-arm-forcetorque-tables)
 * [Appendix C - Design of ow_regolith](#appendix-d-design-of-ow_regolith)
-* [Appendix D - Lander Telemetry Dictionary](#appendix-d---lander-telemetry-dictionary)
 
 Appendix A - Prognostics Architecture
 ==========
