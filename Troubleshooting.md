@@ -36,7 +36,10 @@ and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
 ## Graphics Driver
 
-A variety of error messages, and failure of the simulator to start properly, can indicate that your graphics driver is in a bad state.  Indicative errors include the following.  Rebooting your machine is the first course of action, and may resolve the issue.
+A variety of error messages, and failure of the simulator to start
+properly, can indicate that your graphics driver is in a bad state.
+Indicative errors include the following.  Rebooting your machine is
+the first course of action, and may resolve the issue.
 
  - `Unable to create a suitable GLXContext`
 
@@ -78,7 +81,8 @@ export QT_AUTO_SCREEN_SCALE_FACTOR=0
 export QT_SCREEN_SCALE_FACTORS=[1.0]
 ```
 
-This has worked in Ubuntu 18.04 with Gazebo 9.19.0 and Ubuntu 20.04 with Gazebo 11.10.2.
+This has worked in Ubuntu 18.04 with Gazebo 9.19.0 and Ubuntu 20.04
+with Gazebo 11.10.2.
 
 ### Terrain display problems
 
