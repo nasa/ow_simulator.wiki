@@ -709,19 +709,19 @@ See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
 
 The power system utilizes a multi-cell battery model, managing multiple
 predictions from multiple GSAP prognosers at once. GSAP is set to run
-predictions for a 6S1P battery model, of which 4 separate prognosers are needed
-to simulate the full 24-cell battery. As GSAP asynchronously returns predictions
-from each of the instantiated prognosers, these predictions are organized and
-published to other components in the lander. The power system handles this by
-initializing every prognoser and an associated ``PrognoserInputHandler`` instance,
-then executing a loop where these handlers generate input data (power draw,
-voltage, & temperature) that is sent to its respective prognoser via a
-message bus. When a prognoser receives input data, a new prediction is triggered
-if one was not already running, which is eventually generated and returned to
-the power system via the same message bus. If a prediction was already underway
-when input is received, it is used to update the state estimation step of the
-process. See [GSAP's GitHub Wiki](https://github.com/nasa/GSAP/wiki) for more
-details.
+predictions for a 6S1P (6 series 1 parallel) battery model, 4 such batteries are
+connected in parallel and respective prognosers are needed to simulate the 25V
+battery pack. As GSAP asynchronously returns predictions from each of the
+instantiated prognosers, these predictions are organized and published to other
+components in the lander. The power system handles this by initializing every
+prognoser and an associated ``PrognoserInputHandler`` instance, then executing a
+loop where these handlers generate input data (power draw, voltage, &
+temperature) that is sent to its respective prognoser via a message bus. When a
+prognoser receives input data, a new prediction is triggered if one was not
+already running, which is eventually generated and returned to the power system
+via the same message bus. If a prediction was already underway when input is
+received, it is used to update the state estimation step of the process. See
+[GSAP's GitHub Wiki](https://github.com/nasa/GSAP/wiki) for more details.
 
 The main loop in the power system maintains the most recent predictions from
 each of the prognosers, and once per cycle it publishes three topics based on
