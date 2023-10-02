@@ -688,8 +688,8 @@ trajectory.
 
 # Power System
 
-![ow_power_system Diagram (Release 11)](https://github.com/nasa/ow_simulator/assets/74507628/3649fb9d-7c54-4deb-ae56-7e1c7d94e46b)
-**Figure 4**. *Diagram of the power system.*
+![ow_power_system Diagram (Release 12)](./media/power_system_diagram_r12.png)
+**Figure 4**. *Diagram of the power system for Release 12.*
 
 The lander is powered by a set of non-rechargeable lithium-ion battery packs to
 perform all its operations.  Under the current operational requirements, the
@@ -699,9 +699,7 @@ system under different loading conditions and to capture its operation in the
 form of a developed first-principles model. The model can then be used to
 estimate the current health of the battery packs and predict end of discharge
 and remaining useful life (RUL), i.e. time to reach the lowest usable voltage
-based on future loading conditions.  _Note that the current integrated model
-simulates a single cell. A battery pack model comprising multiple cells is
-currently in development._
+based on future loading conditions.
 
 The modular Generic Software Architecture for Prognostics (GSAP) tool integrates
 a battery model and a prognostics algorithm.  The prognostics algorithm employs
@@ -717,14 +715,14 @@ desired actions, based on the time of operation, SOC, RUL, the temperature of
 the battery pack, etc.  Currently, there are limited reactionary measures taken
 by the autonomy node based on power system feedback.
 
-The SOC, RUL, and temperature values are published on ROS topics each time a new
-average mechanical power output value is received from the lander.  The average
-computing power and average power consumption from other lander functions such
-as cameras and thermal systems are currently not included in the power
-consumption estimates, so the power consumption parameter may need to be
-adjusted by the user for more specific cases.  A mechanical to electrochemical
-power conversion model has been implemented to realistically represent the power
-requirements of the system.
+The most recent SOC, RUL, and temperature values output by GSAP are published on
+ROS topics based on the rate of the primary loop within the power system 
+(default 1Hz). The average computing power and average power consumption from
+other lander functions such as cameras and thermal systems are currently not
+included in the power consumption estimates, so the power consumption parameter
+may need to be adjusted by the user for more specific cases.  A mechanical to
+electrochemical power conversion model has been implemented to realistically
+represent the power requirements of the system.
 
 Related faults may be injected to simulate power system failures or operations
 in battery-constrained situations.  The types of faults and specific
@@ -736,29 +734,53 @@ See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
 
 ## Power System Node and Telemetry
 
-Using the battery model described above, the ROS node implementing the power
-system takes into account the power used by joint actions, and it publishes
-three topics:
+The power system utilizes a multi-cell battery model, managing multiple
+predictions from multiple GSAP prognosers at once. GSAP is set to run
+predictions for a 6S1P (6 series 1 parallel) battery model, 4 such batteries are
+connected in parallel and respective prognosers are needed to simulate the 25V
+battery pack. As GSAP asynchronously returns predictions from each of the
+instantiated prognosers, these predictions are organized and published to other
+components in the lander. The power system handles this by initializing every
+prognoser and an associated ``PrognoserInputHandler`` instance, then executing a
+loop where these handlers generate input data (power draw, voltage, &
+temperature) that is sent to its respective prognoser via a message bus. When a
+prognoser receives input data, a new prediction is triggered if one was not
+already running, which is eventually generated and returned to the power system
+via the same message bus. If a prediction was already underway when input is
+received, it is used to update the state estimation step of the process. See
+[GSAP's GitHub Wiki](https://github.com/nasa/GSAP/wiki) for more details.
+
+The main loop in the power system maintains the most recent predictions from
+each of the prognosers, and once per cycle it publishes three topics based on
+this information:
 
 | ROS topic                        | Units   | Description                                                             |
 | :--                              | :-:     | :--                                                                     |
-| `/battery_state_of_charge`       | n/a     | Median estimation of the current battery voltage level. 1 is a full battery and 0 is a depleted battery |
-| `/battery_remaining_useful_life` | seconds | The current median prediction for time left until the end of discharge. |
-| `/battery_temperature`           | Celsius | The current best estimate of battery temperature.                       |
+| `/battery_state_of_charge`       | n/a     | Median estimation of the current battery voltage level, taken as the **minimum** of all prognoser predictions. 1 is a full battery and 0 is a depleted battery. |
+| `/battery_remaining_useful_life` | seconds | The current median prediction for time left until the end of discharge, taken as the **minimum** of all prognoser predictions. |
+| `/battery_temperature`           | Celsius | The current best estimate of battery temperature, taken as the **maximum** of all prognoser predictions. |
 
-The topics are published each time a new average mechanical power output value
-is received from the lander.  The average computing power and average power
-consumption from other lander functions such as cameras and thermal systems are
-currently not included in the power consumption estimates, so the power
-consumption parameter may need to be adjusted by the user for more specific
-cases. A mechanical to electrochemical power conversion model has been
+The topics are published at a constant rate, even if the prognosers do not
+return predictions at the same consistency. The average computing power and
+average power consumption from other lander functions such as cameras and
+thermal systems are currently not included in the power consumption estimates,
+so the power consumption parameter may need to be adjusted by the user for more
+specific cases. A mechanical to electrochemical power conversion model has been
 implemented to realistically represent the power requirements of the system.
 
+While multiple GSAP prognosers are needed to run a full simulation of the
+battery, this also applies a heavy additional load on the CPU for each
+prognoser. Since users may not always be running the simulation with the
+intention of running battery tests, this feature is largely disabled by default.
+Only 1 prognoser will actively run during the simulation and acts as a sample
+reading of the full battery, which should not affect overall battery 
+publications or status. To enable full battery simulation, see the settings
+within ``ow_power_system/config/system.cfg``.
+
 Faults may also be injected into the node described above to simulate power
-system failures or operations in battery- constrained situations. The types of
+system failures or operations in battery-constrained situations. The types of
 faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) 
-section of the user guide.
+the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
 
 # Supplemental Activity Tables
 
