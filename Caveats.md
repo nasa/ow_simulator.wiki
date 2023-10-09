@@ -57,14 +57,6 @@ or
 [INFO] [1662997390.174705, 1916525076.817500]: GuardedMove: Failed
 ```
 
-### Scoop yaw fault during `DigLinear`
-
-Arm faults that are injected during any arm operation should immediately stop
-the arm's motion.  During execution of the `DigLinear` action, if the scoop yaw
-joint is locked just before the scoop rotates to face the direction of the dig,
-the arm may not stop, and the scoop will plow into the terrain sideways.  A
-solution is being sought at the time of this writing.
-
 ### Spurious battery warnings
 
 Warnings like the following might appear soon after the executive node is
