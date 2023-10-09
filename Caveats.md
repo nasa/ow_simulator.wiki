@@ -25,17 +25,6 @@ speed up the simulation, primarily with regards to Remaining Useful
 Life (RUL). RUL does not update accordingly, leading to a significant
 desynchronization between State-of-Charge and RUL.
 
-### No motion plan found
-
-Occasionally, the invocation of a lander operation, i.e. its ROS action, results
-in the following message and the operation is aborted or ends in failure.  This
-is an intermittent problem whose cause has not yet been identified.  The failed
-operation usually succeeds on the next try.
-
-```
-[ WARN]: Fail: ABORTED: No motion plan found. No execution attempted.
-```
-
 ### Guarded Move failures
 
 Occasionally, a Guarded Move operation fails with one of the following results.
