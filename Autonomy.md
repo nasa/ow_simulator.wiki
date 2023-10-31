@@ -249,7 +249,7 @@ launching the executive node, as follows, using the provided file as
 an example:
 
 ```
-roslaunch ow_plexil ow_exec.launch fault_dependencies:="FaultDependenciesModel.xml"
+roslaunch ow_plexil ow_exec.launch fault_dependencies_file:="FaultDependenciesModel.xml"
 ```
 
 The following subsections describe the contents of this file and their
