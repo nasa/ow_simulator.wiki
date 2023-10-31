@@ -120,9 +120,10 @@ This is a minor bug in the PLEXIL software and is harmless.
 RRTstar: problem definition is not set, deferring setup completion...
 RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
-```
 
-```
+[Wrn] [ModelDatabase.cc:213] Unable to connect to model database using [http://models.gazebosim.org/cinder_block/model.config]. Only locally installed models will be available.
+[Err] [ModelDatabase.cc:395] Unable to get model name[http://models.gazebosim.org/cinder_block]
+
 [ERROR]: Got a callback on a goalHandle that we're not tracking. This is an internal
 SimpleActionClient/ActionClient bug. This could also be a GoalID collision.
 ```
