@@ -15,8 +15,8 @@ OceanWATERS publications to date.
 
 - Edwards, L. J., U. Y. Wong, K. M. Dalal, C. S. Kulkarni, A. Rogg,
   A. Tardy, T. R. Stucky, O. M. Umurhan, D. Catanoso, and
-  T. M. Welsh. "An autonomy software testbed simulation for ocean
-  worlds missions." In Earth and Space 2021, pp. 369-380. 2021.
+  T. M. Welsh. "**An Autonomy Software Testbed Simulation for Ocean**
+  **Worlds Missions**." In Earth and Space 2021, pp. 369-380. 2021.
 
 - Catanoso, Damiana, Anjan Chakrabarty, Jason Fugate, Ussama Naal,
   Terence M. Welsh, and Laurence J. Edwards. "OceanWATERS lander
