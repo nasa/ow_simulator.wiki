@@ -13,4 +13,5 @@
   - [Autonomy](Autonomy)
 - [Caveats](Caveats)
 - [Troubleshooting](Troubleshooting)
+- [Bibliography](Bibliography)
 - [Appendices](Appendices)

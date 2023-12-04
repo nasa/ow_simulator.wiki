@@ -1,0 +1,66 @@
+OceanWATERS publications to date.
+
+### Published by OceanWATERS and PESTO staff
+
+- Umurhan, Orkan M., Mark B. Allan, Laurence J. Edwards, Antoine
+  Tardy, Terence M. Welsh, and Uland Wong. "High resolution digital
+  elevation models of the devil's golf course: a possible terrestrial
+  analog of europa's surface." In AGU Fall Meeting Abstracts,
+  vol. 2019, pp. P53C-3468. 2019.
+
+- Catanoso, Damiana, Thomas Stucky, Jennifer Case, and Arno
+  Rogg. "Analysis of sample acquisition dynamics using discrete
+  element method." In 2020 IEEE Aerospace Conference, pp. 1-11. IEEE,
+  2020.
+
+- Edwards, L. J., U. Y. Wong, K. M. Dalal, C. S. Kulkarni, A. Rogg,
+  A. Tardy, T. R. Stucky, O. M. Umurhan, D. Catanoso, and
+  T. M. Welsh. "An autonomy software testbed simulation for ocean
+  worlds missions." In Earth and Space 2021, pp. 369-380. 2021.
+
+- Catanoso, Damiana, Anjan Chakrabarty, Jason Fugate, Ussama Naal,
+  Terence M. Welsh, and Laurence J. Edwards. "OceanWATERS lander
+  robotic arm operation." In 2021 IEEE Aerospace Conference (50100),
+  pp. 1-11. IEEE, 2021.
+
+- Mercer, Carolyn R., Ryan A. Stephan, Mary A. Voytek, Curt Niebur,
+  Lucas Paganini, Mitchell D. Schulte, Quang-Viet Nguyen, K. Michael
+  Dalal, and Hari D. Nayar. "NASA science technology development
+  programs for ocean worlds exploration." In Earth and Space 2022,
+  pp. 308-320. 2022.
+
+### Published by ARROW and COLDTech teams
+
+- McMahon, Jay, Nisar Ahmed, Morteza Lahijanian, Peter Amorese,
+  Taralicin Deka, Karan Muvvala, Trevor Slack, and Shohei
+  Wakayama. "Expert-Informed Autonomous Science Planning for In-situ
+  Observations and Discoveries." In 2022 IEEE Aerospace Conference
+  (AERO), pp. 1-11. IEEE, 2022.
+
+- McMahon, Jay, Nisar Ahmed, Morteza Lahijanian, Peter Amorese,
+  Taralicin Deka, Karan Muvvala, Kian Shakerin, Trevor Slack, and
+  Shohei Wakayama. "REASON-RECOURSE Software for Science Operations of
+  Autonomous Robotic Landers." In 2023 IEEE Aerospace Conference,
+  pp. 1-11. IEEE, 2023.
+
+- Touma, Thomas, Ersin Daş, Joel W. Burdick, Evan Bock Clark, Ryan
+  Mackey, Martin S. Feather, Lorraine M. Fesq, Ksenia O. Kolcio, and
+  Maurice Prather. "Towards Robust, Resilient Ocean World Science
+  Sampling Systems." In 2023 IEEE Aerospace Conference, pp. 1-9. IEEE,
+  2023.
+
+- Daş, Ersin, and Joel W. Burdick. "An active learning based robot
+  kinematic calibration framework using gaussian processes." arXiv
+  preprint arXiv:2303.03658 (2023).
+
+- Wakayama, Shohei, and Nisar Ahmed. "Active inference for autonomous
+  decision-making with contextual multi-armed bandits." In 2023 IEEE
+  International Conference on Robotics and Automation (ICRA),
+  pp. 7916-7922. IEEE, 2023.
+
+### Related Publications
+
+- Hendrix, Amanda R., Terry A. Hurford, Laura M. Barge, Michael
+  T. Bland, Jeff S. Bowman, William Brinckerhoff, Bonnie J. Buratti et
+  al. "The NASA roadmap to ocean worlds." Astrobiology 19, no. 1
+  (2019): 1-27.
