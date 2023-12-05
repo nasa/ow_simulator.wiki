@@ -1,6 +1,6 @@
-OceanWATERS publications to date.
+OceanWATERS-related publications to date.
 
-### Published by OceanWATERS and PESTO staff
+### Published by OceanWATERS and NASA SMD (Science Mission Directorate) staff
 
 - Umurhan, Orkan M., Mark B. Allan, Laurence J. Edwards, Antoine
   Tardy, Terence M. Welsh, and Uland Wong. "**High Resolution Digital**
@@ -29,7 +29,7 @@ OceanWATERS publications to date.
   Programs for Ocean Worlds Exploration**." In Earth and Space 2022,
   pp. 308-320. 2022.
 
-### Published by ARROW and COLDTech teams
+### Published by [ARROW](https://astrobiology.nasa.gov/news/call-for-community-comments-autonomous-robotics-research-for-ocean-worlds-arrow/) and [COLDTech](https://science.nasa.gov/researchers/solicitations/roses-2020/amendment-66-new-opportunity-roses-2020-c26-coldtech-autonomy-communications-and-radiation-hard/) teams
 
 - McMahon, Jay, Nisar Ahmed, Morteza Lahijanian, Peter Amorese,
   Taralicin Deka, Karan Muvvala, Trevor Slack, and Shohei
