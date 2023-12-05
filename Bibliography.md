@@ -3,9 +3,9 @@ OceanWATERS publications to date.
 ### Published by OceanWATERS and PESTO staff
 
 - Umurhan, Orkan M., Mark B. Allan, Laurence J. Edwards, Antoine
-  Tardy, Terence M. Welsh, and Uland Wong. "High resolution digital
-  elevation models of the devil's golf course: a possible terrestrial
-  analog of europa's surface." In AGU Fall Meeting Abstracts,
+  Tardy, Terence M. Welsh, and Uland Wong. "**High Resolution Digital**
+  **Elevation Models of the Devil's Golf Course: a Possible Terrestrial**
+  **Analog of Europa's Surface.**" In AGU Fall Meeting Abstracts,
   vol. 2019, pp. P53C-3468. 2019.
 
 - Catanoso, Damiana, Thomas Stucky, Jennifer Case, and Arno
