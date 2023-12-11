@@ -729,7 +729,7 @@ in battery-constrained situations.  The types of faults and specific
 descriptions of the scenarios they simulate can be found in the Fault Injection
 and Modeling section of this user guide.
 
-See [Appendix A](https://github.com/nasa/ow_simulator/wiki/Appendices) and
+See [Appendix B](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-b---precomputed-robotic-arm-forcetorque-tables) and
 \[Daigle2013\] for additional details.
 
 ## Power System Node and Telemetry
