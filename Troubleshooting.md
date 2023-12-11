@@ -36,9 +36,16 @@ and place it in `ow_simulator/ow_ephemeris/data`.  Then retry `catkin build`.
 
 ## Graphics Driver
 
-A variety of error messages, and failure of the simulator to start properly, can indicate that your graphics driver is in a bad state.  Indicative errors include the following.  Rebooting your machine is the first course of action, and may resolve the issue.
+A variety of error and warning messages, and failure of the simulator to start
+properly, can indicate that your graphics driver is in a bad state.
+Indicative messages include the following.  Rebooting your machine is
+the first course of action, and should resolve the issue.
 
- - `Unable to create a suitable GLXContext`
+```
+[ WARN]: OGRE EXCEPTION(3:RenderingAPIException): Unable to create a suitable GLXContext in GLXContext::GLXContext at /build/ogre-1.9-kiU5_5/ogre-1.9-1.9.0+dfsg1/RenderSystems/GL/src/GLX/OgreGLXContext.cpp (line 61)                                           
+rviz::RenderSystem: error creating render window: OGRE EXCEPTION(3:RenderingAPIException): Unable to create a suitable GLXContext in GLXContext::GLXContext at /build/ogre-1.9-kiU5_5/ogre-1.9-1.9.0+dfsg1/RenderSystems/GL/src/GLX/OgreGLXContext.cpp (line 61)
+[ WARN]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+```
 
 ## Gazebo
 
@@ -78,7 +85,8 @@ export QT_AUTO_SCREEN_SCALE_FACTOR=0
 export QT_SCREEN_SCALE_FACTORS=[1.0]
 ```
 
-This has worked in Ubuntu 18.04 with Gazebo 9.19.0 and Ubuntu 20.04 with Gazebo 11.10.2.
+This has worked in Ubuntu 18.04 with Gazebo 9.19.0 and Ubuntu 20.04
+with Gazebo 11.10.2.
 
 ### Terrain display problems
 

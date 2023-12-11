@@ -3,8 +3,7 @@ Table of Contents
 
 * [Appendix A - Prognostics Architecture](#appendix-a---prognostics-architecture)
 * [Appendix B - Precomputed Robotic Arm Force/Torque Tables](#appendix-b---precomputed-robotic-arm-forcetorque-tables)
-* [Appendix C - Design of ow_regolith](#appendix-d-design-of-ow_regolith)
-* [Appendix D - Lander Telemetry Dictionary](#appendix-d---lander-telemetry-dictionary)
+* [Appendix C - Design of ow_regolith](#appendix-c---design-of-ow_regolith)
 
 Appendix A - Prognostics Architecture
 ==========
@@ -151,23 +150,8 @@ class diagram is provided.
 
 <img src="images/ow_regolith_class.png" width=800/>
 
-Appendix D - Lander Telemetry Dictionary
-==========
-
-The following table lists the available lander telemetries and their associated
-PLEXIL lookups and/or ROS topics on which messages are published by the
-simulator.
-
-| **Component** | **Telemetry**                 | **PLEXIL Lookup**             | **ROS Topics**                         |
-|---------------|-------------------------------|-------------------------------|----------------------------------------|
-| Antenna       | Pan Angle <br> Pan Velocity   | `PanDegrees` <br> `PanVelocity`   | `/ant_pan_position_controller/state joint_states`                  |
-| Antenna       | Tilt Angle <br> Tilt Velocity | TiltDegrees <br> TiltVelocity | `/ant_tilt_position_controller/state/joint_states`                          |
-| Arm           | *joint \* property*<sup>1</sup> (cartesian product) | N/A   | `/joint_states`    |
-| Camera        | Raw Image                | `ImageReceived` (boolean indicating receipt) | `/StereoCamera/left/image_raw`          |
-
 --------------------------------------------------------------------------------
 
 \[Daigle2013\] M. Daigle and C. Kulkarni, “Electrochemistry based Battery
 Modeling for Prognostics”, Annual Conference of the Prognostics and Health
 Management Society (PHM 2013), October 2013, New Orleans, LA.
-

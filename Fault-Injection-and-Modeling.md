@@ -10,6 +10,8 @@ Table of Contents
   * [Injectable Power Faults](#injectable-power-faults)
     * [High Power Draw](#high-power-draw)
     * [Custom Power Faults](#custom-power-faults)
+    * [Battery Disconnection Fault](#battery-disconnection-fault)
+    * [Artificial Power Faults](#artificial-power-faults)
     * [Combining Power Faults](#combining-power-faults)
   * [Detectable Power Faults](#detectable-power-faults)
     * [Low State of Charge](#low-state-of-charge)
@@ -122,9 +124,9 @@ issued antenna command.
 
 # Power Faults
 
-OceanWATERS supports the injection of two kinds of power faults, a sudden higher
-power draw, and a custom fault that specifies a profile of varying voltage,
-wattage, and temperature increments over a time period.
+OceanWATERS supports the injection of additional power draw through designating
+either a flat amount or a profile with set values, the disconnection of one or
+more battery nodes, and artificial conditions to trigger various power faults.
 
 OceanWATERS provides detection of three kinds of power (battery) faults: low
 state-of-charge (SOC), thermal fault, and instantaneous capacity loss.  Note
@@ -138,10 +140,10 @@ A sudden high power draw can be injected by specifying a wattage to be
 added to the lander's current power draw, and setting the
 `high_power_draw` fault flag to True.  The command for each of these,
 respectively, is as follows.  The added power draw can be any value
-between 1 and 30 watts.
+between 1 and 360 watts.
 
 ```bash
-rosrun dynamic_reconfigure dynparam set /faults high_power_draw [1.0-20.0]
+rosrun dynamic_reconfigure dynparam set /faults high_power_draw [1.0-360.0]
 rosrun dynamic_reconfigure dynparam set /faults activate_high_power_draw True
 ```
 
@@ -150,36 +152,39 @@ RQT provides a graphical user interface for the same:
 ![RQT faults interface](./images/rqt-power-faults.png)
 
 The `high_power_draw` selection has a slider bar that can be adjusted between 1W
-and 20W, and the exact wattage desired can also be typed into the box to its
+and 360W, and the exact wattage desired can also be typed into the box to its
 right.  The fault is injected by checking the `activate_high_power_draw` box.
 
 Using either the command line or RQT, the wattage increment can be dynamically
 adjusted while the fault is active.
 
-_**Note:** At present, the prognostics engine GSAP has an upper limit
-on wattage it can handle, and so its power input has been capped at 20
-watts.  If the total power draw is greater than 30 watts, a warning to
-this effect will be printed in the simulator's terminal._
+_**Note:** Previous versions of the power system used a single-cell model from
+GSAP, which has an upper limit on the wattage it can handle. The current
+implementation utilizes a 6S1P model, which can handle much higher wattages,
+though it is currently unknown how high power draw can go without the new
+model's behavior deteriorating. At present, the cap is set to 6 times the
+single-cell model's previous cap of 15W, for 90W per model or 360W total with
+four models. If the total power draw to a model were to exceed 90W, a warning
+will be printed in the simulator's terminal and the power draw will be capped._
 
 High power draw, whether or not it occurs through fault injection, depletes the
-battery's charge and causes its temperature to rise, both at an accelerated
+battery's charge more quickly and causes its temperature to rise at an accelerated
 rate. Unless the power draw is removed (e.g. fault cleared) in time, one or more
-of the three detectable power faults (described below) will be triggered.
+of the three detectable power faults (described in the Detectable Power Faults
+section) will be triggered.
 
 ### Custom Power Faults
 
 A customized power fault can be modeled using a _fault profile_ that
-characterizes the fault.  A fault profile is an ordered list of triples, each
-specifying a wattage, voltage, and battery temperature that is added to the
-prognoser's current values for these inputs.
+characterizes the fault. A fault profile is an ordered list of power values
+that is added to the prognoser's current values for these inputs.
 
 Fault profiles are specified in comma-separated-values (CSV) files, which must be
-placed in `ow_simulator/ow_power_system/profiles`.  The file has four columns:
-an index, wattage, temperature, and voltage.  The index value is unused but as a
-convention it is an integer starting with 0 that represents seconds since the
-fault injection.  Each line of the file in fact represents a second.  In order
-to synchronize fault profiles with the prognoser's processing rate of 0.5 Hz,
-every other line of the file is used.
+placed in `ow_simulator/ow_power_system/profiles`.  The file has two columns:
+index & wattage. A single row is applied every cycle of the main power system
+loop, whose frequency is dependent on the ``loop_rate`` setting within 
+``ow_simulator/ow_power_system/config/system.cfg``. For example, if the loop
+rate is 2Hz, the fault profile will read & apply 2 rows of wattage per second.
 
 A custom fault is injected by specifying its profile's filename and then
 activating the custom fault flag.  The commands for these, respectively, are the
@@ -195,14 +200,59 @@ previous section.  Type the desired profile's filename into
 `custom_fault_profile`<sup>1</sup> and then check `activate_custom_fault` to inject the
 fault.
 
-When a fault profile is exhausted, i.e. all its lines have been processed, the
+When a fault profile is exhausted (i.e. all its lines have been processed), the
 custom fault will be deactivated.  It may be reactivated, and the profile will
 start from the beginning.
 
-If a custom fault is deactivated before it is exhausted, i.e. by setting its
-fault flag to false, and then reactivated later, the profile will start from the
-beginning.
+If a custom fault is deactivated before it is exhausted and then reactivated 
+later, the profile will start from the beginning.
 
+### Battery Disconnection Fault
+
+The user has the option to simulate losing connection to some of the parallel
+battery cells by setting ``battery_nodes_to_disconnect`` and enabling it via
+``disconnect_battery_nodes``, either in the terminal or the RQT interface:
+
+```
+rosrun dynamic_reconfigure dynparam set /faults battery_nodes_to_disconnect [1-3]
+rosrun dynamic_reconfigure dynparam set /faults disconnect_battery_nodes True
+```
+
+When a cell is disconnected, its simulation is irrevocably terminated and any
+additional power draw applied to the battery is redistributed across the 
+remaining cells. While this does not result in an immediate decline of battery
+health, it will deteriorate much more quickly from any future power draw.
+The power system simulates up to four 6S1P models and up to three of them
+can be disconnected via this fault.
+
+Note that disconnected nodes, by design, cannot be recovered in any way. 
+Disabling or reducing the values in the fault after a prior activation does not
+have any effect.
+
+### Artificial Power Faults
+
+There are three kinds of power faults monitored for by the simulator: low state
+of charge, instantaneous capacity loss and thermal failure. The specific
+conditions of each of these faults is described in the later _Detectable Power
+Faults_ section.
+
+While these power faults can occur naturally (e.g. the battery will eventually
+reach a low state of charge given a long enough simulation), they can also be
+artificially injected via the RQT window (or in the terminal) in order to force
+the battery's outputs to a state that triggers the relevant fault flag
+immediately:
+
+```
+rosrun dynamic_reconfigure dynparam set /faults low_state_of_charge True
+rosrun dynamic_reconfigure dynparam set /faults instantaneous_capacity_loss True
+rosrun dynamic_reconfigure dynparam set /faults thermal_failure True
+```
+
+This allows users to test the behavior associated with these faults, but they
+are not realistic. The battery will continue generating normal predictions
+heedless of the artificial faults; its outputs are simply suppressed while any
+artificial faults are active. The battery will return to its previous state
+without any lingering behavior once the user removes the faults.
 
 ### Combining Power Faults
 
@@ -210,6 +260,15 @@ High power draw and custom faults can be combined, in any order, and each can be
 deactivated and reactivated as desired.  The total wattage increment at each
 timepoint will be that of the high power draw added to that of the custom fault
 for that timepoint.
+
+Battery disconnection will work fully with high power draw and custom faults;
+the draw applied to each node will update as needed.
+
+While the artificial power faults fully work with each other, they do not work
+with the other faults. This is because the artificial power faults override any
+predictions generated by GSAP, of which the other faults influence. Removing the
+artificial power faults will see the predictions return to normal, as if they
+were never activated in the first place.
 
 ## Detectable Power Faults
 
@@ -224,10 +283,10 @@ A _low state-of-charge power failure_ is an indicator that the state-of-charge
 fallen below a predefined threshold.  This threshold is based on the lander's
 operational requirements and is currently set at 0.10 (10%).
 
-The following plot illustrates the typical effect of a sustained ~25
+The following plot illustrates the typical effect of a sustained ~360
 watt power draw on the `/battery_state_of_charge` telemetry.
 
-![](./media/Low_SOC_Fault.jpg)
+![](./media/Low_SOC_Fault.png)
 
 ### Instantaneous Capacity Loss
 
@@ -239,21 +298,16 @@ This fault typically represents a sudden high power drawn from the
 battery by an unknown parasitic load, which leads to a rapid drop in
 the battery capacity.
 
-Though not yet modeled in OceanWATERS, a similar situation could
-result in a multi-cell battery if one of the parallel banks of the
-battery pack were disconnected due to a connection failure.
+The following plot illustrates the expected effect of instantaneous capacity
+loss on the `/battery_state_of_charge` telemetry.
 
-The following plot illustrates the typical effect of a sudden ~25 watt power
-draw on the `/battery_state_of_charge` telemetry.  It is the sudden
-drop in charge that differentiates this fault from the low SOC fault.
-
-![](./media/Instantaneous_Capacity_Loss_Fault.jpg)
+![](./media/Instantaneous_Capacity_Loss_Fault.png)
 
 ### Thermal Failure
 
 A thermal fault indicates a rise in the battery temperature above a
 preset safety temperature threshold, which is 70 degrees Celsius in
-the presently modeled single-cell battery.  This threshold is such
+the presently modeled battery.  This threshold is such
 that _recovery_ is possible if the fault is cleared before the
 temperature is reached; the battery should gradually cool and continue
 performing normal operation.
@@ -263,29 +317,20 @@ temperature going so high that recovery is not possible.  In the
 present model, the battery will shut down if and when the
 aforementioned safety temperature threshold is reached.
 
-The following plot illustrates the typical effect of a sustained ~25 watt power
-draw on the `/battery_temperature` telemetry.  Note that in
-practice, the battery may shut down before the safety limit is reached, because
-of the temperature's effect on SOC.
-
-![](./media/Thermal_Fault.jpg)
-
 # Remaining Useful Life
 
 The estimated remaining useful life (RUL) of the battery, published on
 the topic `/battery_remaining_useful_life`, should degrade
-linearly, at a rate that depends on the lander's power draw.  The
-following plot, produced by a standalone simulation using the
-prognostics engine, shows estimation of the inverse property, End of
-Discharge (EOD), during a constant power draw of approximately 25
-watts.
+linearly and update depending on the lander's power draw. The following plot
+illustrates the estimated RUL of the battery when maximal power draw is applied.
+Note that as RUL decreases, GSAP responsiveness increases, so the value updates
+more often.
 
-![](./media/EOD.jpg)
+![](./media/RUL.png)
 
-_**Note**: At the time of this writing, there is a known bug with the RUL
-reading when a sufficiently high power draw is injected.  It may drop to 0.0
-quickly, or display erratic patterns.  A fix for this bug is in the works as of
-9/26/22._
+_Please note that RUL will not update accordingly if Gazebo's realtime factor is
+increased to make the simulation run faster. This issue is being investigated as
+of September 22, 2023._
 
 ## Battery Shutdown
 
@@ -365,7 +410,7 @@ In the `rqt` application, look at the `faults` section in the `Dynamic
 Reconfigure` tab. There you can see and inject all faults available
 in OceanWATERS, by checking the boxes next to the desired faults.
 
-![RQT faults interface](./images/rqt-faults.png)
+![RQT faults interface](./images/rqt-power-faults.png)
 
 The `rqt` interface is helpful for becoming familiar with faults settings, and
 for interactive simulation.  The following sections describe how to inject

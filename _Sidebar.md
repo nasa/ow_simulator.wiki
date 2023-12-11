@@ -1,6 +1,7 @@
 **User Guide**
 
 - [Introduction](Home)
+- [Release Notes](Release-Notes)
 - [Using OceanWATERS](Using-OceanWATERS)
 - [Tutorials](Tutorials)
 - [System Description](System-Description)
@@ -12,4 +13,5 @@
   - [Autonomy](Autonomy)
 - [Caveats](Caveats)
 - [Troubleshooting](Troubleshooting)
+- [Bibliography](Bibliography)
 - [Appendices](Appendices)

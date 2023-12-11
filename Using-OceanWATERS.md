@@ -17,7 +17,8 @@ environment, download OceanWATERS, and build it. To do this, see the [Getting
 Started](https://github.com/nasa/ow_simulator#getting-started) section in our
 main code repository.
 
-To run OceanWATERS, execute the following commands (this example uses the Atacama simulator world):
+To run OceanWATERS, execute the following commands (this example uses
+the Atacama simulator world):
 ```
 cd oceanwaters_ws
 source devel/setup.bash
@@ -25,22 +26,26 @@ roslaunch ow atacama_y1a.launch
 ```
 (Subsequent launches in the same console will only require the last line.)
 
-This will result in the production of a fair amount of console output as well as
-display of `rqt`, `rviz`, and `Gazebo` windows that are useful for debugging
-and system understanding. `rqt` provides a customizable GUI for inspecting
-inter-process messaging and viewing simulated camera images. [rviz](http://wiki.ros.org/rviz)
-provides interactive 3D visualization showing planned lander arm trajectories
-and executed arm trajectories, and the Gazebo GUI provides interactive 3D
-visualization of the lander operating within the planetary surface environment.
+This will result in the production of a fair amount of console output
+as well as display of `rqt`, `rviz`, and `Gazebo` windows that are
+useful for debugging and system understanding. `rqt` provides a
+customizable GUI for inspecting inter-process messaging and viewing
+simulated camera images. [rviz](http://wiki.ros.org/rviz) provides
+interactive 3D visualization showing planned lander arm trajectories
+and executed arm trajectories, and the Gazebo GUI provides interactive
+3D visualization of the lander operating within the planetary surface
+environment.
 
 ## Console Output
 
-The sheer amount of console output can be unsettling to new ROS users, but it is
-to be expected. You may also see some error messages that can be safely ignored.
-Unfortunately, ROS typically launches all its nodes simultaneously. This can
-cause them to emit warnings and errors before nodes are all properly
-communicating with one another. A list of errors, warnings, and other messages you
-may see are listed in the [Caveats](https://github.com/nasa/ow_simulator/wiki/Caveats) section of this user guide.
+The sheer amount of console output can be unsettling to new ROS users,
+but it is to be expected. You may also see some error messages that
+can be safely ignored.  Unfortunately, ROS typically launches all its
+nodes simultaneously. This can cause them to emit warnings and errors
+before nodes are all properly communicating with one another. A list
+of errors, warnings, and other messages you may see are listed in the
+[Caveats](https://github.com/nasa/ow_simulator/wiki/Caveats) section
+of this user guide.
 
 ## Tutorials
 
@@ -55,11 +60,13 @@ appear on your screen. Among these are `gzclient` (Gazebo's user interface),
 debugging, and human interaction in a ROS/Gazebo simulation, and they should be
 your first stop for understanding what is happening in OceanWATERS.
 
-ROS inter-process communication is in the form of messages published and
-subscribed to on named channels, or [topics](http://wiki.ros.org/Topics), in ROS terminology. In
-addition to topics, ROS implements concepts of [services and actions](https://wiki.ros.org/ROS/Patterns/Communication#Communication_via_Topics_vs_Services_vs_X).
-A processes communicating via ROS topics, services, or actions is referred to as
-a `node`.
+ROS inter-process communication is in the form of messages published
+and subscribed to on named channels, or
+[topics](http://wiki.ros.org/Topics), in ROS terminology. In addition
+to topics, ROS implements concepts of [services and
+actions](https://wiki.ros.org/ROS/Patterns/Communication#Communication_via_Topics_vs_Services_vs_X).
+A processes communicating via ROS topics, services, or actions is
+referred to as a `node`.
 
 ROS provides a number of tools for monitoring message
 traffic as well as understanding system configuration and node connectivity. The
@@ -146,21 +153,38 @@ default will override the topic list in topics.yaml.
 
 ## Simulation Speed
 
-The rate at which the simulator runs relative to real time is known as its _real-time factor_.  A real-time factor of 1 means real time in the world.  A real-time factor greater than 1 is faster than real time.
+The rate at which the simulator runs relative to real time is known as
+its _real-time factor_.  A real-time factor of 1 means real time in
+the world.  A real-time factor greater than 1 is faster than real
+time.
 
-The current real-time factor is shown in the bottom left corner of the Gazebo viewer:
+The current real-time factor is shown in the bottom left corner of the
+Gazebo viewer:
 
 [[/images/real-time-factor-1.png]]
 
-At present the OceanWATERS simulator can be safely set to run at a maximum real-time factor of 3.  Faster speeds can be specified, but the physics model currently used by Gazebo (ODE) will fail.  In particular, terrain deformation will not work correctly.
+At present the OceanWATERS simulator can be safely set to run at a
+maximum real-time factor of 3.  Faster speeds can be specified, but
+the physics model currently used by Gazebo (ODE) will fail.  In
+particular, terrain deformation will not work correctly.
 
-The real-time factor is a product of the _real-time update rate_ and the _maximum timestep_ (also called _maximum step size_), both adjustable parameters in Gazebo.  The default values for these in OceanWATERS are 400 and 0.0025, respectively, which yields a real-time factor of 1.
+The real-time factor is a product of the _real-time update rate_ and
+the _maximum timestep_ (also called _maximum step size_), both
+adjustable parameters in Gazebo.  The default values for these in
+OceanWATERS are 400 and 0.0025, respectively, which yields a real-time
+factor of 1.
 
-The best way to speed up the simulation is to increase the real-time update rate.  Use a setting of 1200 for three times faster than real time, 800 for twice real time, etc.  Adjustment of the maximum timestep is possible, but can introduce physics issues and is not recommended.
+The best way to speed up the simulation is to increase the real-time
+update rate.  Use a setting of 1200 for three times faster than real
+time, 800 for twice real time, etc.  Adjustment of the maximum
+timestep is possible, but can introduce physics issues and is not
+recommended.
 
 There are 4 ways to set these parameters.
 
-1. Gazebo interface.  Expand the Physics section of the World tab, and enter desired values for `real time update rate` and `max step size`.  You must press Enter for the change to take effect.
+1. Gazebo interface.  Expand the Physics section of the World tab, and
+enter desired values for `real time update rate` and `max step size`.
+You must press Enter for the change to take effect.
 
 [[/images/gazebo-gui-physics-expanded.png]]
 
@@ -170,22 +194,32 @@ gz physics --update-rate=1200
 gz physics --step-size=0.0025
 ```
 
-3. rqt.  In the Dynamic Reconfigure tab, select `gazebo` and find slider bars for `time_step` and `max_update_rate`.  Note that the ranges are limited.
+3. rqt.  In the Dynamic Reconfigure tab, select `gazebo` and find
+slider bars for `time_step` and `max_update_rate`.  Note that the
+ranges are limited.
 
 [[/images/rqt-speed.png]]
 
-4. World-specific.  World files (e.g. `ow_europa/worlds/terminator_workspace.world`) have a `physics` element where these settings are made, e.g.
+4. World-specific.  World files
+(e.g. `ow_europa/worlds/terminator_workspace.world`) have a `physics`
+element where these settings are made, e.g.
+
 ```
 <max_step_size>0.0025</max_step_size>
 <real_time_update_rate>1200</real_time_update_rate>
 ```
+
 The world file settings are the initial values used by Gazebo.
 
 ### Important Notes
 
-1. The four methods described above are independent and ignorant of each other.  In particular, the settings seen in Gazebo's Physics tab will not reflect changes made dynamically by other methods.
+1. The four methods described above are independent and ignorant of
+each other.  In particular, the settings seen in Gazebo's Physics tab
+will not reflect changes made dynamically by other methods.
 
-2. These settings rely on the use of ROS simulation time, and not system time or another time source.  The use of ROS time is specified as a launch parameter as follows.
+2. These settings rely on the use of ROS simulation time, and not
+system time or another time source.  The use of ROS time is specified
+as a launch parameter as follows.
 
 ```
 <param name="/use_sim_time" value="true"/>

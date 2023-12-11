@@ -6,11 +6,20 @@ Table of Contents
 
 * [Approach](#approach)
 * [Autonomy Repository](#autonomy-repository)
-* [ow_plexil Package](#ow_plexil-package)
-* [PLEXIL Plans](#plexil-plans)
-  * [Provided Plans](#provided-plans)
+* [`ow_plexil` package and launch file](#ow_plexil-package-and-launch-file)
+* [PLEXIL](#plexil)
+  * [Overview](#overview)
+  * [Plans](#plans)
   * [Plan Selection](#plan-selection)
-* [PLEXIL Interface Configuration](#plexil-interface-configuration)
+  * [Interface Configuration](#interface-configuration)
+* [Fault Injection](#fault-injection)
+* [Fault Dependencies Framework](#fault-dependencies-framework)
+  * [Fault Dependencies File](#fault-dependencies-file)
+    * [Subsystem](#subsystem)
+    * [Procedure](#procedure)
+    * [Fault](#fault)
+  * [Lookups](#lookups)
+* [System Health Monitor](#system-health-monitor)
 * [Architecture](#architecture)
 
 
@@ -39,7 +48,7 @@ OceanWATERS’ autonomy components are contained entirely in the [ow_autonomy
 repository](http://github.com/nasa/ow_autonomy).  At present there is just one
 package in this repository, containing the PLEXIL plan executive and plans.
 
-# ow_plexil Package
+# ow_plexil package and launch file
 
 The `ow_plexil` package contains the PLEXIL executive and sample PLEXIL plans
 for OceanWATERS. This package is built by default when building OceanWATERS.  It
@@ -56,115 +65,253 @@ directly.  The executive node interacts with different ROS nodes comprising the
 testbed, found in different packages. It sends commands to, and reads telemetry
 from, the simulated lander.
 
-The following sections provide the essential instructions for the `ow_plexil`
-package and executive node. Additional details are found in the
-[`README.md`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/README.md)
-files in this package.
-
-# PLEXIL Plans
-
-PLEXIL is documented at its open-source portal, [Sourceforge](http://plexil.sourceforge.net).
-There is a reference manual covering the language, the PLEXIL executive, the
-interfacing framework, and many other components of PLEXIL. We suggest that the
-OceanWATERS user start here, and then proceed to examine the PLEXIL plans
-provided with the testbed, referring to the PLEXIL documentation as needed.
-
-PLEXIL plans for OceanWATERS are found in
-[ow_plexil/src/plans](https://github.com/nasa/ow_autonomy/tree/master/ow_plexil/src/plans).
-New PLEXIL plans should be added to this directory. Plans need to be compiled
-and they will be automatically compiled when the `ow_plexil` package is
-built.<sup>1</sup>
-
-OceanWATERS plans are encoded as `.plp` files. This variant of PLEXIL plan files
-allows the definition and use of C language macros, and in particular the
-`#include` and `#define` macros are useful, as PLEXIL does not support file
-inclusion or named constants directly. Compiled PLEXIL plans have the extension
-`.plx` <sup>2</sup> and are generated in following directory:
-
-```
-<ow_workspace>/devel/etc/plexil
-```
-
 The executive node is normally started as part of the `ow_exec.launch` file:
 
 ```
 roslaunch ow_plexil ow_exec.launch
 ```
 
+The following sections provide essential instructions for use of the
+`ow_plexil` package and executive node. Additional details are found
+in the README files in this package.
+
+
+# PLEXIL
+
+## Overview
+
+PLEXIL (PLan EXecution Interchange Language) is an open-source
+software package available on
+[GitHub](https://github.com/plexil-group/plexil). It should be built
+from source code in a particular way described in the [installation
+instructions](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md)
+for OceanWATERS.
+
+PLEXIL user documentation is found on a different
+[GitHub](https://plexil-group.github.io/plexil_docs/) page.  Here
+there is a reference manual covering the language, the PLEXIL
+executive, the interfacing framework, and many other components of
+PLEXIL.  If you are new to PLEXIL, we suggest that you start here, and
+then proceed to examine the PLEXIL plans provided with OceanWATERS,
+referring to the PLEXIL documentation as needed.
+
+## Plans
+
+PLEXIL plans for OceanWATERS are found in
+[ow_plexil/src/plans](https://github.com/nasa/ow_autonomy/tree/master/ow_plexil/src/plans).
+This directory directly contains plans specific to OceanWATERS.  Plans
+shared by OceanWATERS and a sibling (proprietery) testbed at JPL
+called [OWLAT - Ocean Worlds Lander Autonomy
+Testbed](https://www-robotics.jpl.nasa.gov/how-we-do-it/systems/ocean-world-lander-autonomy-testbed-owlat/)
+are found in the `common` subdirectory, and those specific to OWLAT
+are found in `owlat`.  New PLEXIL plans must be added to the
+appropriate subdirectory and, when compiled, will then be loadable by
+the executive node and appear in its GUI for plan selection, described
+below.
+
+OceanWATERS plans are encoded as `.plp` files. This variant of PLEXIL
+plan files allows the definition and use of C language macros, and in
+particular the `#include` and `#define` macros are useful, as PLEXIL
+does not support file inclusion or named constants directly. Compiled
+PLEXIL plans have the extension `.plx` <sup>1</sup> and are generated
+(as symbolic links to a deeper location) in following directory:
+
+```
+<ow_workspace>/devel/etc/plexil
+```
+
+All PLEXIL plans, except for brand new plans<sup>2</sup>, that need
+compilation are automatically compiled when the `ow_plexil` package is
+built.  Plans (including new ones) can be individually compiled with
+`ow_plexil/scripts/ow-compile-plan`, and this is much faster than
+`catkin build` for compiling one or a few plans.
+
 Plans interact with the lander by reading and reacting to telemetry, and
-commanding lander operations. Telemetry is read through PLEXIL *lookups*, and
-lander operations are invoked through PLEXIL *commands*.  The
-[plan-interface.h](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/plan-interface.h)
-file summarizes all of the commands and lookups available.
+commanding lander operations. Telemetry is read through PLEXIL *Lookups*, and
+lander operations are invoked through PLEXIL *Commands*.
 
+The
+[`ow-interface.h`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/ow-interface.h)
+and
+[`ow-commands.h`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/ow-commands.h)
+files declare all of the Commands and Lookups available in
+OceanWATERS.  Please see these files for further information.
 
-## Provided Plans
-
-The `ow_autonomy/ow_plexil/src/plans` directory contains a variety of PLEXIL
-plans that are described in its
+The `ow_autonomy/ow_plexil/src/plans` directory contains a variety of
+PLEXIL plans.  Some are described in its
 [`README.md`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/README.md)
-file.  They include test and demonstration plans, Europa reference mission plans
-that simplify Sol 0 activities as described in [JPL's Europa Lander
+file.  They include test and demonstration plans, Europa reference
+mission plans that simplify Sol 0 activities as described in [JPL's
+Europa Lander
 study](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/),
 fault handling examples, and library plans for the operations of both
-OceanWATERS' and JPL's OWLAT simulator's landers.
+OceanWATERS and JPL's OWLAT simulator.
 
 
 ## Plan Selection
 
-There are three ways PLEXIL plans can be selected for execution: the Terminal
-Plan Selection interface, the GUI Plan Selection interface, and launch file
-option.
+There are three ways PLEXIL plans can be selected for execution:
+specify a plan when starting the executive node, type in a plan name
+when prompted, or use the Plan Selection GUI in rqt.
 
-1. The Terminal Plan Selection interface is fairly straightforward. The terminal
-prompts for a valid `.plx` plan name and it will execute it before prompting you
-again.
-
-```
-[ INFO]: Starting PLEXIL executive node...
-[ INFO]: Executive node started, ready for PLEXIL plans.
-
-Enter any additional plan to be run (or use the GUI):
-```
-
-2. The GUI Plan Selection interface provides a bit more control and information
-over what plans have been run and their current status. It is brought up in the
-`rqt` viewer as a plugin when the simulator side launch file is started (e.g.
-`europa_terminator_workspace.launch`) but will not be able to function until the
-`ow_exec.launch file` has begun.
-
-![Plan Selection GUI](./images/plan-selection.png)
-
-The _Plan List_ column contains all available plans.  A plan is staged for
-execution by selecting it and clicking "Add".  A staged plan may be removed by
-selecting it and clicking "Remove".  _Staged Plans_ are sent for execution in
-the order listed; this order may be changed by selecting plans and clicking
-"Move Up" or "Move Down".  The status of each plan is shown in the _Active
-Plans_ column, and this list may be cleared with the "Clear" button.
-
-3. Finally, an optional `plan:=` paramater can be passed to the launch file to
-immediately begin running a given plan before the terminal prompt is shown, e.g.
+1. Specify a plan at start.  The optional `plan:=` parameter can be
+passed to the launch file to immediately begin running a given plan,
+e.g.
 
 ```
 roslaunch ow_plexil ow_exec.launch plan:="ReferenceMission1.plx"
 ```
 
-A PLEXIL plan specified via the `plan` argument, or entered at the terminal
-prompt, must correspond to a file with the same base name but a `.plp` extension
-in the `ow_plexil/src/plans` directory.
+2. Type a plan name when prompted. Once running, the executive node
+terminal will prompt for a valid `.plx` plan name whenever a plan is
+not already running.  When entered, the plan will be executed, and
+then (if this plan terminates) the prompt will reappear.
 
-Currently PLEXIL plans that require input arguments (have interface variables)
-cannot be run at the top level by any of these means.  They will return as
-"FAILED" in the Plan Selection GUI.
+```
+[ INFO]: Starting PLEXIL executive node...
+[ INFO]: Executive node started, ready for PLEXIL plans.
 
-# PLEXIL Interface Configuration
+Enter a plan to execute (or use the rqt GUI):
+```
 
-PLEXIL commands and Lookups are handled by the Adapters listed in
-`plans/ow-config.xml`. Each adapter registers itself to handle specific commands
-and lookups, and the adapters are tried in the order listed. The final adapter
+A PLEXIL plan specified via the `plan` argument, or entered at the
+terminal prompt, must correspond to a file with the same base name but
+a `.plp` extension in the `ow_plexil/src/plans` directory.
+
+3. The Plan Selection GUI provides a bit more control and information
+over what plans have been run, and displays their current status. It
+is brought up in the `rqt` viewer as a plugin when the simulator side
+launch file is started (e.g.  `europa_terminator_workspace.launch`)
+but will not be able to function until the `ow_exec.launch file` has
+begun.
+
+![Plan Selection GUI](./images/plan-selection.png)
+
+The _Plan List_ column contains all plans applicable to the running
+testbed.  A plan is staged for execution by selecting it and clicking
+"Add".  A staged plan may be removed by selecting it and clicking
+"Remove".  _Staged Plans_ are sent for execution in the order listed;
+this order may be changed by selecting plans and clicking "Move Up" or
+"Move Down".  The status of each plan is shown in the _Active Plans_
+column, and this list may be cleared with the "Clear" button.<sup>3</sup>
+
+*NOTE:* Any plans that require input arguments (have interface
+variables) cannot be run at the top level by any of these means.  They
+will return as "FAILED" in the Plan Selection GUI.
+
+
+## Interface Configuration
+
+Commands and Lookups are handled by the Adapters listed in
+`plans/ow-config.xml`. Each adapter registers itself to handle specific Commands
+and Lookups, and the adapters are tried in the order listed. The final adapter
 "ow_adapter", which is implemented by `plexil-adapter/OwAdapter.cpp` is the
 default handler for anything that passes through, i.e. the domain-specific
-lookups and commands.
+Lookups and Commands.
+
+# Fault Injection
+
+Faults can be injected and cleared from PLEXIL plans.  This facility
+is _strictly for supporting simulations_, and is not a valid component
+of prototypical mission plans.  The commands for injecting and
+clearing a given fault, with a given probability (ranging from 0 to 1)
+are as follows.
+
+```
+Boolean Command inject_simulated_fault (String fault_name, Real probability);
+Boolean Command clear_simulated_fault (String fault_name, Real probability);
+```
+
+They return true if the attempted operation occurred, false otherwise.
+
+
+# Fault Dependencies Framework
+
+The `ow_plexil` package includes a basic framework for defining
+relationships between faults, subsystems, and procedures (plans).  Its
+use is optional.
+
+The key component of this framework is an XML file provided by the
+user that specifies how specific faults or groups of faults can impact
+a subsystem or procedure by making it inoperable.  This information
+can be queried and used in plans through a set of supporting Lookups.
+
+## Fault Dependencies File
+
+To use this feature you must create an XML file in
+`ow_plexil/src/plans` that lists subsystems, faults of interest
+within the subsystem, and subsystems and procedures that are
+disabled by each fault or set of faults.  The best way to learn this
+encoding is through the provided example `FaultDependenciesModel.xml`.
+
+The fault framework is effected by specifying this XML file when
+launching the executive node, as follows, using the provided file as
+an example:
+
+```
+roslaunch ow_plexil ow_exec.launch fault_dependencies_file:="FaultDependenciesModel.xml"
+```
+
+The following subsections describe the contents of this file and their
+associated concepts.  An example plan,
+`ow_plexil/src/plans/TestFaultDependencies.plp`, is provided, and this
+is a good way to get familiar with the system.
+
+### Subsystem
+
+A _subsystem_ in this framework is defined as a grouping of faults
+related to a piece of hardware or system. The term can also refer to
+the hardware itself. A subsystem has 4 properties of interest:
+
+- local fault: a fault present in the subsystem itself
+- non_local_fault: a fault present in another subsystems that impacts this subsystem
+- faulty: a condition defined by the presence of at least one local fault
+- inoperable: a condition defined by the presence of at least one
+  local or non-local fault that impacts this subsystem
+
+To _impact_ a subsystem or procedure means to render it inoperable.
+For example, an antenna locked joint fault generally makes a panoramic
+imaging procedure inoperable.
+
+If a subsystem is inoperable, any impacted subsystems or procedures
+will also be considered inoperable.
+
+Subsystems can be given any name.
+
+### Procedure
+
+A procedure in this framework is simply any existing PLEXIL plan.  A
+procedure's name is the base filename of the plan, which is also the
+name of the plan's root node.  For example, the procedure "ArmStow"
+refers to the plan `ArmStow.plx`.
+
+### Fault
+
+A fault in this framework is named by the keys used in the `FaultMap`
+members in `ow_plexil/src/plexil-adapter/LanderInterface.h` and
+`OwInterface.h`.  These are the same names used in the relevant ROS
+message files found in `ow_simulator/owl_msgs/msg`.
+
+## Lookups
+
+Three Lookups are specific to this framework: IsOperable, IsFaulty,
+and ActiveFaults.
+
+- `IsOperable`: This lookup takes a subsystem or procedure name defined
+  in the XML and returns whether or not it is operable.
+
+- `IsFaulty`: This lookup takes a subsystem name defined in the XML and
+  returns whether or not it is faulty (has local faults).
+
+- `ActiveFaults`: This lookup takes a subsystem name defined in the
+  XML and returns the active fault names in that subsystem. If
+  "System" is passed in, all active fault names will be returned.  Up
+  to 10 names are returned due to PLEXIL's fixed array size.
+
+These lookups will return Unknown if used without launching with the
+Fault Dependencies framework.  See
+[`ow-interface.h`](https://github.com/nasa/ow_autonomy/blob/master/ow_plexil/src/plans/ow-interface.h)
+for their declarations.
 
 # Architecture
 
@@ -175,21 +322,26 @@ and their relationships.
 
 --------------------------------------------------------------------------------
 
-1. Due to a build system deficiency, the `ow_plexil` package must be
-   rebuilt any time a new plan is added. This is not the case when an existing
-   plan is edited.  To rebuild just the `ow_plexil` package, perform these steps:
-```
-rm -r <ow_workspace>/build/ow_plexil
-catkin build ow_plexil
-```
+1. Due to a build system deficiency, when PLEXIL `.plp` files are
+   compiled, an intermediate file with `.ple` extension is generated
+   and saved in the same directory as the `.plp` files.  They are
+   _not_ automatically deleted when the ow_plexil package is cleaned,
+   but may be safely ignored, since the `.plp` files are recompiled
+   whenever needed.
 
-2. Due to another build system deficiency, when PLEXIL `.plp` files are
-compiled, an intermediate file with `.ple` extension is generated and saved in
-the same directory as the `.plp` files.  They are _not_ automatically deleted
-when the ow_plexil package is cleaned, but may be safely ignored, since the
-`.plp` files are recompiled whenever needed.
+2. Due to another build system deficiency, the `ow_plexil` package
+   must be rebuilt any time a new plan is added. This is not the case
+   when an existing plan is edited.  To rebuild just the `ow_plexil`
+   package, perform these steps:
 
---------------------------------------------------------------------------------
+   ```
+   catkin clean ow_plexil
+   catkin build ow_plexil
+   ```
 
-\[SDT2016\] [Europa Lander Science Definition Team
-Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
+3. If the executive node is terminated while a plan was running, the
+   status of this plan remains "Running" in the GUI. If you restart
+   the executive node, you should clear this list before running
+   another plan.  This step is not required, but if omitted, the GUI
+   will not accurately reflect the state of the new executive node
+   session.
