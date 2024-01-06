@@ -295,7 +295,9 @@ message files found in `ow_simulator/owl_msgs/msg`.
 ## Lookups
 
 Three Lookups are specific to this framework: IsOperable, IsFaulty,
-and ActiveFaults.
+and ActiveFaults.  IMPORTANT NOTE: these Lookups should not be used in
+node conditions (e.g. `StartCondition`) because their dynamic form
+(`LookupOnChange`) is not supported.
 
 - `IsOperable`: This lookup takes a subsystem or procedure name defined
   in the XML and returns whether or not it is operable.
