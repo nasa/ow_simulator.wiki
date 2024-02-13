@@ -1,6 +1,7 @@
 Table of Contents
 =================
 
+* [Example Worlds](#example-worlds)
 * [Celestial Sphere Appearance](#celestial-sphere-appearance)
   * [Planetary Ephemerides](#planetary-ephemerides)
   * [Planetary Ephemeris Node](#planetary-ephemeris-node)
@@ -8,7 +9,30 @@ Table of Contents
   * [Direct Illumination](#direct-illumination)
   * [Indirect Illumination](#indirect-illumination)
 * [Surface Properties](#surface-properties)
-* [Example Worlds](#example-worlds)
+  * [Material Distribution]($material-distribution)
+    * [Material Visualization](#material-visualization)
+    * [Grid Generation](#grid-generation)
+      * [Notes on Digging Performance with a Material Grid](#notes-on-digging-performance-with-a-material-grid)
+    * [Sampled Material](#sampled-material)
+
+# Example Worlds
+
+The software comes with a synthesized set of Gazebo worlds that the simulator
+can be run against:
+* atacama_y1a.world: This world currently provides the best approximation to the landing site for for the europa mission. It is the only world that fully supports multi-material terrain.
+* terminator.world: A world file with terrain and surface aspects that matches the Europa environment.
+* terminator_workspace.world: Same environment as terminator.world but with a flat slightly tilted workspace.
+* test_dem.world: Same environment as terminator.world but with a different landscape.
+
+These example worlds are located within the [ow_europa](https://github.com/nasa/ow_europa)
+repository.  Conveniently, a set of matching launch files are provided that
+launch the simulator along with the Europa Lander properly positioned:
+* atacama_y1a.launch
+* europa_terminator.launch
+* europa_terminator_workspace.launch
+* europa_test_dem.launch
+
+The launch files are part of the ow_simulator/ow package.
 
 # Celestial Sphere Appearance
 
@@ -95,11 +119,11 @@ end-effector. When a grind is deep enough, terrain will be flattened and its
 appearance in that region will be altered to look like snow.
 
 <img src="media/grinded_terrain.jpg" width="300px"/>
-**Figure 1**. *A segment of terrain that has been processed by the grinder and
+**Figure 1**. _A segment of terrain that has been processed by the grinder and
 is now flat and snowy. Note that some surrounding terrain appears to be
 untouched; however, this is not the case. The change in terrain height must be
 enough for it to change appearance like this. Some terrain may be processed, but
-may not appear so.*
+may not appear so._
 
 The action of the grinder on the terrain is simulated by modifying the terrain's
 invisible collision model, which allows the scoop to pass through terrain only
@@ -119,8 +143,8 @@ the terrain texture based on reference colors that can be selected by the user.
 materials represented.
 
 <img src="media/material_grid.png" width="300px"/>
-**Figure 2**. *Material grid constructed in atacama_y1a. Blue represents water
-ice, green is salt, and red is Mg hydrates.*
+**Figure 2**. _Material grid generated for atacama_y1a. Blue represents water
+ice, green is salt, and red is Mg hydrates._
 
 Materials are defined by the user as a yaml file that gets loaded as ROS
 Parameters during simulation start-up. The default file is located at
@@ -137,10 +161,10 @@ ICE:
   visualize_color: {r: 0, g: 0, b: 255}
 ```
 
-Physically, materials at present only vary by their density. This means there
-will be no difference in digging or grinder power consumption for operating
-on different materials; however, regolith particle weights will vary based on
-their composition.
+Materials at present only vary by their density. This means there will be no
+difference in digging or grinder power consumption for operating on different
+materials; however, regolith particle weights will vary based on their
+composition.
 
 ### Material Visualization
 
@@ -149,8 +173,8 @@ Rviz visualizations. When Rviz is launched, two material grid Display options
 are available, but are initially unticked, they are: *material_grid* and
 *dug_points*.
 
-The *material_grid* visualization shows the entirety of the grid
-as many cubes. The color of each cube is based on an interpolation between the
+The *material_grid* visualization shows the entirety of the grid as many cubes.
+The color of each cube is based on an interpolation between the
 `visualize_color` values of its constituent materials weighted by their relative
 concentrations in that cube. So if your **ice** material is visualized by blue,
 your **salt** material is visualized by green, and there is a voxel containing
@@ -159,23 +183,38 @@ visualization will be colored yellow. An example of the *material_grid*
 visualization can be seen in **Figure 2**.
 
 The *dug_points* visualization will display cubes, representing voxels, that
-have been intersected by the path of either the grinder or scoop during a dig
-operation. Cubes will disappear after 60 seconds of simulation time; however,
-pausing the simulation will pause this countdown. The color of the cubes
-displayed in *dug_points* will is interpolated from the blended result of all
-of the voxel contents intersected within that particular modification frame. So
-if the scoop passes through an area of terrain with a high concentration of a
-material with a red `visualize_color`, you can expect the `dug_points`
-cubes to shift to red within that area. **Figure 3** shows an example of the
-visualization.
+have been intersected by the path of scoop during a dig operation. Cubes will
+disappear after 60 seconds of simulation time; however, pausing the simulation
+will pause this countdown. The color of the cubes displayed in *dug_points* is
+interpolated from the blended result of all of the voxel contents intersected
+within that particular modification frame. So if the scoop passes through an
+area of terrain with a high concentration of a material with a red
+`visualize_color`, you can expect the `dug_points` cubes to shift to red within
+that area. **Figure 3** shows an example of the visualization.
 
 <img src="media/dug_points.png" width="300px"/>
-**Figure 3**. The *dug_points* display in Rviz following a **TaskScoopLinear**
+**Figure 3**. _The dug_points display in Rviz following a **TaskScoopLinear**
 operation. The shape of this clustering of cubes will roughly match the shape of
-newly dug trench. A grind operation will produce a similar clustering of cubes
-when this display is ticked.
+newly dug trench._
 
 ### Grid Generation
+
+To generate a grid, materials defined in `materials.yaml` must be mapped by name
+to reference colors in a given world's `model.sdf` file. Each voxel contains a
+blend of the materials represented as fractions of the whole voxel volume. At
+simulation start-up time, these concentrations are computed based on
+1. what materials are defined in `materials.yaml`, and
+2. the closeness of a material's reference color to the pixel value directly
+above it on in the terrain's abledo texture.
+
+The material grid is served by the MaterialDistributionPlugin, which is a Gazebo
+model plugin. For a world to have a material grid, it must contain a terrain
+heightmap of relatively high resolution similar to atacama_y1a. The `<plugin>`
+element that defines the MaterialDistributionPlugin's parameters must go inside
+of the `<model>` element that defines the world's terrain. An example of the
+MaterialDistributionPlugin being defined in [atacama_y1a's `model.sdf` file](
+https://github.com/nasa/ow_europa/blob/master/models/atacama_y1a/model.sdf) can
+be seen in the following code block.
 
 ```xml
 <plugin name="materials_distribution_plugin" filename="libMaterialDistributionPlugin.so">
@@ -190,63 +229,97 @@ when this display is ticked.
 </plugin>
 ```
 
-Since the MaterialDistributionPlugin is a Gazebo model plugin, this plugin
-element must go inside of the `<model>` element for the world's terrain. The
-vector values of **corner_a** and **corner_b** are opposite corner positions
+The vector values of **corner_a** and **corner_b** are opposite corner positions
 of an axis-aligned box that intersects the terrain. These corner positions are
-relative to the terrain's position and are in meters. The **cell_side_length**
-is defines the side length of a voxel cube, and is in meters.
+relative to the terrain's position in the world and are in meters. The
+**cell_side_length** defines the side length of a voxel cube, and is in meters.
+The **reference_color** entries inside the **materials** element define a color
+in or near a color in the terrain's abledo texture that should indicate a high
+concentration of the corresponding material. The **reference_color** value is an
+RGB-vector, whose values are floats between 0 and 255 representing red, blue,
+and green levels in that order. For example, if you desire the reddish spots in
+your terrain to indicate a high concentration of sulfur, you could add the line.
 
-Each voxel contains a blend of the materials represented as fractions of the
-whole voxel volume. At simulation start-up time, these concentrations are
-computed based on
-1. what materials are defined in `materials.yaml`, and
-2. the closeness of a material's reference color to the pixel value directly
-above it on in the terrain's abledo texture. A more detailed explanation of how
-this is done is available in [Appendix D](
-https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-d---).
+```xml
+<reference_color material="SULFUR"> 255 0 0 </reference_color>
+```
 
-To generate a grid, materials defined in `materials.yaml` must be mapped by name
-to reference colors in a given world's `model.sdf` file. An example of this can
-be seen in [the atacama_y1a's `model.sdf` file](
-https://github.com/nasa/ow_europa/blob/master/models/atacama_y1a/model.sdf).
+Note that the material `SULFUR` also needs to be defined in your
+`materials.yaml` file; otherwise, MaterialDistributionPlugin will throw an error
+at simulation start-up. For a material grid to represent a distribution of
+materials, a minimum of 2 **reference_color** values should be added under
+ **materials**. If only 1 **reference_color** value is added, the material grid
+is ineffectual aside from enabling regolith collection that will only contain
+that one type of material. Not all materials defined in `materials.yaml` have to
+be represented by a `reference_color`, and those that are not represented will
+simply not show up in the material grid that generates.
 
+One way to come up with reference colors for a new albedo texture for a world,
+is to open the texture in your preferred image manipulation software, use the
+eye dropper tool to select colors in the texture that you think would indicate a
+certain material, and use the RGB values sampled by the eye dropper tool as
+the **reference_color** for that given material.
 
-#### Notes on Performance
-The values selected for atacama_y1a's material grid were optimized for performance material precision. Adjust
+#### Notes on Digging Performance with a Material Grid
+The values selected for atacama_y1a's material grid were optimized for
+performance on a moderately high-powered desktop/laptop work station.
 
 Smaller voxels results in lower performance during dig operations. Specifically,
-the density of voxels in the grid scales cubic with **cell_side_length**. This
-means relatively small increases in the value can result in huge performance
-loss during dig operations.
+the density of voxels in the grid scales cubic and inversely with
+**cell_side_length**. This means relatively small decreases in this value can
+result in huge performance loss during dig operations.
 
-On the other hand, the size of the axis-aligned box, determined by values of
+On the other hand, the size of the axis-aligned box, determined by the values
 **corner_a** and **corner_b**, will primarily impact memory usage during
 runtime. It is therefore recommended to only define the material grid within
-the workspace of the lander's robotic arm so to keep memory usage only as large
-as it needs to be.
+the reachable workspace of the lander's robotic arm so to keep memory usage only
+as large as it needs to be. This also applies to the depth of the workspace. Try
+to put the highest z-value just above the highest terrain feature, and the
+lowest z-value just below the deepest depth you wish to dig in a world.
 
+### Sampled Material
+The material grid enables the testing of autonomy that seeks to identify
+sampling sites by terrain color that can be viewed from images captured by the
+lander. Autonomously selected sampling sites can then be operated on by the
+grinder end-effector, and sampled by the scoop end-effector. This will result in
+regolith particles collecting inside the scoop that are tagged with the material
+concentrations at the site where they were sampled. To complete the sample loop,
+sampled particles can be delivered into the lander's sample dock using the
+**TaskDeliverSample** operation, and then ingested by the lander using the
+**DockIngestSample** operation. About 3 seconds after the **DockIngestSample**
+operation is called, and assuming sample successfully made it into the sample
+dock, a message will be published on the ROS topic
+`/ground_truth/material_ingested` that communicates the concentration by volume
+of each material contained by the ingested sample. An example of this message is
+provided below, and can be seen by subscribing to the topic with
+`rostopic echo /ground_truth/material_ingested`.
 
+```
+header:
+  seq: 0
+  stamp:
+    secs: 1916525066
+    nsecs: 642499924
+  frame_id: ''
+volume: 0.0012000000000000001
+composition:
+  -
+    id: 1
+    name: "MG_HYDRATES"
+    proportion: 0.21510052680969238
+  -
+    id: 2
+    name: "SALT"
+    proportion: 0.4329657554626465
+  -
+    id: 0
+    name: "ICE"
+    proportion: 0.35193371772766113
+```
 
-### Regolith Material
-TODO
-
-
-# Example Worlds
-
-The software comes with a synthesized set of Gazebo worlds that the simulator
-can be run against:
-* atacama_y1a.world: This world currently provides the best approximation to the landing site for for the europa mission
-* terminator.world: A world file with terrain and surface aspects that matches lunar environment
-* terminator_workspace.world: Same environment as terminator.world but with a flat slightly tilted workspace
-* test_dem.world: Same environment as terminator.world but with a different landscape.
-
-These example worlds are located within the [ow_europa](https://github.com/nasa/ow_europa)
-repository.  Conveniently, a set of matching launch files are provided that
-launch the simulator along with the Europa Lander properly positioned:
-* atacama_y1a.launch
-* europa_terminator.launch
-* europa_terminator_workspace.launch
-* europa_test_dem.launch
-
-The launch files are part of the ow_simulator/ow package.
+**NOTE** This feature is only intended as ground truth for sampling autonomy,
+and does not attempt to simulate any experimental error or fault relevant to any
+kind of instrumentation required to determine material concentrations of a
+sample. The concentrations of each sample particle within the sample dock are
+simply added up and normalized to arrive at the result, and it should not be
+interpreted as instrunment data.
