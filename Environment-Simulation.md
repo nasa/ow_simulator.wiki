@@ -119,6 +119,7 @@ end-effector. When a grind is deep enough, terrain will be flattened and its
 appearance in that region will be altered to look like snow.
 
 <img src="media/grinded_terrain.jpg" width="300px"/>
+
 **Figure 1**. _A segment of terrain that has been processed by the grinder and
 is now flat and snowy. Note that some surrounding terrain appears to be
 untouched; however, this is not the case. The change in terrain height must be
@@ -143,6 +144,7 @@ the terrain texture based on reference colors that can be selected by the user.
 materials represented.
 
 <img src="media/material_grid.png" width="300px"/>
+
 **Figure 2**. _Material grid generated for atacama_y1a. Blue represents water
 ice, green is salt, and red is Mg hydrates._
 
@@ -189,10 +191,11 @@ will pause this countdown. The color of the cubes displayed in *dug_points* is
 interpolated from the blended result of all of the voxel contents intersected
 within that particular modification frame. So if the scoop passes through an
 area of terrain with a high concentration of a material with a red
-`visualize_color`, you can expect the `dug_points` cubes to shift to red within
+`visualize_color`, you can expect the *dug_points* cubes to shift to red within
 that area. **Figure 3** shows an example of the visualization.
 
 <img src="media/dug_points.png" width="300px"/>
+
 **Figure 3**. _The dug_points display in Rviz following a **TaskScoopLinear**
 operation. The shape of this clustering of cubes will roughly match the shape of
 newly dug trench._
@@ -261,6 +264,7 @@ certain material, and use the RGB values sampled by the eye dropper tool as
 the **reference_color** for that given material.
 
 #### Notes on Digging Performance with a Material Grid
+
 The values selected for atacama_y1a's material grid were optimized for
 performance on a moderately high-powered desktop/laptop work station.
 
@@ -278,6 +282,7 @@ to put the highest z-value just above the highest terrain feature, and the
 lowest z-value just below the deepest depth you wish to dig in a world.
 
 ### Sampled Material
+
 The material grid enables the testing of autonomy that seeks to identify
 sampling sites by terrain color that can be viewed from images captured by the
 lander. Autonomously selected sampling sites can then be operated on by the
