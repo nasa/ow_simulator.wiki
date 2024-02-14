@@ -181,7 +181,7 @@ The color of each cube is based on an interpolation between the
 concentrations in that cube. So if your **ice** material is visualized by blue,
 your **salt** material is visualized by green, and there is a voxel containing
 about 50% **ice** and 50% **salt**, the cube representing that voxel in this
-visualization will be colored yellow. An example of the *material_grid*
+visualization will be colored teal. An example of the *material_grid*
 visualization can be seen in **Figure 2**.
 
 The *dug_points* visualization will display cubes, representing voxels, that
