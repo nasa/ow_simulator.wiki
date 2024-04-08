@@ -24,6 +24,7 @@ Table of Contents
   * [Cameras](#cameras)
   * [Antenna Mast Joint Telemetry](#antenna-mast-joint-telemetry)
   * [ROS Actions for Antenna Mast](#ros-actions-for-antenna-mast)
+    * [ActivateComms](#activatecomms) 
     * [CameraCapture](#cameracapture)
     * [CameraSetExposure](#camerasetexposure)
     * [LightSetIntensity](#lightsetintensity)
@@ -489,6 +490,20 @@ in the array is the pan position and the 2nd value is the tilt position. Both
 are represented in radians.
 
 ## ROS Actions for Antenna Mast
+
+### ActivateComms
+
+Uplink/downlink data to/from Earth. **NOTE**: There is no simulation of Europa
+to Earth communications. This action simply draws 28W over 10 seconds in order 
+to simulate a probable power draw of uplinking/downlinking. 
+
+|              | ActivateComms                                                 |
+| --:          | :--                                                           |
+| **Goal**     | _none_                                                        |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `activate_comms.py`                                      |
+
 
 ### CameraCapture
 
