@@ -12,13 +12,15 @@ Table of Contents
   * [Plans](#plans)
   * [Plan Selection](#plan-selection)
   * [Interface Configuration](#interface-configuration)
-* [Fault Injection](#fault-injection)
-* [Fault Dependencies Framework](#fault-dependencies-framework)
-  * [Fault Dependencies File](#fault-dependencies-file)
-    * [Subsystem](#subsystem)
-    * [Procedure](#procedure)
-    * [Fault](#fault)
-  * [Lookups](#lookups)
+* [Fault Support](#fault-support)
+  * [General and Specific Faults](#general-and-specific-faults)
+  * [Fault Injection](#fault-injection)
+  * [Fault Dependencies Framework](#fault-dependencies-framework)
+    * [Fault Dependencies File](#fault-dependencies-file)
+      * [Subsystem](#subsystem)
+      * [Procedure](#procedure)
+      * [Fault](#fault)
+    * [Lookups](#lookups)
 * [System Health Monitor](#system-health-monitor)
 * [Architecture](#architecture)
 
@@ -209,7 +211,25 @@ and Lookups, and the adapters are tried in the order listed. The final adapter
 default handler for anything that passes through, i.e. the domain-specific
 Lookups and Commands.
 
-# Fault Injection
+# Fault Support
+
+## General and Specific Faults
+
+Faults are referenced at two levels of granularity in the PLEXIL plan
+interface. A _general_ fault refers to the presence of _any_ fault in
+a subsystem.  A _specific_ fault corresponds to a specific [fault
+flag](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling#fault-flags)
+published by the simulator.
+
+There are 5 Boolean-valued general fault lookups: `ArmFault`,
+`AntennaFault`, `PowerFault`, `CameraFault`, and
+`SystemFault`.  A true value indicates that at least one specific
+fault is set in the corresponding fault message.
+
+There are many Boolean-valued specific fault lookups, and these are
+declared in `plans/ow-interface.h` and `plans/common/common-interface.h`.
+
+## Fault Injection
 
 Faults can be injected and cleared from PLEXIL plans.  This facility
 is _strictly for supporting simulations_, and is not a valid component
@@ -225,7 +245,7 @@ Boolean Command clear_simulated_fault (String fault_name, Real probability);
 They return true if the attempted operation occurred, false otherwise.
 
 
-# Fault Dependencies Framework
+## Fault Dependencies Framework
 
 The `ow_plexil` package includes a basic framework for defining
 relationships between faults, subsystems, and procedures (plans).  Its
@@ -236,7 +256,7 @@ user that specifies how specific faults or groups of faults can impact
 a subsystem or procedure by making it inoperable.  This information
 can be queried and used in plans through a set of supporting Lookups.
 
-## Fault Dependencies File
+### Fault Dependencies File
 
 To use this feature you must create an XML file in
 `ow_plexil/src/plans` that lists subsystems, faults of interest
@@ -257,7 +277,7 @@ associated concepts.  An example plan,
 `ow_plexil/src/plans/TestFaultDependencies.plp`, is provided, and this
 is a good way to get familiar with the system.
 
-### Subsystem
+#### Subsystem
 
 A _subsystem_ in this framework is defined as a grouping of faults
 related to a piece of hardware or system. The term can also refer to
@@ -278,21 +298,21 @@ will also be considered inoperable.
 
 Subsystems can be given any name.
 
-### Procedure
+#### Procedure
 
 A procedure in this framework is simply any existing PLEXIL plan.  A
 procedure's name is the base filename of the plan, which is also the
 name of the plan's root node.  For example, the procedure "ArmStow"
 refers to the plan `ArmStow.plx`.
 
-### Fault
+#### Fault
 
 A fault in this framework is named by the keys used in the `FaultMap`
 members in `ow_plexil/src/plexil-adapter/LanderInterface.h` and
 `OwInterface.h`.  These are the same names used in the relevant ROS
 message files found in `ow_simulator/owl_msgs/msg`.
 
-## Lookups
+### Lookups
 
 Three Lookups are specific to this framework: IsOperable, IsFaulty,
 and ActiveFaults.
