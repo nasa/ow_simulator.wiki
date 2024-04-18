@@ -493,13 +493,15 @@ are represented in radians.
 
 ### ActivateComms
 
-Uplink/downlink data to/from Earth. **NOTE**: There is no simulation of Europa
-to Earth communications. This action simply draws 28W over 10 seconds in order 
-to simulate a probable power draw of uplinking/downlinking. 
+Uplink/downlink data to/from Earth for some duration in seconds. The antenna 
+will draw 9.6 Watts by default while active. This value can be changed in the
+`ow_power_system/config/system.cfg` under the name `power_active_comms`.  
+_**NOTE**: There is no simulation of mission to Earth communications. This 
+action simply simulates the power draw of uplinking and downlinking._
 
 |              | ActivateComms                                                 |
 | --:          | :--                                                           |
-| **Goal**     | _none_                                                        |
+| **Goal**     | **float64** duration                                          |
 | **Feedback** | _none_                                                        |
 | **Result**   | _none_                                                        |
 | **Client Script** | `activate_comms.py`                                      |
