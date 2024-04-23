@@ -113,9 +113,9 @@ unrealistic changes in lighting when moved.
 
 # Surface Properties
 
-For the purpose of poking, digging, and grinding; the terrain is assumed to
-be a homogeneous icy material that can be processed into tailings by the grinder
-end-effector. When a grind is deep enough, terrain will be flattened and its
+For the purpose of terrain interaction scenarios the terrain is assumed to be 
+a homogeneous icy material that can be processed into tailings by the grinder 
+end-effector. When a grind is deep enough, terrain will be flattened and its 
 appearance in that region will be altered to look like snow.
 
 <img src="media/grinded_terrain.jpg" width="300px"/>
@@ -170,8 +170,8 @@ composition.
 
 ### Material Visualization
 
-The `visualize_color` is to help more clearly differentiate materials in the
-Rviz visualizations. When Rviz is launched, two material grid Display options
+The `visualize_color` is to help view and differentiate materials in the Rviz 
+visualizations. When Rviz is launched, two material grid Display options
 are available, but are initially unticked, they are: *material_grid* and
 *dug_points*.
 
