@@ -24,6 +24,7 @@ Table of Contents
   * [Cameras](#cameras)
   * [Antenna Mast Joint Telemetry](#antenna-mast-joint-telemetry)
   * [ROS Actions for Antenna Mast](#ros-actions-for-antenna-mast)
+    * [ActivateComms](#activatecomms) 
     * [CameraCapture](#cameracapture)
     * [CameraSetExposure](#camerasetexposure)
     * [LightSetIntensity](#lightsetintensity)
@@ -489,6 +490,22 @@ in the array is the pan position and the 2nd value is the tilt position. Both
 are represented in radians.
 
 ## ROS Actions for Antenna Mast
+
+### ActivateComms
+
+Uplink/downlink data to/from Earth for some duration in seconds. The antenna 
+will draw 9.6 Watts by default while active. This value can be changed in the
+`ow_power_system/config/system.cfg` under the name `power_active_comms`.  
+_**NOTE**: There is no simulation of mission to Earth communications. This 
+action simply simulates the power draw of uplinking and downlinking._
+
+|              | ActivateComms                                                 |
+| --:          | :--                                                           |
+| **Goal**     | **float64** duration                                          |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `activate_comms.py`                                      |
+
 
 ### CameraCapture
 

@@ -15,6 +15,8 @@ Table of Contents
   * [Misc errors and warnings](#misc-errors-and-warnings)
 * [Build issues](#build-issues)
   * [irg_open](#irg_open)
+* [World Issues](#world-issues)
+  * [europa_terminator_workspace.launch](europa_terminator_workspace.launch)
 
 ## Runtime issues
 
@@ -115,7 +117,6 @@ Lookup ExitPlan, called with 1 arguments.`
 
 This is a minor bug in the PLEXIL software and is harmless.
 
-
 ```
 RRTstar: problem definition is not set, deferring setup completion...
 RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
@@ -128,7 +129,23 @@ RRTstar: Initial k-nearest value of 310
 SimpleActionClient/ActionClient bug. This could also be a GoalID collision.
 ```
 
-## Build issues
+The following may result from digging with the scoop in worlds that support
+sample collection.
+
+```
+[ WARN]: Visual modification message was dropped! At least 12 message(s) may have been missed.
+```
+
+The number of messages dropped may vary, and may result in an inconsistent
+number of regolith particles spawning in the scoop across multiple runs. The
+cause is typically running the simulation on a machine that cannot keep up with
+material grid operations. If you see the messages, try only running the sim at
+real-time, or slower. You can also try increasing the cell side length of the
+material grid for a lower resolution grid. See the [Environment Simulation](
+https://github.com/nasa/ow_simulator/wiki/Environment-Simulation) page for
+information on how to do this.
+
+## Build Issues
 
 ### irg_open
 
@@ -152,3 +169,15 @@ Call Stack (most recent call first):
 CMakeLists.txt:14 (find_package)
 This warning is for project developers. Use -Wno-dev to suppress it.
 ```
+
+## World Issues
+
+Any issues that are particular to the provided [Example Worlds](
+https://github.com/nasa/ow_simulator/wiki/Environment-Simulation#example-worlds)
+
+### europa_terminator_workspace.launch
+
+In previous versions of the software this world supported sample collection.
+Unfortunately that support had to be dropped in favor of supporting
+multi-material terrain for atacama_y1a. Of the example worlds, only atacama_y1a
+supports sample collection and multi-material terrain.
