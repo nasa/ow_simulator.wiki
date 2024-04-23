@@ -851,6 +851,7 @@ listed in the following tables.
 
 | Antenna Mast Activities | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
+| ActivateComms           | Uplink/downlink data to/from Earth.                                  | `activate_comms.py`                                 |
 | CameraCapture           | Capture images with both antenna mast cameras.                       | `camera_capture.py`                                 |
 | CameraSetExposure       | Set exposure level of both antenna mast cameras.                     | `camera_set_exposure.py`                            |
 | LightSetIntensity       | Set intensity of either antenna mast spotlight.                      | `light_set_intensity.py`                            |
@@ -864,6 +865,7 @@ listed in the following tables.
 | Lander Tasks            | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
 | DockIngestSample        | Ingests sample contained inside the sample dock.                     | `dock_ingest_sample.py`                             |
+| FaultClear              | Clear a goal error fault.                                            | `fault_clear.py`                             |
 | TaskDeliverSample       | Deliver sample present in the scoop to sample dock.                  | `task_deliver_sample.py`                            |
 | TaskDiscardSample       | Discard sample present in the scoop above some point on the surface. | `task_discard_sample.py`                            |
 | TaskGrind               | Process hard surface material into tailings.                         | `task_grind.py`                                     |
