@@ -34,6 +34,7 @@ Table of Contents
     * [Tilt](#tilt)
 * [Lander Tasks](#lander-tasks)
   * [DockIngestSample](#dockingestsample)
+  * [FaultClear](#faultclear)
   * [TaskDeliverSample](#taskdeliversample)
   * [TaskDiscardSample](#taskdiscardsample)
   * [TaskGrind](#taskgrind)
@@ -606,6 +607,32 @@ the `sample_ingested` Result parameter will be False.
 | **Result**   | **bool** sample_ingested                                      |
 | **Client Script** | `dock_ingest_sample.py`                                  |
 
+### FaultClear
+
+When a system fault occurs of type goal error, it must be cleared before further
+operations can be performed within that goal category. This action can be used  
+to clear the four different types of goal errors that may occur, which are: Arm, 
+Task, Camera, and PanTilt.
+
+|              | FaultClear                                                    |
+| --:          | :--                                                           |
+| **Goal**     | **uint64** fault                                              |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `fault_clear.py`                                         |
+
+The goal error flags are published on the `/system_faults_status` topic. The 
+different goal error flag values and their associated goal error category are 
+listed in the following table.
+
+| Flag Value | Goal Error Type  |
+| --:        | :--              |
+|  2         | Arm              |
+|  8         | Task             |
+|  16        | Camera           |
+|  64        | PanTilt          |
+
+Only these values will be accepted by this action. 
 
 ### TaskDeliverSample
 
