@@ -49,11 +49,13 @@ or
 ### Arm path planning stochasticity
 
 The arm path planning is done with a stochastic planner. This means both joint trajectories and final joint configurations can not be guaranteed to be consistent between runs of the same arm actions. For example, the following two arm configurations are both perfectly valid results for the following command.
+
 ```
 rosrun ow_lander arm_move_cartesian.py -x 1.7 -y -0.2 -z 0.6 -q 1 0 0 0
 ```
 
-TODO: PLACE IMAGES
+<img src="media/joint_config_1.png" width="400"/>
+<img src="media/joint_config_2.png" width="400"/>
 
 ### Spurious battery warnings
 
