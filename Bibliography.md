@@ -29,6 +29,8 @@ OceanWATERS-related publications to date.
   Programs for Ocean Worlds Exploration**." In Earth and Space 2022,
   pp. 308-320. 2022.
 
+
+
 ### Published by [ARROW](https://astrobiology.nasa.gov/news/call-for-community-comments-autonomous-robotics-research-for-ocean-worlds-arrow/) and [COLDTech](https://science.nasa.gov/researchers/solicitations/roses-2020/amendment-66-new-opportunity-roses-2020-c26-coldtech-autonomy-communications-and-radiation-hard/) teams
 
 - McMahon, Jay, Nisar Ahmed, Morteza Lahijanian, Peter Amorese,
@@ -57,6 +59,13 @@ OceanWATERS-related publications to date.
   Decision-Making with Contextual Multi-Armed Bandits**." In 2023 IEEE
   International Conference on Robotics and Automation (ICRA),
   pp. 7916-7922. IEEE, 2023.
+
+- Hossen, Md Abir, Sonam Kharade, Bradley Schmerl, Javier Cámara,
+  Jason M. O'Kane, Ellen C. Czaplinski, Katherine A. Dzurilla,
+  David Garlan, and Pooyan Jamshidi. "**CaRE: Finding Root Causes of
+  Configuration Issues in Highly-Configurable Robots**." 
+  IEEE Robotics and Automation Letters (2023).
+  [Uses [OWLAT](https://www-robotics.jpl.nasa.gov/how-we-do-it/systems/ocean-world-lander-autonomy-testbed-owlat/) only]
 
 ### Related Publications
 

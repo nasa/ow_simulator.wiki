@@ -6,11 +6,11 @@ Table of Contents
 
 * [Runtime issues](#runtime-issues)
   * [Power System Model](#power-system-model)
-  * [No motion plan found](#no-motion-plan-found)
   * [Guarded Move failures](#guarded-move-failures)
-  * [Scoop yaw fault during `DigLinear`](#scoop-yaw-fault-during-diglinear)
+  * [Arm path planning stochasticity](#arm-path-planning-stochasticity)
   * [Spurious battery warnings](#spurious-battery-warnings)
   * [Startup errors and warnings](#startup-errors-and-warnings)
+  * [Shutdown errors and warnings](#shutdown-errors-and-warnings)
   * [Plan prompt does not return](#plan-prompt-does-not-return)
   * [Misc errors and warnings](#misc-errors-and-warnings)
 * [Build issues](#build-issues)
@@ -47,6 +47,17 @@ or
 [INFO] [1662997390.173686, 1916525076.817500]: Ground Detected ? False
 [INFO] [1662997390.174705, 1916525076.817500]: GuardedMove: Failed
 ```
+
+### Arm path planning stochasticity
+
+The arm path planning is done with a stochastic planner. This means both joint trajectories and final joint configurations can not be guaranteed to be consistent between runs of the same arm actions. For example, the following two arm configurations are both perfectly valid results for the following command.
+
+```
+rosrun ow_lander arm_move_cartesian.py -x 1.7 -y -0.2 -z 0.6 -q 1 0 0 0
+```
+
+<img src="media/joint_config_1.png" width="400"/>
+<img src="media/joint_config_2.png" width="400"/>
 
 ### Spurious battery warnings
 
@@ -110,21 +121,26 @@ The following errors and warnings (listed in arbitrary order) sometimes occur
 during lander operations.  They may be safely ignored unless they occur
 excessively.
 
+
+This is a minor bug in the PLEXIL software and is harmless.
+
 ```
 Some PLEXIL plan runs may exhibit `[ WARN]: Unsupported Plexil
 Lookup ExitPlan, called with 1 arguments.`
 ```
 
-This is a minor bug in the PLEXIL software and is harmless.
+The following are errors that sporadically occur in the simulator and can safely be ignored. 
 
 ```
 RRTstar: problem definition is not set, deferring setup completion...
 RRTstar: Started planning with 1 states. Seeking a solution better than 0.00000.
 RRTstar: Initial k-nearest value of 310
-
+```
+```
 [Wrn] [ModelDatabase.cc:213] Unable to connect to model database using [http://models.gazebosim.org/cinder_block/model.config]. Only locally installed models will be available.
 [Err] [ModelDatabase.cc:395] Unable to get model name[http://models.gazebosim.org/cinder_block]
-
+```
+```
 [ERROR]: Got a callback on a goalHandle that we're not tracking. This is an internal
 SimpleActionClient/ActionClient bug. This could also be a GoalID collision.
 ```
