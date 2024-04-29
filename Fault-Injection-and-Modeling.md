@@ -1,6 +1,9 @@
 Table of Contents
 =================
 
+* [Overview](#overview)
+  * [Execution and Goal Errors](#execution-and-goal-errors)
+  * [Fault Categories](#fault-categories)
 * [Fault Injection and Detection](#fault-injection-and-detection)
 * [Arm Faults](#arm-faults)
    * [Locked Joint Fault](#locked-joint-fault)
@@ -28,18 +31,76 @@ Table of Contents
 * [Fault Flags](#fault-flags)
 * [Altering and Remapping Telemetry](#altering-and-remapping-telemetry)
 
+
+# Overview
+
+## Execution and Goal Errors
+
+A _fault_ is a failure of some kind during lander operation.
+OceanWATERS models two fundamental kinds of faults: _execution errors_
+and _goal errors_.  An execution error is a hardware failure.  A goal
+error is failure to accomplish the objective of an operation.
+
+Goal errors do not imply execution errors.  A goal may fail even with
+perfectly working hardware, e.g. commanding the arm to an unreachable
+location, or unexpected blockage of the arm's movement.  However,
+execution errors often result in a corresponding goal error.  For
+example, if an arm joint locks during a scooping task, the arm
+execution error leads to a goal error in the scooping task.
+
+There is a critical difference between these two kinds of faults with
+respect to autonomy.  Execution errors cannot be repaired or cleared
+(if they occur via injection, described below) directly by autonomy.
+In a real robotic mission, hardware errors would require the
+performance of diagnostic and repair procedures, either by autonomy or
+remotely by humans.  In contrast, goal errors _must_ be cleared
+(removed or reset) by autonomy.  Clearing a goal error may involve
+additional operations to mitigate the error, e.g. trying the operation
+differently, or simply trying it again.
+
+The specific execution and goal errors supported in OceanWATERS are
+described in subsequent sections.
+
+## Fault Categories
+
+OceanWATERS models 5 categories or groupings of faults.
+
+1. Arm faults
+2. Camera faults
+3. Antenna pan/tilt faults
+4. Power system faults
+5. System faults
+
+Each category is a set of _flags_ (Boolean variables), one for each
+fault in that category.  The last category, **system faults**,
+generalizes the first 4 and adds a few fault types that are not
+subsystem-specific.  All 5 categories include execution errors.  By
+convention, only the **system faults** category includes goal errors
+(from all subystems).  When a fault in categories 1-4 occurs (e.g. its
+flag becomes true), one or more corresponding fault flags in **system
+faults** is also enabled.
+
+These fault categories and all supported fault types in OceanWATERS
+are formalized as ROS message types, described in the Fault Flags
+section below.  This section also describes the fault flag
+interdependencies mentioned above.
+
+Note that there is yet no category for Force/Torque sensor faults.
+
+
 # Fault Injection and Detection
 
 OceanWATERS has components for _fault injection_ and for _fault detection_.
 
 The _fault injection_ facility allows simulation of degraded lander systems.  A
 variety of faults are _injectable_ by the user, and any of these could occur
-naturaly if lander systems are sufficiently stressed.
+naturaly if lander systems are sufficiently stressed.  Only execution
+errors (hardware faults) can be injected at present, and not goal errors.
 
-Specific kinds of faults in the lander arm, antenna, power system, camera, and
-force-torque sensor can be injected dynamically anytime after the simulator is
-started.  Faults may be injected using the RQT GUI, the command line, or
-scripts.
+Specific kinds of failures in the lander arm, antenna, power system,
+camera, and force-torque sensor can be injected dynamically anytime
+after the simulator is started.  Faults may be injected using the RQT
+GUI, the command line, or scripts.
 
 The _fault detection_ facility is representative of such a component on a real
 lander.  This module monitors lander telemetry and reports faults that would be
@@ -182,7 +243,7 @@ that is added to the prognoser's current values for these inputs.
 Fault profiles are specified in comma-separated-values (CSV) files, which must be
 placed in `ow_simulator/ow_power_system/profiles`.  The file has two columns:
 index & wattage. A single row is applied every cycle of the main power system
-loop, whose frequency is dependent on the ``loop_rate`` setting within 
+loop, whose frequency is dependent on the ``loop_rate`` setting within
 ``ow_simulator/ow_power_system/config/system.cfg``. For example, if the loop
 rate is 2Hz, the fault profile will read & apply 2 rows of wattage per second.
 
@@ -204,7 +265,7 @@ When a fault profile is exhausted (i.e. all its lines have been processed), the
 custom fault will be deactivated.  It may be reactivated, and the profile will
 start from the beginning.
 
-If a custom fault is deactivated before it is exhausted and then reactivated 
+If a custom fault is deactivated before it is exhausted and then reactivated
 later, the profile will start from the beginning.
 
 ### Battery Disconnection Fault
@@ -219,13 +280,13 @@ rosrun dynamic_reconfigure dynparam set /faults disconnect_battery_nodes True
 ```
 
 When a cell is disconnected, its simulation is irrevocably terminated and any
-additional power draw applied to the battery is redistributed across the 
+additional power draw applied to the battery is redistributed across the
 remaining cells. While this does not result in an immediate decline of battery
 health, it will deteriorate much more quickly from any future power draw.
 The power system simulates up to four 6S1P models and up to three of them
 can be disconnected via this fault.
 
-Note that disconnected nodes, by design, cannot be recovered in any way. 
+Note that disconnected nodes, by design, cannot be recovered in any way.
 Disabling or reducing the values in the fault after a prior activation does not
 have any effect.
 
@@ -380,10 +441,14 @@ observed f/t sensor response:
 | Signal Bias | ![](./media/ft_sensor_signal_bias.png) |
 | Increased Signal Noise | ![](./media/ft_sensor_increased_signal_noise.png) |
 
+At this time, force torque sensor faults are not supported by the
+fault detection module, nor included in the fault categories and their
+fault flags.  Their detection is a task for autonomy.
+
 # Camera Faults
 
 OceanWATERS simulates a stereo camera and currently supports injecting a single
-fault, `camera_left_trigger_failure`. This fault simulates an event where a camera 
+fault, `camera_left_trigger_failure`. This fault simulates an event where a camera
 is triggered, but no image is returned.
 
 Unlike other faults in the simulator, injecting the trigger failure alone is not
@@ -394,11 +459,12 @@ actually activated, i.e. by publishing an empty message on the topic
 Similarly, when this fault is cleared, the exoneration of the fault does not occur
 until the camera is triggered again.
 
-This fault works by inhibiting the publishing of the captured point cloud, 
+This fault works by inhibiting the publishing of the captured point cloud,
 on the topic `/StereoCamera/left/image_raw`, after the camera is triggered.
 
-This error will be published as a `CAMERA_EXECUTION_ERROR` in the `SystemFaultsStatus` message, and
-as a `NO_IMAGE` error in the `CameraFaultsStatus` message.
+This error will be published as a `CAMERA_EXECUTION_ERROR` in the
+`SystemFaultsStatus` message, and as a `NO_IMAGE` error in the
+`CameraFaultsStatus` message.
 
 # Usage
 
@@ -453,13 +519,20 @@ propagate to the rest of the simulation.
 
 # Fault Flags
 
-There are five ROS topics, with associated message types, that provide
-a comprehensive summary of faults status in the lander.  These topics
-are also called _fault flags_ and are bit fields that encode various
-fault conditions.  The fault flags and their message definitions is as
-follows.
+The [fault categories](#fault-categories) introduced above are
+formalized as ROS messages types, each associated with a ROS topic.
+The messages define _fault flags_, which are bit fields that encode
+specific fault conditions.  Fault flags are set by the fault detection
+module described above.  When a flag is set in the Arm, Camera,
+Antenna, or Power messages, one or more corresponding flags in System
+message is also set.  The fault flags, their message definitions, and
+interrelationship are as follow.
 
-1) `SystemFaultsStatus` message, published on the `/system_faults_status` topic.
+1) `SystemFaultsStatus` message, published on the
+`/system_faults_status` topic.  When a flag is set in any of the
+subsequent messages, one more flags here also gets set.  The SYSTEM
+flag is used for any miscellaneous systems error that is not modeled
+explicitly.
 
 ```
 Header header
@@ -476,7 +549,9 @@ uint64 PAN_TILT_EXECUTION_ERROR = 128
 uint64 POWER_EXECUTION_ERROR = 256
 ```
 
-2) `ArmFaultsStatus` message, published on the `/arm_faults_status` topic.
+2) `ArmFaultsStatus` message, published on the `/arm_faults_status`
+topic.  When any of these flags are set, so is ARM_EXECUTION_ERROR,
+and possibly ARM_GOAL_ERROR in `SystemsFaultsStatus`.
 
 ```
 Header header
@@ -494,7 +569,9 @@ uint64 FORCE_TORQUE_LIMIT    = 256
 ```
 
 3) `PanTiltFaultsStatus` message, published on the
-`/pan_tilt_faults_status` topic.
+`/pan_tilt_faults_status` topic.  When any of these flags are set, so
+is PAN_TILT_EXECUTION_ERROR, and possibly PAN_TILT_GOAL_ERROR in
+`SystemsFaultsStatus`.
 
 ```
 Header header
@@ -504,7 +581,9 @@ uint64 PAN_JOINT_LOCKED = 1
 uint64 TILT_JOINT_LOCKED = 2
 ```
 
-4) `PowerFaultsStatus` message, published on the `/power_faults_status` topic.
+4) `PowerFaultsStatus` message, published on the
+`/power_faults_status` topic.  When any of these flags are set, so is
+POWER_EXECUTION_ERROR, in `SystemsFaultsStatus`.
 
 ```
 Header header
@@ -515,7 +594,10 @@ uint64 INSTANTANEOUS_CAPACITY_LOSS = 2
 uint64 THERMAL_FAULT               = 4
 ```
 
-5) `CameraFaultsStatus` message, published on the `/camera_faults_status` topic.
+5) `CameraFaultsStatus` message, published on the
+`/camera_faults_status` topic.  When the sole fault here is active, so
+is CAMERA_EXECUTION_ERROR, and possibly CAMERA_GOAL_ERROR in
+`SystemsFaultsStatus`.
 
 ```
 Header header
