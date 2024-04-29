@@ -609,10 +609,12 @@ the `sample_ingested` Result parameter will be False.
 
 ### FaultClear
 
-When a system fault occurs of type goal error, it must be cleared before further
-operations can be performed within that goal category. This action can be used  
-to clear the four different types of goal errors that may occur, which are: Arm, 
-Task, Camera, and PanTilt.
+When a system fault occurs of type *goal error* (insert link to
+Fault-Injection-and-Modeling.md), it must be cleared before further
+operations can be performed by the subsystem which incurred the
+error. The `FaultClear` action can be used to clear the four
+different types of goal errors that may occur, which are: Arm, Task,
+Camera, and PanTilt.
 
 |              | FaultClear                                                    |
 | --:          | :--                                                           |
