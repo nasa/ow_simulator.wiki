@@ -34,6 +34,7 @@ Table of Contents
     * [Tilt](#tilt)
 * [Lander Tasks](#lander-tasks)
   * [DockIngestSample](#dockingestsample)
+  * [FaultClear](#faultclear)
   * [TaskDeliverSample](#taskdeliversample)
   * [TaskDiscardSample](#taskdiscardsample)
   * [TaskGrind](#taskgrind)
@@ -606,6 +607,34 @@ the `sample_ingested` Result parameter will be False.
 | **Result**   | **bool** sample_ingested                                      |
 | **Client Script** | `dock_ingest_sample.py`                                  |
 
+### FaultClear
+
+When a system fault occurs of type *goal error* (insert link to
+Fault-Injection-and-Modeling.md), it must be cleared before further
+operations can be performed by the subsystem which incurred the
+error. The `FaultClear` action can be used to clear the four
+different types of goal errors that may occur, which are: Arm, Task,
+Camera, and PanTilt.
+
+|              | FaultClear                                                    |
+| --:          | :--                                                           |
+| **Goal**     | **uint64** fault                                              |
+| **Feedback** | _none_                                                        |
+| **Result**   | _none_                                                        |
+| **Client Script** | `fault_clear.py`                                         |
+
+The goal error flags are published on the `/system_faults_status` topic. The 
+different goal error flag values and their associated goal error category are 
+listed in the following table.
+
+| Flag Value | Goal Error Type  |
+| --:        | :--              |
+|  2         | Arm              |
+|  8         | Task             |
+|  16        | Camera           |
+|  64        | PanTilt          |
+
+Only these values will be accepted by this action. 
 
 ### TaskDeliverSample
 
@@ -824,6 +853,7 @@ listed in the following tables.
 
 | Antenna Mast Activities | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
+| ActivateComms           | Uplink/downlink data to/from Earth.                                  | `activate_comms.py`                                 |
 | CameraCapture           | Capture images with both antenna mast cameras.                       | `camera_capture.py`                                 |
 | CameraSetExposure       | Set exposure level of both antenna mast cameras.                     | `camera_set_exposure.py`                            |
 | LightSetIntensity       | Set intensity of either antenna mast spotlight.                      | `light_set_intensity.py`                            |
@@ -837,6 +867,7 @@ listed in the following tables.
 | Lander Tasks            | Description                                                          | ROS Action Client<br>(found in `ow_lander/scripts`) |
 | :--                     | :--                                                                  | :--                                                 |
 | DockIngestSample        | Ingests sample contained inside the sample dock.                     | `dock_ingest_sample.py`                             |
+| FaultClear              | Clear a goal error fault.                                            | `fault_clear.py`                             |
 | TaskDeliverSample       | Deliver sample present in the scoop to sample dock.                  | `task_deliver_sample.py`                            |
 | TaskDiscardSample       | Discard sample present in the scoop above some point on the surface. | `task_discard_sample.py`                            |
 | TaskGrind               | Process hard surface material into tailings.                         | `task_grind.py`                                     |
