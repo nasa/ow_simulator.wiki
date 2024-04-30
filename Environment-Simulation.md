@@ -19,20 +19,28 @@ Table of Contents
 
 The software comes with a synthesized set of Gazebo worlds that the simulator
 can be run against:
-* atacama_y1a.world: This world currently provides the best approximation to the landing site for for the europa mission. It is the only world that fully supports multi-material terrain.
-* terminator.world: A world file with terrain and surface aspects that matches the Europa environment.
-* terminator_workspace.world: Same environment as terminator.world but with a flat slightly tilted workspace.
-* test_dem.world: Same environment as terminator.world but with a different landscape.
 
-These example worlds are located within the [ow_europa](https://github.com/nasa/ow_europa)
-repository.  Conveniently, a set of matching launch files are provided that
-launch the simulator along with the Europa Lander properly positioned:
+* atacama_y1a.world: This world currently provides the best
+  approximation to the landing site for for the europa mission. It is
+  the only world that fully supports multi-material terrain.
+* terminator.world: A world file with terrain and surface aspects that
+  matches the Europa environment.
+* terminator_workspace.world: Same environment as terminator.world but
+  with a flat slightly tilted workspace.
+* test_dem.world: Same environment as terminator.world but with a
+  different landscape.
+
+These example worlds are located within the
+[ow_europa](https://github.com/nasa/ow_europa) repository.
+Conveniently, a set of matching launch files are provided that launch
+the simulator along with the Europa Lander properly positioned:
+
 * atacama_y1a.launch
 * europa_terminator.launch
 * europa_terminator_workspace.launch
 * europa_test_dem.launch
 
-The launch files are part of the ow_simulator/ow package.
+The launch files are part of the `ow_simulator/ow` package.
 
 # Celestial Sphere Appearance
 
@@ -81,13 +89,16 @@ units of Watts per unit area would be more appropriate.
 
 ## Direct Illumination
 
-Direct illumination modeling is implemented in custom [GLSL](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)) shader code.
-Because the sun is very far away it can be implemented as a directional light,
-which maps well to a single shader [uniform variable](https://www.khronos.org/opengl/wiki/Uniform_(GLSL)) called sunIntensity.
-The sunIntensity value is computed based on each mission site’s distance from
-the sun. Lander lights are modeled as “spotlights,” in computer graphics
-parlance. Lander lights are defined such that their cast light intensity at one
-meter is 1000 lux and attenuates with distance.
+Direct illumination modeling is implemented in custom
+[GLSL](https://www.khronos.org/opengl/wiki/Core_Language_(GLSL))
+shader code.  Because the sun is very far away it can be implemented
+as a directional light, which maps well to a single shader [uniform
+variable](https://www.khronos.org/opengl/wiki/Uniform_(GLSL)) called
+sunIntensity.  The sunIntensity value is computed based on each
+mission site’s distance from the sun. Lander lights are modeled as
+“spotlights,” in computer graphics parlance. Lander lights are defined
+such that their cast light intensity at one meter is 1000 lux and
+attenuates with distance.
 
 ## Indirect Illumination
 
@@ -205,16 +216,16 @@ newly dug trench._
 To generate a grid, materials defined in `materials.yaml` must be mapped by name
 to reference colors in a given world's `model.sdf` file. Each voxel contains a
 blend of the materials represented as fractions of the whole voxel volume. At
-simulation start-up time, these concentrations are computed based on
-1. what materials are defined in `materials.yaml`, and
-2. the closeness of a material's reference color to the pixel value directly
-above it on in the terrain's abledo texture.
+simulation start-up time, these concentrations are computed based on the following.
+1. What materials are defined in `materials.yaml`, and
+2. The closeness of a material's reference color to the pixel value directly
+above it in the terrain's albedo texture.
 
 The material grid is served by the MaterialDistributionPlugin, which is a Gazebo
 model plugin. For a world to have a material grid, it must contain a terrain
-heightmap of relatively high resolution similar to atacama_y1a. The `<plugin>`
-element that defines the MaterialDistributionPlugin's parameters must go inside
-of the `<model>` element that defines the world's terrain. An example of the
+heightmap of relatively high resolution similar to `atacama_y1a`. The `<plugin>`
+element that defines the MaterialDistributionPlugin's parameters must appear inside
+the `<model>` element that defines the world's terrain. An example of the
 MaterialDistributionPlugin being defined in [atacama_y1a's `model.sdf` file](
 https://github.com/nasa/ow_europa/blob/master/models/atacama_y1a/model.sdf) can
 be seen in the following code block.
@@ -237,30 +248,30 @@ of an axis-aligned box that intersects the terrain. These corner positions are
 relative to the terrain's position in the world and are in meters. The
 **cell_side_length** defines the side length of a voxel cube, and is in meters.
 The **reference_color** entries inside the **materials** element define a color
-in or near a color in the terrain's abledo texture that should indicate a high
+in or near a color in the terrain's albedo texture that should indicate a high
 concentration of the corresponding material. The **reference_color** value is an
 RGB-vector, whose values are floats between 0 and 255 representing red, blue,
 and green levels in that order. For example, if you desire the reddish spots in
-your terrain to indicate a high concentration of sulfur, you could add the line.
+the terrain to indicate a high concentration of sulfur, you could add the line.
 
 ```xml
 <reference_color material="SULFUR"> 255 0 0 </reference_color>
 ```
 
-Note that the material `SULFUR` also needs to be defined in your
+Note that the material `SULFUR` also needs to be defined in the
 `materials.yaml` file; otherwise, MaterialDistributionPlugin will throw an error
 at simulation start-up. For a material grid to represent a distribution of
-materials, a minimum of 2 **reference_color** values should be added under
- **materials**. If only 1 **reference_color** value is added, the material grid
+materials, a minimum of two **reference_color** values should be added under
+ **materials**. If only one **reference_color** value is added, the material grid
 is ineffectual aside from enabling regolith collection that will only contain
 that one type of material. Not all materials defined in `materials.yaml` have to
 be represented by a `reference_color`, and those that are not represented will
-simply not show up in the material grid that generates.
+simply not appear in the material grid that generates.
 
-One way to come up with reference colors for a new albedo texture for a world,
+One way to specify reference colors for a new albedo texture for a world
 is to open the texture in your preferred image manipulation software, use the
-eye dropper tool to select colors in the texture that you think would indicate a
-certain material, and use the RGB values sampled by the eye dropper tool as
+"eye-dropper" tool to select colors in the texture that you think would indicate a
+certain material, and use the RGB values sampled by the eye-dropper tool as
 the **reference_color** for that given material.
 
 #### Notes on Digging Performance with a Material Grid
@@ -270,16 +281,17 @@ performance on a moderately high-powered desktop/laptop work station.
 
 Smaller voxels results in lower performance during dig operations. Specifically,
 the density of voxels in the grid scales cubic and inversely with
-**cell_side_length**. This means relatively small decreases in this value can
+**cell_side_length**. This means that relatively small decreases in this value can
 result in huge performance loss during dig operations.
 
-On the other hand, the size of the axis-aligned box, determined by the values
-**corner_a** and **corner_b**, will primarily impact memory usage during
-runtime. It is therefore recommended to only define the material grid within
-the reachable workspace of the lander's robotic arm so to keep memory usage only
-as large as it needs to be. This also applies to the depth of the workspace. Try
-to put the highest z-value just above the highest terrain feature, and the
-lowest z-value just below the deepest depth you wish to dig in a world.
+On the other hand, the size of the axis-aligned box, determined by the
+values **corner_a** and **corner_b**, will primarily impact memory
+usage during runtime. It is therefore recommended to only define the
+material grid within the reachable workspace of the lander's robotic
+arm so as to minimize memory usage.  This also applies to the depth of
+the workspace. Try to put the highest z-value just above the highest
+terrain feature, and the lowest z-value just below the deepest depth
+you wish to dig in a world.
 
 ### Sampled Material
 
