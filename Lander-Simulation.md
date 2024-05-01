@@ -24,7 +24,7 @@ Table of Contents
   * [Cameras](#cameras)
   * [Antenna Mast Joint Telemetry](#antenna-mast-joint-telemetry)
   * [ROS Actions for Antenna Mast](#ros-actions-for-antenna-mast)
-    * [ActivateComms](#activatecomms) 
+    * [ActivateComms](#activatecomms)
     * [CameraCapture](#cameracapture)
     * [CameraSetExposure](#camerasetexposure)
     * [LightSetIntensity](#lightsetintensity)
@@ -41,6 +41,10 @@ Table of Contents
   * [TaskScoopCircular](#taskscoopcircular)
   * [TaskScoopLinear](#taskscooplinear)
 * [Power System](#power-system)
+  * [Overview](#overview)
+  * [Battery Prognostics](#battery-prognostics)
+  * [Power Consumption](#power-consumption)
+  * [Power Faults](#power-faults)
   * [Power System Node and Telemetry](#power-system-node-and-telemetry)
 * [Supplemental Activity Tables](#supplemental-activity-tables)
   * [Summary of Arm Activities](#summary-of-arm-activities)
@@ -55,11 +59,13 @@ camera pair that can pivot up-down and left-right, a 6-degree-of-freedom (DOF)
 robotic arm that ends in a three-pronged end-effector selector, and a sample
 dock for collecting scooped material.
 
-The simulated lander is modeled after the design developed by JPL for the
-proposed [Europa Lander Mission \[SDT2016\]](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
-The lander model is simulated in Gazebo, with kinematic and dynamic properties
-specified in Gazebo’s URDF (Unified Robotic Description Format) representation.
-Lander URDF definition files are located in `ow_lander/urdf`.
+The simulated lander is modeled after the design developed by JPL for
+the proposed [Europa Lander Mission
+\[SDT2016\]](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/).
+The lander model is simulated in Gazebo, with kinematic and dynamic
+properties specified in Gazebo’s URDF (Unified Robotic Description
+Format) representation.  Lander URDF definition files are located in
+`ow_lander/urdf`.
 
 ## Document Shorthand
 
@@ -259,11 +265,11 @@ extreme caution as it can break the simulation._
 
 #### Arm Joint Indices
 
-The following table describes the possible values of `joint` when using 
+The following table describes the possible values of `joint` when using
 **ArmMoveJoint**. It also explains the **float64[7]** array in the following
 two actions, **ArmMoveJoints** and **ArmMoveJointsGuarded**. Note that the
-7th index exists only to support OWLAT's 7 DoF arm and should be ignored 
-when using OceanWATERS, which has a 6 DoF arm. When constructing an array 
+7th index exists only to support OWLAT's 7 DoF arm and should be ignored
+when using OceanWATERS, which has a 6 DoF arm. When constructing an array
 of positions to be sent with **ArmMoveJoints** one can simply set the 7th
 value to zero.
 
@@ -291,7 +297,7 @@ relative to the corresponding joint's current position on its axis.
 | **Result**   | **float64[7]** final_angles                                   |
 | **Client Script** | `arm_move_joints.py`                                     |
 
-Refer to the above table, [Arm Joint Indices](#arm-joint-indices), for the 
+Refer to the above table, [Arm Joint Indices](#arm-joint-indices), for the
 semantics of the **float64[7]** arrays.
 
 _**WARNING** Use of ArmMoveJoints can cause the arm to collide with the lander
@@ -314,7 +320,7 @@ positions relative to the corresponding joint's current position on its axis.
 | **Result**   | **float64[7]** final_angles <br> **float64** final_force <br> **float64** final_torque |
 | **Client Script** | `arm_move_joints_guarded.py`                             |
 
-Refer to the above table, [Arm Joint Indices](#arm-joint-indices), for the 
+Refer to the above table, [Arm Joint Indices](#arm-joint-indices), for the
 semantics of the **float64[7]** arrays.
 
 ### ArmFindSurface
@@ -388,8 +394,8 @@ used to detect contact.
 
 _**NOTE** In general this action is replaced by ArmFindSurface, however PLEXIL
 plans still rely on GuardedMove to find the ground position.  Eventually, the
-plans will be updated to get this information through 
-[ArmFindSurface](#armfindsurface), which supports all the functionality of 
+plans will be updated to get this information through
+[ArmFindSurface](#armfindsurface), which supports all the functionality of
 GuardedMove, and more._
 
 # Lander Antenna Mast
@@ -494,10 +500,10 @@ are represented in radians.
 
 ### ActivateComms
 
-Uplink/downlink data to/from Earth for some duration in seconds. The antenna 
+Uplink/downlink data to/from Earth for some duration in seconds. The antenna
 will draw 9.6 Watts by default while active. This value can be changed in the
-`ow_power_system/config/system.cfg` under the name `power_active_comms`.  
-_**NOTE**: There is no simulation of mission to Earth communications. This 
+`ow_power_system/config/system.cfg` under the name `power_active_comms`.
+_**NOTE**: There is no simulation of mission to Earth communications. This
 action simply simulates the power draw of uplinking and downlinking._
 
 |              | ActivateComms                                                 |
@@ -623,8 +629,8 @@ Camera, and PanTilt.
 | **Result**   | _none_                                                        |
 | **Client Script** | `fault_clear.py`                                         |
 
-The goal error flags are published on the `/system_faults_status` topic. The 
-different goal error flag values and their associated goal error category are 
+The goal error flags are published on the `/system_faults_status` topic. The
+different goal error flag values and their associated goal error category are
 listed in the following table.
 
 | Flag Value | Goal Error Type  |
@@ -634,7 +640,7 @@ listed in the following table.
 |  16        | Camera           |
 |  64        | PanTilt          |
 
-Only these values will be accepted by this action. 
+Only these values will be accepted by this action.
 
 ### TaskDeliverSample
 
@@ -734,71 +740,107 @@ trajectory.
 
 # Power System
 
-![ow_power_system Diagram (Release 12)](./media/power_system_diagram_r12.png)
-**Figure 4**. *Diagram of the power system for Release 12.*
+## Overview
 
-The lander is powered by a set of non-rechargeable lithium-ion battery packs to
-perform all its operations.  Under the current operational requirements, the
-battery pack is discharged completely at the end of a mission.  To support these
-requirements, it is crucial to understand the behavior of the battery pack
-system under different loading conditions and to capture its operation in the
-form of a developed first-principles model. The model can then be used to
-estimate the current health of the battery packs and predict end of discharge
-and remaining useful life (RUL), i.e. time to reach the lowest usable voltage
-based on future loading conditions.
+![ow_power_system Diagram (Release 13)](./media/power_system_diagram_r12.png)
+**Figure 4**. *Diagram of the power system for Release 13.*
 
-The modular Generic Software Architecture for Prognostics (GSAP) tool integrates
-a battery model and a prognostics algorithm.  The prognostics algorithm employs
-a Monte Carlo framework to simulate the battery model open loop until a set
-lower threshold for state of charge is crossed.  State of charge (SOC) is
-defined as the ratio of the available capacity Q(t) and the maximum possible
-charge that can be stored in a battery.  The computationally efficient GSAP
-models capture electrochemical processes in the battery, estimate accurately its
-SOC, and predict battery voltage and temperature under different operating
-conditions of the lander.  The prognostics algorithm output provides information
-to the autonomy module based on which the lander can be commanded to perform
-desired actions, based on the time of operation, SOC, RUL, the temperature of
-the battery pack, etc.  Currently, there are limited reactionary measures taken
-by the autonomy node based on power system feedback.
+The lander is powered by a set of non-rechargeable lithium-ion battery
+packs to perform all its operations.  In the envisioned operational
+environment, the battery pack would be discharged completely at the
+end of a mission.  To support these requirements, it is crucial to
+understand the behavior of the battery pack system under different
+loading conditions and to capture its operation in the form of a
+developed first-principles model. The model can then be used to
+estimate the current health of the battery packs and predict end of
+discharge and remaining useful life (RUL), i.e. time to reach the
+lowest usable voltage based on future loading conditions.
 
-The most recent SOC, RUL, and temperature values output by GSAP are published on
-ROS topics based on the rate of the primary loop within the power system 
-(default 1Hz). The average computing power and average power consumption from
-other lander functions such as cameras and thermal systems are currently not
-included in the power consumption estimates, so the power consumption parameter
-may need to be adjusted by the user for more specific cases.  A mechanical to
-electrochemical power conversion model has been implemented to realistically
-represent the power requirements of the system.
 
-Related faults may be injected to simulate power system failures or operations
-in battery-constrained situations.  The types of faults and specific
-descriptions of the scenarios they simulate can be found in the Fault Injection
-and Modeling section of this user guide.
+## Battery Prognostics
 
-See [Appendix B](https://github.com/nasa/ow_simulator/wiki/Appendices#appendix-b---precomputed-robotic-arm-forcetorque-tables) and
-\[Daigle2013\] for additional details.
+The modular Generic Software Architecture for Prognostics (GSAP) tool
+integrates a battery model and a prognostics algorithm.  The
+prognostics algorithm employs a Monte Carlo framework to simulate the
+battery model open loop until a set lower threshold for state of
+charge is crossed.  State of charge (SOC) is defined as the ratio of
+the available capacity `Q(t)` and the maximum possible charge that can
+be stored in a battery.  The computationally efficient GSAP models
+capture electrochemical processes in the battery, estimate accurately
+its SOC, and predict battery voltage and temperature under different
+operating conditions of the lander.  The most recent SOC, RUL, and
+temperature values output by GSAP are published on ROS topics based on
+the rate of the primary loop within the power system (default 1Hz).
+See \[Daigle2013\] for additional details.
+
+The power system utilizes a multi-cell battery model, managing
+multiple predictions from multiple GSAP prognosers at once. GSAP is
+set to run predictions for a 6S1P (6 series 1 parallel) battery model
+and 4 such batteries are connected in parallel.  Respective prognosers
+are needed to simulate the 25V battery pack. As GSAP asynchronously
+returns predictions from each of the instantiated prognosers, these
+predictions are organized and published to other components in the
+lander. The power system handles this by initializing every prognoser
+and an associated ``PrognoserInputHandler`` instance, then executing a
+loop where these handlers generate input data (power draw, voltage, &
+temperature) that is sent to its respective prognoser via a message
+bus. When a prognoser receives input data, a new prediction is
+triggered if one was not already running, and this prediction is
+eventually generated and returned to the power system via the same
+message bus. If a prediction was already underway when input is
+received, it is used to update the state estimation step of the
+process. See [GSAP's GitHub Wiki](https://github.com/nasa/GSAP/wiki)
+for more details.
+
+While multiple GSAP prognosers are needed to run a full simulation of the
+battery, this also applies a heavy additional load on the CPU for each
+prognoser. Since users may not always be running the simulation with the
+intention of running battery tests, this feature is largely disabled by default.
+Only one prognoser will actively run during the simulation and acts as a sample
+reading of the full battery, which should not affect overall battery
+publications or status. To enable full battery simulation, see the settings
+in the configuration file `ow_power_system/config/system.cfg`.
+
+
+## Power Consumption
+
+Power consumed by lander operations is estimated in three ways.
+
+1. A mechanical to electrochemical power conversion model is applied
+   to joint telemetry (specifically `/joint_states/effort`) to model
+   the power consumption of arm and antenna movements.
+
+2. A set of baseline power draws are defined for subsystems not
+   otherwise modeled in OceanWATERS but likely present on the
+   envisioned planetary lander: heating, science instruments, sample
+   handling facilities, camera controller, computing, and other
+   miscellaneous systems.  These draws are specified in a
+   configuration file
+   (`ow_simulator/ow_power_system/config/system.cfg`) and can be
+   user-tailored.  Note that these power draws are continuously
+   applied during the simulation and cannot be turned off.
+
+3. A set of "active-only" power draws are applied when the following
+   components are turned on: lander lights (intensity-dependent),
+   camera (trigger), communications.  Note that communications are
+   otherwise stubbed and only a fixed power draw is applied for the
+   duration of the uplink or downlink.  These power draw values are
+   also specified in the configutation file given in (2).
+
+
+## Power Faults
+
+A large variety of faults may be injected to simulate power system
+failures or operations in battery-constrained situations.  See the
+Fault Injection and Modeling chapter of this user guide for details.
+
 
 ## Power System Node and Telemetry
 
-The power system utilizes a multi-cell battery model, managing multiple
-predictions from multiple GSAP prognosers at once. GSAP is set to run
-predictions for a 6S1P (6 series 1 parallel) battery model, 4 such batteries are
-connected in parallel and respective prognosers are needed to simulate the 25V
-battery pack. As GSAP asynchronously returns predictions from each of the
-instantiated prognosers, these predictions are organized and published to other
-components in the lander. The power system handles this by initializing every
-prognoser and an associated ``PrognoserInputHandler`` instance, then executing a
-loop where these handlers generate input data (power draw, voltage, &
-temperature) that is sent to its respective prognoser via a message bus. When a
-prognoser receives input data, a new prediction is triggered if one was not
-already running, which is eventually generated and returned to the power system
-via the same message bus. If a prediction was already underway when input is
-received, it is used to update the state estimation step of the process. See
-[GSAP's GitHub Wiki](https://github.com/nasa/GSAP/wiki) for more details.
-
-The main loop in the power system maintains the most recent predictions from
-each of the prognosers, and once per cycle it publishes three topics based on
-this information:
+The power system model is implemented in a single ROS node defined in
+the `ow_power_system` ROS package.  The main loop in this node
+maintains the most recent predictions from each of the prognosers, and
+once per cycle it publishes three topics based on this information:
 
 | ROS topic                        | Units   | Description                                                             |
 | :--                              | :-:     | :--                                                                     |
@@ -807,26 +849,8 @@ this information:
 | `/battery_temperature`           | Celsius | The current best estimate of battery temperature, taken as the **maximum** of all prognoser predictions. |
 
 The topics are published at a constant rate, even if the prognosers do not
-return predictions at the same consistency. The average computing power and
-average power consumption from other lander functions such as cameras and
-thermal systems are currently not included in the power consumption estimates,
-so the power consumption parameter may need to be adjusted by the user for more
-specific cases. A mechanical to electrochemical power conversion model has been
-implemented to realistically represent the power requirements of the system.
+return predictions at the same consistency.
 
-While multiple GSAP prognosers are needed to run a full simulation of the
-battery, this also applies a heavy additional load on the CPU for each
-prognoser. Since users may not always be running the simulation with the
-intention of running battery tests, this feature is largely disabled by default.
-Only 1 prognoser will actively run during the simulation and acts as a sample
-reading of the full battery, which should not affect overall battery 
-publications or status. To enable full battery simulation, see the settings
-within ``ow_power_system/config/system.cfg``.
-
-Faults may also be injected into the node described above to simulate power
-system failures or operations in battery-constrained situations. The types of
-faults and specific descriptions to the scenarios they simulate can be found in
-the [Fault Injection and Modeling](https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling) section of the user guide.
 
 # Supplemental Activity Tables
 
@@ -877,10 +901,10 @@ listed in the following tables.
 
 ## Available Activity Frames
 
-For those activities or tasks that support the `frame` parameter, the following
-is a table of the allowed frames. In the accompanying diagrams, the 🔴red🔴 rod
-is the x-axis, the 🟢green🟢 rod is the y-axis, and the 🔵blue🔵 rod is the
-z-axis.
+For those activities or tasks that support the `frame` parameter, the
+following is a table of the allowed frames. In the accompanying
+diagrams, the 🔴red🔴 rod is the x-axis, the 🟢green🟢 rod is the
+y-axis, and the 🔵blue🔵 rod is the z-axis.
 
 | Gazebo Frame  | Index | Description                             | Diagram                                                       |
 | --:           | ---   | :--                                     | ---                                                           |
@@ -889,10 +913,9 @@ z-axis.
 
 --------------------------------------------------------------------------------
 
-\[SDT2016\] [Europa Lander Science Definition Team 
+\[SDT2016\] [Europa Lander Science Definition Team
 Report](https://europa.nasa.gov/resources/58/europa-lander-study-2016-report/)
 
 \[Daigle2013\] M. Daigle and C. Kulkarni, “Electrochemistry based Battery
 Modeling for Prognostics”, Annual Conference of the Prognostics and Health
 Management Society (PHM 2013), October 2013, New Orleans, LA.
-
