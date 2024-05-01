@@ -12,7 +12,7 @@ Table of Contents
   * [Startup errors and warnings](#startup-errors-and-warnings)
   * [Shutdown errors and warnings](#shutdown-errors-and-warnings)
   * [Plan prompt does not return](#plan-prompt-does-not-return)
-  * [Misc errors and warnings](#misc-errors-and-warnings)
+  * [Miscellaneous](#miscellaneous)
 * [Build issues](#build-issues)
   * [irg_open](#irg_open)
 * [World Issues](#world-issues)
@@ -21,6 +21,15 @@ Table of Contents
 ## Runtime issues
 
 ### Power System Model
+
+Occasionally the power system node crashes when the simulation is
+started. The simulator is still usable, only without a power model.
+We hope to patch this problem in Release 13.
+
+If the `low_state_of_charge` power fault is injected immediately after
+the `instantaneous_capacity_loss` fault, only the latter may get
+injected.  The workaround is to not inject these in quick succession.
+We hope to patch this in Release 13.
 
 GSAP predictions do not properly update if time_step is increased to
 speed up the simulation, primarily with regards to Remaining Useful
@@ -50,7 +59,11 @@ or
 
 ### Arm path planning stochasticity
 
-The arm path planning is done with a stochastic planner. This means both joint trajectories and final joint configurations can not be guaranteed to be consistent between runs of the same arm actions. For example, the following two arm configurations are both perfectly valid results for the following command.
+The arm path planning is done with a stochastic planner. This means
+both joint trajectories and final joint configurations can not be
+guaranteed to be consistent between runs of the same arm actions. For
+example, the following two arm configurations are both perfectly valid
+results for the following command.
 
 ```
 rosrun ow_lander arm_move_cartesian.py -x 1.7 -y -0.2 -z 0.6 -q 1 0 0 0
@@ -115,7 +128,10 @@ the prompt for a new plan to execute doesn't return after a plan
 finishes. A new plan filename can still be entered as though the
 prompt were there.
 
-### Misc errors and warnings
+### Miscellaneous
+
+The `HealthMonitorDemo.plp` PLEXIL plan is not working properly.  See
+comments in the file.
 
 The following errors and warnings (listed in arbitrary order) sometimes occur
 during lander operations.  They may be safely ignored unless they occur
@@ -129,7 +145,8 @@ Some PLEXIL plan runs may exhibit `[ WARN]: Unsupported Plexil
 Lookup ExitPlan, called with 1 arguments.`
 ```
 
-The following are errors that sporadically occur in the simulator and can safely be ignored. 
+The following are errors that sporadically occur in the simulator and
+can safely be ignored.
 
 ```
 RRTstar: problem definition is not set, deferring setup completion...
