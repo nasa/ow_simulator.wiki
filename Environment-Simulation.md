@@ -129,7 +129,7 @@ a homogeneous icy material that can be processed into tailings by the grinder
 end-effector. When a grind is deep enough, terrain will be flattened and its 
 appearance in that region will be altered to look like snow.
 
-<img src="images/grinded_terrain.jpg" width="300px"/>
+<img src="images/grinded_terrain.png" width="300px"/>
 
 **Figure 1**. _A segment of terrain that has been processed by the grinder and
 is now flat and snowy. Note that some surrounding terrain appears to be
