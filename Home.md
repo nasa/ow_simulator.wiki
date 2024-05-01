@@ -1,5 +1,5 @@
 Ocean Worlds Autonomy Testbed for Exploration Research and Simulation
-(OceanWATERS) - User Guide for Release 12
+(OceanWATERS) - User Guide for Release 13
 ===============================================================================
 
 The OceanWATERS User Guide describes the purpose, usage, and operating
@@ -63,7 +63,7 @@ portable to the physical testbed and vice versa.
 
 ## Copyright
 
-Copyright © 2020-2023 United States Government as represented by the
+Copyright © 2020-2024 United States Government as represented by the
 Administrator of the National Aeronautics and Space
 Administration. All Rights Reserved.
 
