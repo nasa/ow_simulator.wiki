@@ -825,7 +825,7 @@ Power consumed by lander operations is estimated in three ways.
    camera (trigger), communications.  Note that communications are
    otherwise stubbed and only a fixed power draw is applied for the
    duration of the uplink or downlink.  These power draw values are
-   also specified in the configutation file given in (2).
+   also specified in the configuration file given in (2).
 
 
 ## Power Faults

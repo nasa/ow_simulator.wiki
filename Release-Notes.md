@@ -2,21 +2,104 @@ This file is a compilation of OceanWATERS release features, in reverse
 chronological order.
 
 * [Upcoming Release](#upcoming-release)
+* [Release 13](#release-13)
 * [Release 12](#release-12)
 * [Release 11](#release-11)
 * [Older Releases](#older-releases)
 
 # Upcoming Release
 
-The following features are planned for Release 13, sometime in 2024.
-They are currently available on the `noetic-devel` branches of the
-OceanWATERS repositories.  While the `noetic-devel` branch should be
-usable, it is not assuredly stable since it has not been as rigorously
-tested as the Release 12 based `master` branch.
+The following features are planned for a minor Release 13.1 in May
+2024.  They are currently available on the `noetic-devel` branches of
+the OceanWATERS repositories.  While the `noetic-devel` branch should
+be usable, it is not assuredly stable since it has not been as
+rigorously tested as the Release 13 based `master` branch.
 
 - TBD
 
-# Release 12 (current release)
+# Release 13
+
+Release date April 30, 2024
+
+NOTE: you should update your PLEXIL installation for this release.
+See the software installation page.
+
+## Environment
+ - Atacama_y1a terrain now simulates a distribution of materials.
+ 
+ - A voxel grid of materials populate the terrain subsurface based on
+   the color of the terrain texture above.
+ 
+ - Each spawned regolith particle is marked with the material
+   concentration of wherever it was collected from. A summary of
+   concentrations ingested by the sample dock is published to
+   the /ground_truth/material_ingested topic for verifying sample
+   collection operations.
+
+ - Performance and accuracy improvements made to both the dynamic
+   terrain and regolith spawning systems.
+ 
+ - Improved dig force realism.
+ 
+ - Improved lighting realism.
+ 
+## Faults
+
+ - Formalized the notion of goal and execution errors in the user
+   guide, with more complete coverage of goal error modeling in the
+   software.
+ 
+ - Any lander operation in the category of Arm, Task, PanTilt, or
+   Camera that fails, results in a goal error for that category.
+ 
+ - A goal error must be cleared by autonomy or the user before any
+   other actions within its category can execute.  (Previously, goal
+   errors were automatically cleared by the simulator).
+ 
+## Lander
+
+ - New lander action FaultClear that clears goal error faults.
+ 
+ - New lander action ActivateComms that simulates the power draw of
+   data uplink/downlink. 
+ 
+ - TaskDiscardSample and other RRT* planning actions are now more
+   likely to find a path solution. 
+ 
+## Power System
+
+ - The active power draw of lights, camera, and communications are now
+   simulated.
+ 
+ - Baseline power draw values have been updated for realism and now
+   properly distribute among the 4 parallel banks of cells. 
+ 
+## Autonomy
+
+ - Extended PLEXIL Lookup interface to all available fault flags.
+ 
+ - PLEXIL interface to new (dummy) ActivateComms action, and use of
+   this action in example mission plans.
+ 
+ - PLEXIL interface to new FaultClear action (used to clear goal
+   errors only).
+ 
+ - New plan to monitor for and clear goal errors, incorporated in
+   example mission plans.
+ 
+ - Improved fault handling pattern plans.
+
+ - Improved sample target search in example mission plans.
+
+ - Support for JPL's OWLAT Simulator 0.5.4.
+
+
+## Miscellaneous
+
+ - Numerous bug fixes and small enhancements throughout system.
+
+
+# Release 12
 
 **This release requires you to update your PLEXIL installations.
   Instructions are found
