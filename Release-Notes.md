@@ -23,7 +23,7 @@ Release date April 30, 2024
 
 **For this release we recommend that you update your PLEXIL installation.
   Instructions are found
-  [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).
+  [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).**
 
 ## Environment
  - Atacama_y1a terrain now simulates a distribution of materials.
@@ -104,7 +104,7 @@ Release date April 30, 2024
 
 **This release requires you to update your PLEXIL installation.
   Instructions are found
-  [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).
+  [here](https://github.com/nasa/ow_simulator/blob/master/oceanwaters/doc/setup_dev_env.md).**
 
 ## Simulator ([ow_simulator](https://github.com/nasa/ow_simulator))
 
