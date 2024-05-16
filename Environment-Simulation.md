@@ -9,7 +9,7 @@ Table of Contents
   * [Direct Illumination](#direct-illumination)
   * [Indirect Illumination](#indirect-illumination)
 * [Surface Properties](#surface-properties)
-  * [Material Distribution]($material-distribution)
+  * [Material Distribution](#material-distribution)
     * [Material Visualization](#material-visualization)
     * [Grid Generation](#grid-generation)
       * [Notes on Digging Performance with a Material Grid](#notes-on-digging-performance-with-a-material-grid)
