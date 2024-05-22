@@ -329,11 +329,11 @@ Poke surface with the scoop end-effector. `position` is the estimated surface
 position that will be poked. If `relative` is false, the value of `position`
 will be interpreted as absolute in the selected frame. If `relative` is true,
 the value of `position` will be interpreted as relative to the current
-end-effector `position` in the selected frame. `normal` is the estimated normal
+end-effector position in the selected frame. `normal` is the estimated normal
 of the surface, and will always be interpreted in the `base_link` frame.
 `distance` is the distance along the `normal` the poke trajectory will begin,
 and `overdrive` is the maximum distance the end-effector will drive past the
-estimated surface position.
+estimated surface position in the anti-normal direction.
 
 |              | ArmFindSurface                                                |
 | --:          | :--                                                           |
