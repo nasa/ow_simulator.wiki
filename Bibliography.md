@@ -68,7 +68,7 @@ OceanWATERS-related publications to date.
   [Uses [OWLAT](https://www-robotics.jpl.nasa.gov/how-we-do-it/systems/ocean-world-lander-autonomy-testbed-owlat/) only]
 
  - Debrunner, Christian, Eric Dixon, Benjamin Hockman, Saman Fahandezhsaadi, Daniel Kolosa, Tabitha Edith Lee, 
-   Shruti Mahadevan, and John Steinbis. "Fail-Active Autonomy in Unknown-Unknown Situations for Deep Space Missions."
+   Shruti Mahadevan, and John Steinbis. "**Fail-Active Autonomy in Unknown-Unknown Situations for Deep Space Missions.**"
    In 2024 IEEE Aerospace Conference, pp. 1-10. IEEE, 2024.
 
 ### Related Publications
