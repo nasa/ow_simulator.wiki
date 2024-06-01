@@ -615,12 +615,17 @@ the `sample_ingested` Result parameter will be False.
 
 ### FaultClear
 
-When a system fault occurs of type *goal error* (insert link to
-Fault-Injection-and-Modeling.md), it must be cleared before further
-operations can be performed by the subsystem which incurred the
-error. The `FaultClear` action can be used to clear the four
-different types of goal errors that may occur, which are: Arm, Task,
-Camera, and PanTilt.
+_**NOTE** This action is not necessary if the default fault behavior of
+`auto_clear_goal_errors` is true. If that setting is turned off, this action
+is required before further actions can be called for that subsystem._
+
+When a system fault occurs of type *goal error* 
+[Fault Injection and Modeling](
+https://github.com/nasa/ow_simulator/wiki/Fault-Injection-and-Modeling), 
+it must be cleared before further operations can be performed by the subsystem 
+which incurred the error. The `FaultClear` action can be used to clear the four
+different types of goal errors that may occur, which are: Arm, Task, Camera, 
+and PanTilt.
 
 |              | FaultClear                                                    |
 | --:          | :--                                                           |

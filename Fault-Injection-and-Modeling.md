@@ -61,6 +61,16 @@ differently, or simply trying it again.
 The specific execution and goal errors supported in OceanWATERS are
 described in subsequent sections.
 
+### Automatically Clear Goal Errors
+
+As of Release 13.1, goal errors are cleared by default whenever a subsequent 
+action in the same category is called. For users not concerned about realistic
+fault handling, this mode may be preferred. However, it can be changed to the 
+more complex where a call to FaultClear is required to clear the goal error 
+before the next action can be performed. The complex behavior can be used by
+unticking the parameter `auto_clear_goal_errors` which can be found in the RQT 
+gui under Dynamic Reconfigure, in the /faults category under fault_behaviors.
+
 ## Fault Categories
 
 OceanWATERS models 5 categories or groupings of faults.
