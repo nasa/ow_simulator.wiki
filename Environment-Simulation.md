@@ -9,7 +9,7 @@ Table of Contents
   * [Direct Illumination](#direct-illumination)
   * [Indirect Illumination](#indirect-illumination)
 * [Surface Properties](#surface-properties)
-  * [Material Distribution]($material-distribution)
+  * [Material Distribution](#material-distribution)
     * [Material Visualization](#material-visualization)
     * [Grid Generation](#grid-generation)
       * [Notes on Digging Performance with a Material Grid](#notes-on-digging-performance-with-a-material-grid)
@@ -129,7 +129,7 @@ a homogeneous icy material that can be processed into tailings by the grinder
 end-effector. When a grind is deep enough, terrain will be flattened and its 
 appearance in that region will be altered to look like snow.
 
-<img src="media/grinded_terrain.jpg" width="300px"/>
+<img src="images/grinded_terrain.png" width="600px"/>
 
 **Figure 1**. _A segment of terrain that has been processed by the grinder and
 is now flat and snowy. Note that some surrounding terrain appears to be
@@ -154,7 +154,7 @@ the terrain texture based on reference colors that can be selected by the user.
 **Figure 2** shows how this material grid looks for atacama_y1a with 3 different
 materials represented.
 
-<img src="media/material_grid.png" width="300px"/>
+<img src="images/material_grid.png" width="600px"/>
 
 **Figure 2**. _Material grid generated for atacama_y1a. Blue represents water
 ice, green is salt, and red is Mg hydrates._
@@ -205,7 +205,7 @@ area of terrain with a high concentration of a material with a red
 `visualize_color`, you can expect the *dug_points* cubes to shift to red within
 that area. **Figure 3** shows an example of the visualization.
 
-<img src="media/dug_points.png" width="300px"/>
+<img src="images/dug_points.png" width="600px"/>
 
 **Figure 3**. _The dug_points display in Rviz following a **TaskScoopLinear**
 operation. The shape of this clustering of cubes will roughly match the shape of
