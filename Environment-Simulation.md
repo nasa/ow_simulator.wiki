@@ -124,8 +124,8 @@ unrealistic changes in lighting when moved.
 
 # Surface Properties
 
-For the purpose of terrain interaction scenarios the terrain is assumed to be 
-a homogeneous icy material that can be processed into tailings by the grinder 
+For the purpose of terrain interaction the terrain is always assumed to be 
+a mostly solid material that can be processed into tailings by the grinder 
 end-effector. When a grind is deep enough, terrain will be flattened and its 
 appearance in that region will be altered to look like snow.
 
@@ -147,12 +147,12 @@ as it passes through.
 
 The ability to simulate disparate materials in the surface and subsurface is
 available through the **MaterialDistributionPlugin** located in the
-**ow_materials** package. This plugin is capable of superimposing a 3D
-axis-aligned grid of voxels over the existing terrain model. Each voxel within
-the grid contains of blend of materials that are automatically synthesized from
-the terrain texture based on reference colors that can be selected by the user.
-**Figure 2** shows how this material grid looks for atacama_y1a with 3 different
-materials represented.
+**ow_materials** package. This plugin is capable of superimposing a 3D grid of 
+voxels over the existing terrain model. Each voxel within the grid contains a 
+blend of materials that are automatically synthesized from the terrain's albedo
+texture based on reference colors that can be selected by the user. **Figure 2**
+shows how this material grid looks for atacama_y1a with 3 different materials 
+represented.
 
 <img src="images/material_grid.png" width="600px"/>
 
@@ -216,7 +216,8 @@ newly dug trench._
 To generate a grid, materials defined in `materials.yaml` must be mapped by name
 to reference colors in a given world's `model.sdf` file. Each voxel contains a
 blend of the materials represented as fractions of the whole voxel volume. At
-simulation start-up time, these concentrations are computed based on the following.
+simulation start-up time, these concentrations are computed based on the 
+following.
 1. What materials are defined in `materials.yaml`, and
 2. The closeness of a material's reference color to the pixel value directly
 above it in the terrain's albedo texture.
@@ -224,35 +225,46 @@ above it in the terrain's albedo texture.
 The material grid is served by the MaterialDistributionPlugin, which is a Gazebo
 model plugin. For a world to have a material grid, it must contain a terrain
 heightmap of relatively high resolution similar to `atacama_y1a`. The `<plugin>`
-element that defines the MaterialDistributionPlugin's parameters must appear inside
-the `<model>` element that defines the world's terrain. An example of the
+element that defines the MaterialDistributionPlugin's parameters must appear 
+inside the `<model>` element that defines the world's terrain. An example of the
 MaterialDistributionPlugin being defined in [atacama_y1a's `model.sdf` file](
 https://github.com/nasa/ow_europa/blob/master/models/atacama_y1a/model.sdf) can
 be seen in the following code block.
 
 ```xml
-<plugin name="materials_distribution_plugin" filename="libMaterialDistributionPlugin.so">
-  <corner_a>0  -1   0.3</corner_a>
-  <corner_b>1.3 1   0.0</corner_b>
-  <cell_side_length>0.007</cell_side_length>
-  <materials>
-    <reference_color material="ICE">         255 255 255  </reference_color>
-    <reference_color material="SALT">        185 170 189  </reference_color>
-    <reference_color material="MG_HYDRATES"> 100  95  90  </reference_color>
-  </materials>
-</plugin>
+    <plugin name="materials_distribution_plugin" filename="libMaterialDistributionPlugin.so">
+      <relative_to>base_link</relative_to>
+      <corner_a>1  -1   0.1</corner_a>
+      <corner_b>2.3 1   -0.37</corner_b>
+      <cell_side_length>0.0075</cell_side_length>
+      <materials>
+        <reference_color material="ICE">         255 255 255  </reference_color>
+        <reference_color material="SALT">        185 170 189  </reference_color>
+        <reference_color material="MG_HYDRATES"> 100  95  90  </reference_color>
+      </materials>
+    </plugin>
+
 ```
 
+The optional **relative_to** parameter can be used to define the grid relative 
+to another model in the gazebo world. Since you typically want to define your 
+workspace relative to the lander, this will typically be `base_link`. If this
+parameter is not present, the material grid will be defined in the world frame.
+**Important** Since the grid must be level relative to the heightmap, the model
+frame must be level as well. If your grid is being defined relative to 
+`base_link` for example, it's important not to give the robot a roll or pitch. 
+
 The vector values of **corner_a** and **corner_b** are opposite corner positions
-of an axis-aligned box that intersects the terrain. These corner positions are
-relative to the terrain's position in the world and are in meters. The
-**cell_side_length** defines the side length of a voxel cube, and is in meters.
-The **reference_color** entries inside the **materials** element define a color
-in or near a color in the terrain's albedo texture that should indicate a high
-concentration of the corresponding material. The **reference_color** value is an
-RGB-vector, whose values are floats between 0 and 255 representing red, blue,
-and green levels in that order. For example, if you desire the reddish spots in
-the terrain to indicate a high concentration of sulfur, you could add the line.
+of a box that is aligned to the axes of whatever model frame the grid is defined
+in or the world frame. That axis-aligned box should intersect the terrain 
+otherwise no voxel grid will generate. The **cell_side_length** defines the side
+length of a voxel cube, and is in meters. The **reference_color** entries inside
+the **materials** element define a color in or near a color in the terrain's 
+albedo texture that should indicate a high concentration of the corresponding 
+material. The **reference_color** value is an RGB-vector, whose values are 
+float values are between 0 and 255 representing red, blue, and green levels in
+that order. For example, if you desire the reddish spots in the terrain to 
+indicate a high concentration of sulfur, you could add the line.
 
 ```xml
 <reference_color material="SULFUR"> 255 0 0 </reference_color>
@@ -270,8 +282,8 @@ simply not appear in the material grid that generates.
 
 One way to specify reference colors for a new albedo texture for a world
 is to open the texture in your preferred image manipulation software, use the
-"eye-dropper" tool to select colors in the texture that you think would indicate a
-certain material, and use the RGB values sampled by the eye-dropper tool as
+"eye-dropper" tool to select colors in the texture that you think would indicate
+a certain material, and use the RGB values sampled by the eye-dropper tool as
 the **reference_color** for that given material.
 
 #### Notes on Digging Performance with a Material Grid
@@ -281,17 +293,39 @@ performance on a moderately high-powered desktop/laptop work station.
 
 Smaller voxels results in lower performance during dig operations. Specifically,
 the density of voxels in the grid scales cubic and inversely with
-**cell_side_length**. This means that relatively small decreases in this value can
-result in huge performance loss during dig operations.
+**cell_side_length**. This means that relatively small decreases in this value 
+can result in huge performance loss during dig operations.
 
-On the other hand, the size of the axis-aligned box, determined by the
-values **corner_a** and **corner_b**, will primarily impact memory
-usage during runtime. It is therefore recommended to only define the
-material grid within the reachable workspace of the lander's robotic
-arm so as to minimize memory usage.  This also applies to the depth of
-the workspace. Try to put the highest z-value just above the highest
-terrain feature, and the lowest z-value just below the deepest depth
+On the other hand, the size of the box, determined by the values **corner_a** 
+and **corner_b**, will primarily impact memory usage during runtime. It is 
+therefore recommended to only define the material grid within the reachable 
+workspace of the lander's robotic arm so as to minimize memory usage. This also 
+applies to the depth of the workspace. Try to put the highest z-value just above
+the highest terrain feature, and the lowest z-value just below the deepest depth
 you wish to dig in a world.
+
+You will know if your material grid is experience low performance if you 
+repeatedly see messages of the following form
+```
+[ WARN]: Visual modification message was dropped! At least 12 message(s) may have been missed.
+```
+You can read more about why this message occurs in [Caveats](
+https://github.com/nasa/ow_simulator/wiki/Caveats#Miscellaneous).
+
+##### Some things you can try if you experience low performance
+
+If multi-material terrain is simply not needed for your experiments, you can 
+turn off the grid without having to modify any SDF or launch files by setting
+the launch argument `sim_multimaterial` to `false`. This argument is only 
+available in atacama_y1a since it is the only world that supports multi-material 
+terrain. Should you build your own world and launch file, you will have to 
+implement the flag yourself. 
+
+If mutli-material terrain is a desired feature, you can increase the value of
+**cell_side_length**. Thankfully very small increases in this value results in 
+significant performance improvements, so it is recommended to change the value 
+slowly and incrementally until you settle on a good balance between performance
+and grid resolution for your machine. 
 
 ### Sampled Material
 
