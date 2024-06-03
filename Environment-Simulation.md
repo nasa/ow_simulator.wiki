@@ -2,6 +2,7 @@ Table of Contents
 =================
 
 * [Example Worlds](#example-worlds)
+  * [Modifying Lander Pose](#modifying-lander-pose)
 * [Celestial Sphere Appearance](#celestial-sphere-appearance)
   * [Planetary Ephemerides](#planetary-ephemerides)
   * [Planetary Ephemeris Node](#planetary-ephemeris-node)
