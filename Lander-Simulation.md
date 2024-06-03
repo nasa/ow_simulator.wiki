@@ -49,7 +49,7 @@ Table of Contents
 * [Supplemental Activity Tables](#supplemental-activity-tables)
   * [Summary of Arm Activities](#summary-of-arm-activities)
   * [Summary of Antenna Mast Activities](#summary-of-antenna-mast-activities)
-  * [Summary of Sample Dock Activities](#summary-of-sample-dock-activities)
+  * [Summary of Lander Tasks](#summary-of-lander-tasks)
   * [Available Activity Frames](#available-activity-frames)
 
 # Introduction
