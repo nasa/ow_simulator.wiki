@@ -3,6 +3,7 @@ Table of Contents
 
 * [Overview](#overview)
   * [Execution and Goal Errors](#execution-and-goal-errors)
+    * [Automatically Clear Goal Errors](#automatically-clear-goal-errors)
   * [Fault Categories](#fault-categories)
 * [Fault Injection and Detection](#fault-injection-and-detection)
 * [Arm Faults](#arm-faults)
