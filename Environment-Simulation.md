@@ -13,8 +13,8 @@ Table of Contents
   * [Material Distribution](#material-distribution)
     * [Material Visualization](#material-visualization)
     * [Grid Generation](#grid-generation)
-      * [Notes on Digging Performance with a Material Grid](#notes-on-digging-performance-with-a-material-grid)
     * [Sampled Material](#sampled-material)
+    * [Machine Performance with a Material Grid](#machine-performance-with-a-material-grid)
 
 # Example Worlds
 
@@ -291,47 +291,6 @@ is to open the texture in your preferred image manipulation software, use the
 a certain material, and use the RGB values sampled by the eye-dropper tool as
 the **reference_color** for that given material.
 
-#### Notes on Digging Performance with a Material Grid
-
-The values selected for atacama_y1a's material grid were optimized for
-performance on a moderately high-powered desktop/laptop work station.
-
-Smaller voxels results in lower performance during dig operations. Specifically,
-the density of voxels in the grid scales cubic and inversely with
-**cell_side_length**. This means that relatively small decreases in this value 
-can result in huge performance loss during dig operations.
-
-On the other hand, the size of the box, determined by the values **corner_a** 
-and **corner_b**, will primarily impact memory usage during runtime. It is 
-therefore recommended to only define the material grid within the reachable 
-workspace of the lander's robotic arm so as to minimize memory usage. This also 
-applies to the depth of the workspace. Try to put the highest z-value just above
-the highest terrain feature, and the lowest z-value just below the deepest depth
-you wish to dig in a world.
-
-You will know if your material grid is experience low performance if you 
-repeatedly see messages of the following form
-```
-[ WARN]: Visual modification message was dropped! At least 12 message(s) may have been missed.
-```
-You can read more about why this message occurs in [Caveats](
-https://github.com/nasa/ow_simulator/wiki/Caveats#Miscellaneous).
-
-##### Some things you can try if you experience low performance
-
-If multi-material terrain is simply not needed for your experiments, you can 
-turn off the grid without having to modify any SDF or launch files by setting
-the launch argument `sim_multimaterial` to `false`. This argument is only 
-available in atacama_y1a since it is the only world that supports multi-material 
-terrain. Should you build your own world and launch file, you will have to 
-implement the flag yourself. 
-
-If mutli-material terrain is a desired feature, you can increase the value of
-**cell_side_length**. Thankfully very small increases in this value results in 
-significant performance improvements, so it is recommended to change the value 
-slowly and incrementally until you settle on a good balance between performance
-and grid resolution for your machine. 
-
 ### Sampled Material
 
 The material grid enables the testing of autonomy that seeks to identify
@@ -379,3 +338,44 @@ kind of instrumentation required to determine material concentrations of a
 sample. The concentrations of each sample particle within the sample dock are
 simply added up and normalized to arrive at the result, and it should not be
 interpreted as instrunment data.
+
+### Machine Performance with a Material Grid
+
+The values selected for atacama_y1a's material grid were optimized for
+performance on a moderately high-powered desktop/laptop work station.
+
+Smaller voxels results in lower performance during dig operations. Specifically,
+the density of voxels in the grid scales cubic and inversely with
+**cell_side_length**. This means that relatively small decreases in this value 
+can result in huge performance loss during dig operations.
+
+On the other hand, the size of the box, determined by the values **corner_a** 
+and **corner_b**, will primarily impact memory usage during runtime. It is 
+therefore recommended to only define the material grid within the reachable 
+workspace of the lander's robotic arm so as to minimize memory usage. This also 
+applies to the depth of the workspace. Try to put the highest z-value just above
+the highest terrain feature, and the lowest z-value just below the deepest depth
+you wish to dig in a world.
+
+You will know if your material grid is experience low performance if you 
+repeatedly see messages of the following form
+```
+[ WARN]: Visual modification message was dropped! At least 12 message(s) may have been missed.
+```
+You can read more about why this message occurs in [Caveats](
+https://github.com/nasa/ow_simulator/wiki/Caveats#Miscellaneous).
+
+#### Some things you can try if you experience low performance
+
+If multi-material terrain is simply not needed for your experiments, you can 
+turn off the grid without having to modify any SDF or launch files by setting
+the launch argument `sim_multimaterial` to `false`. This argument is only 
+available in atacama_y1a since it is the only world that supports multi-material 
+terrain. Should you build your own world and launch file, you will have to 
+implement the flag yourself. 
+
+If mutli-material terrain is a desired feature, you can increase the value of
+**cell_side_length**. Thankfully very small increases in this value results in 
+significant performance improvements, so it is recommended to change the value 
+slowly and incrementally until you settle on a good balance between performance
+and grid resolution for your machine. 
