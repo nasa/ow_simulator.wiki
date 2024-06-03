@@ -42,6 +42,10 @@ the simulator along with the Europa Lander properly positioned:
 
 The launch files are part of the `ow_simulator/ow` package.
 
+## Modifying Lander Pose
+
+The lander is permanently fixed in each of these 4 worlds. The only way to adjust its position is at the start of the simulation. This can be done with the 6 pose arguments available for each of the 4 world launch files. `init_x`, `init_y`,  and `init_z` allow changing the default x, y, and z world position respectively. `init_R`, `init_P`, and `init_Y` allow changing the default roll, pitch, and yaw relative to the world frame. Keep in mind that each world has its own set of default pose values. You can view these defaults in the launch file for each world.
+
 # Celestial Sphere Appearance
 
 OceanWATERS models the appearance of the celestial sphere. The apparent
