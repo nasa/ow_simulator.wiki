@@ -2,20 +2,26 @@ This file is a compilation of OceanWATERS release features, in reverse
 chronological order.
 
 * [Upcoming Release](#upcoming-release)
+* [Release 13.1](#release-13.1)
 * [Release 13](#release-13)
 * [Release 12](#release-12)
 * [Release 11](#release-11)
 * [Older Releases](#older-releases)
 
-# Upcoming Release
+# Release 13.1
 
-The following features are planned for a minor Release 13.1 in May
-2024.  They are currently available on the `noetic-devel` branches of
-the OceanWATERS repositories.  While the `noetic-devel` branch should
-be usable, it is not assuredly stable since it has not been as
-rigorously tested as the Release 13 based `master` branch.
+Release date June 3rd, 2024
 
-- TBD
+## Bugs Fixes
+* Fixed TF and RViz having the wrong transform of base_link. This enables utilizing TF and Rviz visualizations in ways that were not possible before. 
+## Environment
+* Multi-material terrain can now be turned off at simulation start-up and sample collection can still be simulated without it.
+## Faults
+* Automatically cleared goal errors is now a setting that can be toggled on and off during the simulation in Dynamic Reconfigure. Defaults to on.
+## Lander
+* The normal parameter in ArmFindSurface now expects the surface normal where scoop will poke instead of the anti-normal. 
+* At the start of a simulation, the lander's default spawn position can be changed with roslaunch parameters. If multi-material terrain is in use, the material voxel grid can be defined relative to the lander's position. 
+
 
 # Release 13
 
