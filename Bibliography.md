@@ -77,3 +77,7 @@ OceanWATERS-related publications to date.
   T. Bland, Jeff S. Bowman, William Brinckerhoff, Bonnie J. Buratti et
   al. "**The NASA Roadmap to Ocean Worlds**." Astrobiology 19, no. 1
   (2019): 1-27.
+
+- Nayar, H., A. Goel, A. Boettcher, M. Hans, J. Sawoniewicz, A. Gaut, S. Higa et al. 
+  "**Development of a lander autonomy testbed for ocean worlds missions.**" 
+  In Earth and Space 2021, pp. 531-540. 2021.
