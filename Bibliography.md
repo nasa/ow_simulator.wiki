@@ -33,6 +33,11 @@ OceanWATERS-related publications to date.
 
 ### Published by [ARROW](https://astrobiology.nasa.gov/news/call-for-community-comments-autonomous-robotics-research-for-ocean-worlds-arrow/) and [COLDTech](https://science.nasa.gov/researchers/solicitations/roses-2020/amendment-66-new-opportunity-roses-2020-c26-coldtech-autonomy-communications-and-radiation-hard/) teams
 
+- Thangeda, Pranay, and Melkior Ornik. "Adaptive sampling site selection 
+  for robotic exploration in unknown environments." In 2022 IEEE/RSJ 
+  International Conference on Intelligent Robots and Systems (IROS), 
+  pp. 4120-4125. IEEE, 2022.
+
 - McMahon, Jay, Nisar Ahmed, Morteza Lahijanian, Peter Amorese,
   Taralicin Deka, Karan Muvvala, Trevor Slack, and Shohei
   Wakayama. "**Expert-Informed Autonomous Science Planning for In-situ
